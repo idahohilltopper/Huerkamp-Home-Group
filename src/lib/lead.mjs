@@ -15,6 +15,15 @@ export const PAST_SOURCES = ['huerkamphomegroup.com'];
 export const AGENTS = Object.fromEntries(team.members.filter((m) => /realtor|broker/i.test(m.title ?? ''))
   .map((m) => [m.profileUrl.split('/').pop(), { name: m.name, fubName: sites.agents[m.profileUrl.split('/').pop()]?.fubName ?? m.name }]));
 
+/** Luxury leads (Jason, Nov 30, 2026: "Luxury leads go to Colin and Brooke"): their agent-site slugs. */
+export const LUXURY_AGENTS = ['colin-manson', 'brooke-huerkamp'];
+/** The luxury agent for this email: the same one every time for the same person, about half each. */
+export function luxuryAgent(email) {
+  let h = 0;
+  for (const ch of String(email ?? '').toLowerCase().trim()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return AGENTS[LUXURY_AGENTS[h % LUXURY_AGENTS.length]] ?? null;
+}
+
 // One entry per form (the form's data-lead attribute). `type` is the Follow Up Boss event type;
 // `tags` are added to the person. Seller forms carry "Seller lead" so Fello can pick them up.
 export const FORMS = {
@@ -46,6 +55,10 @@ export const FORMS = {
   'compare':           { type: 'General Inquiry', label: 'Comparison page form',  tags: ['Comparing places'] },
   'listing':           { type: 'Property Inquiry', label: 'Listing page form',    tags: ['Buyer lead', 'Listing inquiry'] },
   'showing':           { type: 'Property Inquiry', label: 'Showing request',       tags: ['Buyer lead', 'Showing request'] },
+  // Luxury ($1M+) forms on /luxury pages (Jason, Nov 30, 2026): tagged "Luxury lead" and assigned to Colin Manson or
+  // Brooke Huerkamp (LUXURY_AGENTS), alternating by the person's email so a returning visitor keeps the same agent.
+  'luxury-valuation':  { type: 'Seller Inquiry',  label: 'Luxury home private valuation', tags: ['Seller lead', 'Luxury lead', 'Home valuation'], luxury: true },
+  'luxury-buyer':      { type: 'Property Search', label: 'Luxury home search request',    tags: ['Buyer lead', 'Luxury lead'], luxury: true },
   'favorite':          { type: 'Saved Property',   label: 'Hot buyer: saved a home (heart)', tags: ['Buyer lead', 'Saved home', 'Hot buyer', 'Hot: saved a home'] },
   // Hot-buyer signals from known visitors (src/scripts/hot.ts). `hot`: sent by email address only, so they never change
   // the person's name, phone, tags about consent or assigned agent in Follow Up Boss; no copy to the team inbox.
@@ -164,7 +177,8 @@ export function buildEvent(input, meta = {}) {
   if (f.lake) tags.add(f.lake);
   if (cfg.freeGuide && f.guide) tags.add(`Guide: ${clean(f.guide, 60)}`);
   // Open house: the host gets the lead (unless it came through an agent's site), and the agent sees what to ask about.
-  const host = cfg.openHouse ? AGENTS[String(f.host ?? '').toLowerCase()] : null;
+  // Luxury forms: Colin or Brooke (an agent's own site still wins).
+  const host = cfg.openHouse ? AGENTS[String(f.host ?? '').toLowerCase()] : cfg.luxury ? luxuryAgent(f.email) : null;
   if (cfg.openHouse) {
     if (f.propStreet) tags.add(`Open house: ${f.propStreet}`);
     if (host) tags.add(`Open house host: ${host.name}`);
@@ -182,7 +196,8 @@ export function buildEvent(input, meta = {}) {
     .concat(consented ? [`Call/text consent: checked the box on ${at} for ${f.phone} (wording version ${CONSENT_VERSION}${meta.ip ? `, IP ${meta.ip}` : ''}): "${consentText()}"`] : [])
     .concat(!consented && f.phone ? ['No call/text consent: did not check the box. Personal replies only; no automated calls or texts.'] : [])
     .concat(agentSite ? [`Came through ${agentSite.name}'s agent site: assigned to ${agentSite.fubName}, team lead`] : [])
-    .concat(host ? [`Open house hosted by ${host.name}${agentSite ? '' : `: assigned to ${host.fubName}`}`] : []);
+    .concat(host && cfg.openHouse ? [`Open house hosted by ${host.name}${agentSite ? '' : `: assigned to ${host.fubName}`}`] : [])
+    .concat(host && cfg.luxury && !agentSite ? [`Luxury lead: assigned to ${host.fubName} (luxury leads go to Colin Manson and Brooke Huerkamp)`] : []);
   const pageUrl = page ? `https://www.huerkamphomes.com${clean(page, 300)}` : undefined;
   const message = [`${cfg.label}${title ? ` on "${clean(title, 200)}"` : ''}`, ...details].join('\n');
 

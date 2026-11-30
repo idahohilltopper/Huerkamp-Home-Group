@@ -35,3 +35,7 @@ export const cityPhotos: Record<string, HeroPhoto> = {
 export const teamPhoto: HeroPhoto | undefined = existsSync('public/hero/team-1920.jpg')
   ? { name: 'team', widths: [640, 960, 1280, 1920], width: 1920, height: 1083, alt: 'The Huerkamp Home Group team together on a lakeside lawn', position: '50% 78%', shade: 'light' }
   : undefined;
+
+/** Jason's downtown Minneapolis skyline at dusk (the home page photo, Nov 27, 2026; the team holds the rights). Also the
+ *  banner of the luxury pages (/luxury). */
+export const duskPhoto: HeroPhoto = { name: 'home-skyline', widths: [640, 960, 1280, 1920], width: 1920, height: 1280, alt: 'Downtown Minneapolis skyline at dusk', position: '50% 45%' };

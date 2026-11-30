@@ -1,0 +1,28 @@
+/* Luxury section (/luxury): shared by the hub, the market report, the area guides and the jumbo loan page. */
+.lx-kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.lx-kpis li { padding: 1.25rem 1.25rem 1.1rem; background: #fff; border-top: 3px solid var(--crimson); }
+.section--paper .lx-kpis li { background: #fff; }
+.lx-kpis strong { display: block; font: 400 clamp(1.9rem, 3.2vw, 2.4rem)/1.05 var(--serif-display); color: var(--ink); }
+.lx-kpis span { display: block; margin-top: .4rem; font-size: .92rem; color: var(--text-soft); }
+.lx-note { margin-top: 1rem; font-size: .85rem; color: var(--text-soft); max-width: 52rem; }
+.lx-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 900px) { .lx-split { grid-template-columns: 1fr; } }
+.lx-list { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.lx-list li { padding-left: 1.6rem; position: relative; }
+.lx-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: .7rem; height: 2px; background: var(--crimson); }
+.lx-areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.lx-areas a { display: grid; gap: .3rem; height: 100%; padding: 1.1rem 1.2rem; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color .15s, box-shadow .15s; }
+.lx-areas a:hover { border-color: var(--crimson); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); }
+.lx-areas strong { font: 600 1.15rem/1.2 var(--ui); color: var(--ink); }
+.lx-areas span { font-size: .9rem; color: var(--text-soft); }
+.lx-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.lx-person { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: center; }
+.lx-person img { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; }
+.lx-person h3 { font-size: 1.25rem; margin: 0; }
+.lx-person p { margin: .2rem 0 0; font-size: .95rem; }
+.section--dark .lx-person a { color: #fff; }
+.lx-vgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2rem 1.5rem; }
+.lx-bar { display: inline-block; height: .7rem; background: var(--crimson); vertical-align: middle; margin-right: .5rem; min-width: 2px; }
+.lx-narrow { max-width: 52rem; }
+.lx-faq dt { font-weight: 700; margin-top: 1.25rem; color: var(--ink); }
+.lx-faq dd { margin: .35rem 0 0; color: var(--text-soft); }

@@ -1,0 +1,116 @@
+---
+// Luxury area guides (/luxury/<town>): $1M+ sales in the town over 24 months (src/lib/luxury-sales.mjs), its $1M+ homes
+// for sale now, its bigger lakes and drive times. Written from data only, so every guide is different and nothing is
+// said about who lives in a place (fair housing). A guide stays out of Google until it has enough to say (indexable).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import HomesStrip from '../../components/HomesStrip.astro';
+import { cityPhotos, duskPhoto } from '../../data/hero-photos';
+import { site } from '../../data/site';
+import { luxury, area, AREA_SLUGS, luxuryHref, change, money, TEAM_LUXURY } from '../../data/luxury';
+import { BANDS } from '../../lib/luxury-sales.mjs';
+import '../../styles/luxury.css';
+
+export function getStaticPaths() {
+  return AREA_SLUGS.map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const L = await luxury;
+const a = area(slug, L);
+const S = L.sales;
+const s = a.s;
+const n = a.c.name;
+const others = AREA_SLUGS.filter((x) => x !== slug).map((x) => area(x, L)).filter((o) => o.c);
+const indexable = !L.preview && ((s?.now?.sold ?? 0) >= 10 || a.homes.length >= 3);
+const topBand = s ? BANDS.map(([label], i) => ({ label, n: s.bands[i] })).sort((x, y) => y.n - x.n)[0] : null;
+const share = s?.now?.sold && S?.now?.sold ? Math.round((1000 * s.now.sold) / S.now.sold) / 10 : null;
+
+const lede = [
+  s?.now?.sold ? `${s.now.sold} homes sold for $1 million or more in ${n} in the 12 months through ${S.through}${s.now.median ? `, at a median of ${money(s.now.median)}` : ''}${s.before.sold ? ` (${s.before.sold} the year before${s.before.median ? `, median ${money(s.before.median)}` : ''})` : ''}.` : `$1 million-plus homes in ${n}: what sold, what's for sale now, the lakes and the drive.`,
+  a.homes.length ? `${a.homes.length} ${a.homes.length === 1 ? 'home' : 'homes'} of $1 million or more ${a.homes.length === 1 ? 'is' : 'are'} for sale now${a.listMedian ? `, at a median asking price of ${money(a.listMedian)}` : ''}${a.lakefront ? `, ${a.lakefront} on the water` : ''}.` : '',
+].filter(Boolean).join(' ');
+const faq = [
+  ...(s?.now?.sold ? [{ q: `How many million-dollar homes sell in ${n}?`, a: `${s.now.sold} homes sold for $1 million or more in ${n} (by mailing address) in the 12 months through ${S.through}, NorthstarMLS${share ? `: ${share}% of all $1M+ sales in the Twin Cities area` : ''}. The year before: ${s.before.sold}.` }] : []),
+  ...(s?.now?.median ? [{ q: `What does a luxury home cost in ${n}?`, a: `The median sale price of $1M+ homes in ${n} was ${money(s.now.median)} in the 12 months through ${S.through}${s.before.median ? `, ${change(s.now.median, s.before.median)} from ${money(s.before.median)} the year before` : ''}. Most sold for ${topBand?.label ?? 'between $1 million and $1.5 million'}.` }] : []),
+  ...(a.lakes.length ? [{ q: `What lakes are in ${n}?`, a: `The larger lakes touching ${n} include ${a.lakes.map((l) => `${l.name} (${Math.round(l.acres).toLocaleString('en-US')} acres)`).join(', ')}, by Minnesota DNR acreage.` }] : []),
+  ...(a.drive.mpls != null ? [{ q: `How far is ${n} from downtown Minneapolis?`, a: `About ${a.drive.mpls} minutes by car in light traffic${a.drive.msp != null ? `, and about ${a.drive.msp} minutes to MSP Airport` : ''}.` }] : []),
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base breadcrumbs={[{ name: 'Luxury', href: '/luxury' }, { name: `${n} luxury homes`, href: luxuryHref(slug) }]} noindex={!indexable}
+  title={`${n} Luxury Homes: $1M+ Sales, Prices & Homes for Sale | ${site.name}`}
+  description={lede.slice(0, 300)}>
+  {faq.length > 0 && <script slot="head" type="application/ld+json" set:html={ld} />}
+  <PageHero photo={cityPhotos[slug] ?? duskPhoto} eyebrow={`${n} luxury real estate`} title={`Luxury homes in ${n}, MN`} lede={lede} />
+
+  {s?.now?.sold > 0 && (
+    <section class="section" aria-labelledby="lxa-sales">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">$1M+ sales</p>
+          <h2 id="lxa-sales">What sold in {n}.</h2>
+        </div>
+        <ul class="lx-kpis">
+          <li><strong>{s.now.sold}</strong><span>$1M+ homes sold, {S.from} to {S.through}{s.before.sold ? ` (${change(s.now.sold, s.before.sold) || 'unchanged'})` : ''}</span></li>
+          {s.now.median && <li><strong>{money(s.now.median)}</strong><span>median $1M+ sale price{s.before.median ? ` (${change(s.now.median, s.before.median) || 'unchanged'})` : ''}</span></li>}
+          {share && <li><strong>{share}%</strong><span>of all Twin Cities $1M+ sales</span></li>}
+          <li><strong>{a.homes.length}</strong><span>$1M+ homes for sale now</span></li>
+        </ul>
+        <div class="table-scroll lx-narrow" style="margin-top:2rem">
+          <table class="data">
+            <thead><tr><th scope="col">Sale price</th><th scope="col" class="num">Sold, last 12 months</th></tr></thead>
+            <tbody>{BANDS.map(([label], i) => <tr><th scope="row">{label}</th><td class="num">{s.bands[i]}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="lx-note">Source: NorthstarMLS sales of $1,000,000 or more with a mailing address in {n}, as of {S.through}, by Huerkamp Home Group's count; homes whose sellers asked not to be advertised are left out. <a href={luxuryHref('market-report')}>Twin Cities luxury market report</a>.</p>
+      </div>
+    </section>
+  )}
+
+  {a.homes.length > 0 && (
+    <section class="section section--paper" aria-labelledby="lxa-homes">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">For sale now</p>
+          <h2 id="lxa-homes">{n} homes of $1 million and up.</h2>
+        </div>
+        <HomesStrip listings={a.homes} allHref={a.homesHref} allLabel={`See all ${a.homes.length} in ${n}`} at={L.at} />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="lxa-place">
+    <div class="wrap lx-narrow prose">
+      <h2 id="lxa-place">Lakes, land and the drive</h2>
+      {a.lakes.length > 0 && <p>The larger lakes touching {n}: {a.lakes.map((l, i) => <>{i ? ', ' : ''}<a href={a.lakeHref(l)}>{l.name}</a> ({Math.round(l.acres).toLocaleString('en-US')} acres)</>)}. Each lake's page lists its lakefront homes for sale and recent lakefront sales.</p>}
+      {a.drive.mpls != null && <p>Drive times in light traffic: about {a.drive.mpls} minutes to downtown Minneapolis{a.drive.stp != null && `, ${a.drive.stp} to downtown Saint Paul`}{a.drive.msp != null && ` and ${a.drive.msp} to MSP Airport`}.</p>}
+      <p>More on {n}: the <a href={`/communities/${slug}`}>{n} community guide</a> (parks, property taxes, the market), <a href={a.homesHref}>{n} homes of $1M+</a> and the <a href={`/market/${slug}`}>{n} market report</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="lxa-cta">
+    <div class="wrap lx-narrow prose">
+      <p class="eyebrow">Buying or selling in {n}</p>
+      <h2 id="lxa-cta">Thinking about a $1M+ move in {n}?</h2>
+      <p>Get a private valuation built from {n}'s $1M+ sales, or tell us what you're looking for and we'll send the homes that fit. {site.name} has {TEAM_LUXURY}.</p>
+      <p><a class="btn" href="/luxury#valuation">Get a private valuation</a> <a class="btn btn--ghost" href="/luxury#find">Find a $1M+ home</a></p>
+      <p>Or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+
+  {faq.length > 0 && (
+    <section class="section" aria-labelledby="lxa-faq">
+      <div class="wrap lx-narrow">
+        <h2 id="lxa-faq">Questions about {n} luxury homes</h2>
+        <dl class="lx-faq">{faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}</dl>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper" aria-labelledby="lxa-more">
+    <div class="wrap">
+      <h2 id="lxa-more">Other luxury towns</h2>
+      <ul class="lx-areas" style="margin-top:1.5rem">{others.map((o) => <li><a href={luxuryHref(o.c.slug)}><strong>{o.c.name}</strong><span>{o.s?.now?.sold ? `${o.s.now.sold} $1M+ sales in 12 months` : 'Luxury homes'}</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>

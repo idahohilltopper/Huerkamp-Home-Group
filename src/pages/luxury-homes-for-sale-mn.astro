@@ -38,10 +38,10 @@ const faq = [
   title={`Luxury Homes for Sale in MN${homes.length ? ` (${homes.length.toLocaleString('en-US')})` : ''}: Most Expensive Twin Cities Homes | ${site.name}`}
   description={answer || 'Luxury homes of $1 million and up for sale around the Twin Cities, most expensive first, by city and price, from NorthstarMLS.'}
   eyebrow="Luxury homes, $1 million and up" h1="Luxury homes for sale in Minnesota: the most expensive Twin Cities homes" answer={answer}
-  lede={`Every home listed at $1 million or more in our communities around the Twin Cities, from NorthstarMLS, most expensive first. On the water? See <a href="/lake-homes">lake homes</a>, including <a href="/lake-homes/lake-minnetonka">Lake Minnetonka</a>.`}
+  lede={`Every home listed at $1 million or more in our communities around the Twin Cities, from NorthstarMLS, most expensive first. On the water? See <a href="/lake-homes">lake homes</a>, including <a href="/lake-homes/lake-minnetonka">Lake Minnetonka</a>. Selling a $1M+ home? See <a href="/luxury">luxury real estate</a> and the <a href="/luxury/market-report">luxury market report</a>.`}
   tables={[{ h: 'By city', col: 'City', rows: byCity }, { h: 'By price', col: 'Price', rows: byPrice }]}
   note={`Each city links to its own list of $1 million-plus homes. Updated ${day}.`}
   shown={top.slice(0, 48)} shownH="The most expensive homes for sale right now"
   ask={{ eyebrow: 'Private showings', h2: 'Looking for a luxury home <em>on your terms?</em>', p: 'Tell us the area, the price range and what matters most: water, land, privacy, a short drive downtown. We’ll set up private showings and watch for homes that come up before they’re widely marketed.', interest: 'Luxury home ($1M+)', msg: 'Area, price range, must-haves (optional)' }}
   faq={faq} faqH="Luxury homes in the Twin Cities"
-  links={[['Lake homes', '/lake-homes'], ['Lake Minnetonka', '/lake-homes/lake-minnetonka'], ['New construction', '/new-construction'], ['Homes for sale by city', '/homes-for-sale']]} />
+  links={[['Luxury real estate', '/luxury'], ['Luxury market report', '/luxury/market-report'], ['Jumbo loans', '/jumbo-loans-minnesota'], ['Lake homes', '/lake-homes'], ['Lake Minnetonka', '/lake-homes/lake-minnetonka'], ['New construction', '/new-construction'], ['Homes for sale by city', '/homes-for-sale']]} />

@@ -1,0 +1,71 @@
+---
+// Jumbo loans in Minnesota (/jumbo-loans-minnesota), part of the luxury section (Jason, Nov 30, 2026). Loan limits from
+// the Federal Housing Finance Agency: 2026 release (Nov 25, 2025) and 2027 release (Nov 24, 2026), checked Nov 30, 2026.
+// FHFA's county lists (fullcountyloanlimitlist2026/2027_hera-based_final_flat.csv, read Nov 30, 2026): all 87 Minnesota
+// counties are at the baseline in both years. Lending requirements are described in general
+// terms only ("often", "typically"), with the lender, Ken Rife, for specifics. Update LIMITS each November.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { duskPhoto } from '../data/hero-photos';
+import { site } from '../data/site';
+import '../styles/luxury.css';
+
+const LIMITS = {
+  y2026: { year: 2026, oneUnit: 832_750, url: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026' },
+  y2027: { year: 2027, oneUnit: 855_400, ceiling: 1_283_100, announced: 'November 24, 2026', url: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027' },
+};
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const answer = `A jumbo loan is a mortgage larger than the conforming loan limit set each year by the Federal Housing Finance Agency. For ${LIMITS.y2027.year}, that limit is ${money(LIMITS.y2027.oneUnit)} for a one-unit home in every Minnesota county (${money(LIMITS.y2026.oneUnit)} in ${LIMITS.y2026.year}). So on a $1 million home, a buyer putting down less than about ${Math.round((1 - LIMITS.y2027.oneUnit / 1e6) * 100)}% needs a jumbo loan.`;
+const faq = [
+  { q: 'What is the jumbo loan limit in Minnesota?', a: answer },
+  { q: 'How much do I need to put down on a jumbo loan?', a: 'It depends on the lender and the loan. Jumbo loans often ask for a larger down payment than conforming loans, and some lenders offer lower down payment options for strong borrowers. A lender can tell you what you would qualify for.' },
+  { q: 'What credit score do I need for a jumbo loan?', a: 'Lenders set their own standards, and they are typically stricter for jumbo loans than for conforming loans. Ask a lender for their requirements before you shop.' },
+  { q: 'Do jumbo loans need cash reserves?', a: 'Often, yes: many lenders want to see several months of mortgage payments in savings or investments after closing. The amount varies by lender and loan size.' },
+  { q: 'Can I avoid a jumbo loan on a $1 million home?', a: `Yes, if your loan stays at or under the conforming limit. At ${money(LIMITS.y2027.oneUnit)} (${LIMITS.y2027.year}), that means putting down at least ${money(1e6 - LIMITS.y2027.oneUnit)} on a $1,000,000 home.` },
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+const rows = [1_000_000, 1_250_000, 1_500_000, 2_000_000, 3_000_000];
+---
+<Base breadcrumbs={[{ name: 'Luxury', href: '/luxury' }, { name: 'Jumbo loans', href: '/jumbo-loans-minnesota' }]}
+  title={`Jumbo Loans in Minnesota: ${LIMITS.y2027.year} Loan Limit (${money(LIMITS.y2027.oneUnit)}) Explained | ${site.name}`}
+  description={`The ${LIMITS.y2027.year} conforming loan limit is ${money(LIMITS.y2027.oneUnit)} (FHFA). Above it is a jumbo loan. What that means on a $1M+ Twin Cities home, and what lenders typically ask for.`}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero photo={duskPhoto} eyebrow="Financing a $1M+ home" title="Jumbo loans in Minnesota" lede={answer} />
+
+  <section class="section">
+    <div class="wrap lx-narrow prose">
+      <h2>The loan limits</h2>
+      <ul class="lx-kpis">
+        <li><strong>{money(LIMITS.y2027.oneUnit)}</strong><span>{LIMITS.y2027.year} conforming limit, one-unit home, every Minnesota county</span></li>
+        <li><strong>{money(LIMITS.y2026.oneUnit)}</strong><span>{LIMITS.y2026.year} limit, every Minnesota county</span></li>
+      </ul>
+      <p class="lx-note">Source: Federal Housing Finance Agency, <a href={LIMITS.y2027.url} rel="noopener">{LIMITS.y2027.year} release</a> ({LIMITS.y2027.announced}) and <a href={LIMITS.y2026.url} rel="noopener">{LIMITS.y2026.year} release</a>. All 87 Minnesota counties are at these limits (FHFA county lists); a few high-cost areas elsewhere go up to {money(LIMITS.y2027.ceiling)}. Look up any county with <a href="https://www.fhfa.gov/data/conforming-loan-limit" rel="noopener">FHFA's lookup</a>.</p>
+
+      <h2>When a Twin Cities home needs a jumbo loan</h2>
+      <p>The smallest down payment that keeps the loan at or under the {LIMITS.y2027.year} limit, by price:</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th scope="col">Home price</th><th scope="col" class="num">Down payment to avoid a jumbo loan</th><th scope="col" class="num">Share of the price</th></tr></thead>
+          <tbody>{rows.map((p) => (
+            <tr><th scope="row">{money(p)}</th><td class="num">{money(p - LIMITS.y2027.oneUnit)}</td><td class="num">{Math.round(((p - LIMITS.y2027.oneUnit) / p) * 100)}%</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+
+      <h2>What lenders typically look at</h2>
+      <ul class="lx-list">
+        <li><strong>Down payment.</strong> Often larger than for a conforming loan, though it varies by lender and loan.</li>
+        <li><strong>Credit.</strong> Standards are typically stricter than for conforming loans.</li>
+        <li><strong>Reserves.</strong> Many lenders want months of payments in savings or investments after closing.</li>
+        <li><strong>Income and debts.</strong> Full documentation of income, and a debt-to-income ratio within the lender's limits.</li>
+        <li><strong>Appraisal.</strong> Some lenders ask for a second appraisal on larger loans.</li>
+      </ul>
+      <p>Every lender sets its own terms, so get pre-approved before you shop: sellers of $1 million-plus homes usually want to see it. Ask our mortgage partner, Ken Rife of Mutual of Omaha Mortgage, about your options; <a href="/buy#lender">we'll introduce you</a>.</p>
+      <p>Not tax, legal or lending advice. Limits and lending rules change; confirm with your lender.</p>
+
+      <h2>Questions</h2>
+      <dl class="lx-faq">{faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}</dl>
+      <p style="margin-top:2rem">Looking at $1M+ homes? See <a href="/luxury">luxury real estate</a>, <a href="/luxury-homes-for-sale-mn">every $1M+ home for sale</a> and the <a href="/luxury/market-report">luxury market report</a>, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+</Base>

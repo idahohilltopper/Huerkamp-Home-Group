@@ -382,6 +382,21 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const isPdf = (await r.body()).subarray(0, 5).toString() === '%PDF-';
     ok('Free guide download', r.ok() && isPdf, `lead tagged "${sent.fields.guide}"; ${href} ${r.status()}${isPdf ? ', a PDF' : ', not a PDF'}`);
   });
+  // Luxury (Nov 30, 2026): the private valuation form on /luxury sends a "luxury-valuation" lead (tagged Luxury lead and
+  // assigned to Colin or Brooke by src/lib/lead.mjs), and the market report and an area guide open with their numbers.
+  await step('Luxury valuation form', async () => {
+    await p.goto(BASE + '/luxury', { waitUntil: 'domcontentloaded' });
+    const f = p.locator('form[data-lead="luxury-valuation"]');
+    for (const [n, v] of [['firstName', 'Test'], ['lastName', 'Smoke'], ['email', 'smoke@example.com'], ['phone', '6125550100'], ['address', '100 Test Lane, Edina, MN']]) await f.locator(`[name=${n}]`).fill(v);
+    if (await f.locator('[name=smsConsent]').isChecked()) throw new Error('call/text box is pre-checked');
+    const before = leads.length; await f.locator('button[type=submit]').click();
+    for (let i = 0; i < 40 && !leads.slice(before).some((l) => l.form === 'luxury-valuation'); i++) await p.waitForTimeout(250);
+    const sent = leads.slice(before).find((l) => l.form === 'luxury-valuation');
+    if (!sent) throw new Error('no luxury-valuation lead was sent');
+    const report = await p.request.get(BASE + '/luxury/market-report');
+    const guide = await p.request.get(BASE + '/luxury/edina');
+    ok('Luxury valuation form', report.ok() && guide.ok(), `lead sent with ${sent.fields?.address ? 'the address' : 'no address'}; market report ${report.status()}, Edina guide ${guide.status()}`);
+  });
   // Open house sign-in (Jlopo, Nov 13, 2026): a tablet page for a team listing, no site menus, the lead goes to the host,
   // and the page forgets the visitor before the next one signs in.
   await step('Open house sign-in', async () => {

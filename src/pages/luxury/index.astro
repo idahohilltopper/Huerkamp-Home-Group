@@ -1,0 +1,210 @@
+---
+// Luxury real estate hub (/luxury). Jason, Nov 30, 2026: "I want to attract more luxury clients. Let's do an extensive
+// build around this." For owners of $1M+ homes deciding who to list with, and for $1M+ buyers. Figures: the team's
+// record as Jason confirmed it (TEAM_LUXURY), $1M+ sales from NorthstarMLS (src/lib/luxury-sales.mjs), homes for sale
+// from the listings feed. Leads from both forms are tagged "Luxury lead" and go to Colin Manson or Brooke Huerkamp.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Quotes from '../../components/Quotes.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import HomesStrip from '../../components/HomesStrip.astro';
+import { duskPhoto } from '../../data/hero-photos';
+import { site } from '../../data/site';
+import { longVideos } from '../../data/youtube';
+import { members, agentHref } from '../../data/agents';
+import { luxury, area, AREA_SLUGS, TEAM_LUXURY, LUXURY_AGENT_SLUGS, luxuryHref, change, money } from '../../data/luxury';
+import { homesHref } from '../../data/listings';
+import '../../styles/luxury.css';
+
+const L = await luxury;
+const S = L.sales;
+const has = !!S?.now?.sold;
+const areas = AREA_SLUGS.map((slug) => area(slug, L)).filter((a) => a.c);
+const agents = LUXURY_AGENT_SLUGS.map((s) => members.find((m) => m.profileUrl.endsWith(`/${s}`))).filter(Boolean) as typeof members;
+const VIDEOS = ['GViw2yDwyfQ', 'aPuiaslqZBs', 'hGHkxegZErw', 'vSg7TyYObBw', 'j7pRPRYl288', 'GQbZJjTV5i0'];
+const videos = VIDEOS.map((id) => longVideos.find((v) => v.id === id)).filter(Boolean) as typeof longVideos;
+const top = [...L.forSale].sort((a, b) => b.price - a.price);
+
+const lede = has
+  ? `${S.now.sold.toLocaleString('en-US')} Twin Cities homes sold for $1 million or more in the 12 months through ${S.through}, at a median of ${money(S.now.median)}. Huerkamp Home Group has ${TEAM_LUXURY}. Here's how we price, market and sell them, and how we help buyers find the next one.`
+  : `Huerkamp Home Group has ${TEAM_LUXURY}. Here's how we price, market and sell them, and how we help buyers find the next one.`;
+const faq = [
+  ...(has ? [{ q: 'How many luxury homes sell in the Twin Cities each year?', a: `${S.now.sold.toLocaleString('en-US')} homes sold for $1 million or more in the Twin Cities area in the 12 months through ${S.through} (NorthstarMLS), against ${S.before.sold.toLocaleString('en-US')} the year before. The median sale price was ${money(S.now.median)}.` }] : []),
+  { q: 'What does a private valuation of a luxury home include?', a: 'A pricing study built from recent $1 million-plus sales near your home and the homes you would compete with now, with a recommended price range and what would move it. It is free, and nothing goes public unless you decide to sell.' },
+  { q: 'Can my home be shown privately, by appointment only?', a: 'Yes. Showings can be set by appointment, with buyers we have spoken with first. We will talk through what you are comfortable with before anything is scheduled.' },
+  { q: 'Do I need a jumbo loan to buy a $1 million home?', a: 'Usually, unless you put a large share down. The 2027 conforming loan limit for one-unit homes in Minnesota is $855,400 (FHFA); a larger loan is a jumbo loan. See our jumbo loan guide for what lenders typically ask for.' },
+  { q: 'Who will I work with?', a: `Colin Manson and Brooke Huerkamp lead our luxury clients, with the full Huerkamp Home Group team behind them. Call or text ${site.phone}.` },
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base breadcrumbs={[{ name: 'Luxury', href: '/luxury' }]}
+  title={`Twin Cities Luxury Real Estate: $1M+ Homes, Market Data & Private Valuations | ${site.name}`}
+  description={has ? `${S.now.sold.toLocaleString('en-US')} Twin Cities homes sold for $1M+ in the last 12 months (median ${money(S.now.median)}). Our team has ${TEAM_LUXURY}. Private valuations, luxury market report and area guides.` : `Twin Cities luxury real estate: our team has ${TEAM_LUXURY}. Private valuations, luxury market report and area guides.`}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero photo={duskPhoto} eyebrow="Luxury real estate" title="Twin Cities luxury homes, sold with care." lede={lede}>
+    <p><a class="btn" href="#valuation">Get a private valuation</a> <a class="btn btn--ghost" href="#find">Find a $1M+ home</a></p>
+  </PageHero>
+
+  {has && (
+    <section class="section" aria-labelledby="lx-market">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">The luxury market</p>
+          <h2 id="lx-market">$1 million and up, <em>by the numbers.</em></h2>
+          <p>Homes that sold for $1 million or more in the Twin Cities area, from NorthstarMLS, {S.from} through {S.through}.</p>
+        </div>
+        <ul class="lx-kpis">
+          <li><strong>{S.now.sold.toLocaleString('en-US')}</strong><span>$1M+ homes sold in 12 months{change(S.now.sold, S.before.sold) && `, ${change(S.now.sold, S.before.sold)} from the year before`}</span></li>
+          <li><strong>{money(S.now.median)}</strong><span>median sale price{change(S.now.median, S.before.median) && `, ${change(S.now.median, S.before.median)}`}</span></li>
+          <li><strong>{(S.bands.slice(2).reduce((n: number, b: any) => n + b.now, 0)).toLocaleString('en-US')}</strong><span>sold for $2 million or more</span></li>
+          <li><strong>{L.forSale.length.toLocaleString('en-US')}</strong><span>$1M+ homes for sale now</span></li>
+        </ul>
+        <p class="lx-note">Source: NorthstarMLS sales of $1,000,000 or more in the Twin Cities area, as of {S.through}, by Huerkamp Home Group's count. Homes whose sellers asked not to be advertised are left out. <a href={luxuryHref('market-report')}>See the full luxury market report</a>.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper" aria-labelledby="lx-sell">
+    <div class="wrap lx-split">
+      <div class="prose">
+        <p class="eyebrow">Selling a $1M+ home</p>
+        <h2 id="lx-sell">Priced from the right sales. <em>Marketed to the right buyers.</em></h2>
+        <p>A $1 million home has fewer true comparisons and a smaller pool of buyers, so the price and the plan matter more. Here is what we do:</p>
+        <ul class="lx-list">
+          <li><strong>A pricing study from $1M+ sales near you</strong>, not a citywide average, with the homes you would compete with today.</li>
+          <li><strong>Private showings by appointment</strong>, with buyers we have spoken with first, on terms you are comfortable with.</li>
+          <li><strong>Your home in front of active buyers</strong>: our home search, new-listing alerts to buyers watching your area, and online ads for our listings.</li>
+          <li><strong>Video on the Living in Minneapolis YouTube channel</strong>, where the team covers Twin Cities neighborhoods, suburbs and the market every week.</li>
+          <li><strong>A team behind you</strong>: {site.name} has helped buyers and sellers since 2002 and has {TEAM_LUXURY}.</li>
+        </ul>
+        <h3>Who you'll work with</h3>
+        <div class="lx-people">
+          {agents.map((m) => (
+            <div class="lx-person">
+              <img src={m.photo.replace(/\.(png|jpg)$/, '-320.webp')} alt={m.name} width="96" height="96" loading="lazy" />
+              <div>
+                <h3><a href={agentHref(m)}>{m.name}</a></h3>
+                <p>{m.title}</p>
+                <p><a href={`tel:+1${m.phone.replace(/\D/g, '')}`}>{m.phone}</a></p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <form class="form" id="valuation" data-lead="luxury-valuation">
+        <h3>Get a private valuation</h3>
+        <p class="form__note">Free, confidential and without obligation. Nothing about your home goes public unless you decide to sell.</p>
+        <div class="form__row">
+          <div class="field"><label for="lxv-first">First name</label><input id="lxv-first" name="firstName" autocomplete="given-name" required /></div>
+          <div class="field"><label for="lxv-last">Last name</label><input id="lxv-last" name="lastName" autocomplete="family-name" required /></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="lxv-email">Email</label><input id="lxv-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="lxv-phone">Phone</label><input id="lxv-phone" name="phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="field"><label for="lxv-addr">Home address</label><input id="lxv-addr" name="address" autocomplete="street-address" /></div>
+        <div class="field">
+          <label for="lxv-when">When might you sell?</label>
+          <select id="lxv-when" name="timeline"><option value="">Choose one</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>More than a year</option><option>Just curious what it's worth</option></select>
+        </div>
+        <div class="field"><label for="lxv-msg">Anything we should know? (optional)</label><textarea id="lxv-msg" name="message" rows="3"></textarea></div>
+        <button class="btn" type="submit">Request my private valuation</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lx-reviews">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">From our sellers</p>
+        <h2 id="lx-reviews">In their words.</h2>
+      </div>
+      <Quotes reviewers={['sarasuzannejohnson', 'Lauren Hughes', 'erik8363']} />
+    </div>
+  </section>
+
+  <section class="section section--paper" id="find" aria-labelledby="lx-buy">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Buying a $1M+ home</p>
+        <h2 id="lx-buy">The Twin Cities' $1 million homes, <em>town by town.</em></h2>
+        <p>Guides to the towns with the most $1 million-plus sales: what sold, what's for sale now, the lakes and the drive.</p>
+      </div>
+      <ul class="lx-areas">
+        {areas.map((a) => (
+          <li><a href={luxuryHref(a.c.slug)}>
+            <strong>{a.c.name}</strong>
+            <span>{a.s?.now?.sold ? `${a.s.now.sold} sold for $1M+ in 12 months${a.s.now.median ? `, median ${money(a.s.now.median)}` : ''}` : 'Luxury homes and lakes'}{a.homes.length ? ` · ${a.homes.length} for sale now` : ''}</span>
+          </a></li>
+        ))}
+      </ul>
+      <p style="margin-top:1.5rem"><a class="link-arrow" href="/luxury-homes-for-sale-mn">Every $1M+ home for sale</a> &nbsp; <a class="link-arrow" href="/lake-homes">Lake homes</a> &nbsp; <a class="link-arrow" href="/golf-course-homes-for-sale-mn">Golf course homes</a> &nbsp; <a class="link-arrow" href="/jumbo-loans-minnesota">Jumbo loans</a></p>
+    </div>
+  </section>
+
+  {top.length > 0 && (
+    <section class="section" aria-labelledby="lx-homes">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">For sale now</p>
+          <h2 id="lx-homes">The Twin Cities' most expensive homes for sale.</h2>
+        </div>
+        <HomesStrip listings={top} allHref="/luxury-homes-for-sale-mn" allLabel={`See all ${L.forSale.length.toLocaleString('en-US')} homes of $1M+`} at={L.at} />
+      </div>
+    </section>
+  )}
+
+  <section class="section section--dark" aria-labelledby="lx-search">
+    <div class="wrap lx-split">
+      <div class="prose">
+        <p class="eyebrow">Looking for a $1M+ home?</p>
+        <h2 id="lx-search">Tell us what you're after. <em>We'll do the looking.</em></h2>
+        <p>Lakeshore, acreage, a golf course, a walkable street or a new build: tell us what matters, and we'll send the homes that fit, including ones before they're widely marketed when we hear of them, and set up private showings on your schedule.</p>
+        <p>Prefer to talk? Call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+      <form class="form" data-lead="luxury-buyer">
+        <div class="form__row">
+          <div class="field"><label for="lxb-first">First name</label><input id="lxb-first" name="firstName" autocomplete="given-name" required /></div>
+          <div class="field"><label for="lxb-last">Last name</label><input id="lxb-last" name="lastName" autocomplete="family-name" required /></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="lxb-email">Email</label><input id="lxb-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="lxb-phone">Phone</label><input id="lxb-phone" name="phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="lxb-price">Price range</label>
+            <select id="lxb-price" name="priceRange"><option value="">Choose a range</option><option>$1M to $1.5M</option><option>$1.5M to $2M</option><option>$2M to $3M</option><option>$3M to $5M</option><option>$5M and up</option></select>
+          </div>
+          <div class="field">
+            <label for="lxb-when">When</label>
+            <select id="lxb-when" name="timeline"><option value="">Choose one</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just looking</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="lxb-msg">Towns, lakes or must-haves</label><textarea id="lxb-msg" name="message" rows="3"></textarea></div>
+        <button class="btn" type="submit">Send me homes that fit</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="section" aria-labelledby="lx-videos">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">On our YouTube channel</p>
+          <h2 id="lx-videos">Luxury homes and towns, <em>on video.</em></h2>
+        </div>
+        <ul class="lx-vgrid">{videos.map((v) => <li><VideoCard video={v} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper" aria-labelledby="lx-faq">
+    <div class="wrap lx-narrow">
+      <h2 id="lx-faq">Questions we hear</h2>
+      <dl class="lx-faq">{faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}</dl>
+    </div>
+  </section>
+</Base>

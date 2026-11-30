@@ -1,0 +1,110 @@
+---
+// Twin Cities luxury market report (/luxury/market-report): homes that sold for $1 million or more, by month, by price
+// band and by town, over the last 24 complete months (src/lib/luxury-sales.mjs, NorthstarMLS via Repliers). Updates
+// with each build. Only counts and median sale prices: NorthstarMLS doesn't allow list prices or days on market for sold
+// homes, and no single sale is named.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { duskPhoto } from '../../data/hero-photos';
+import { site } from '../../data/site';
+import { communities } from '../../data/areas';
+import { luxury, AREA_SLUGS, luxuryHref, change, money } from '../../data/luxury';
+import '../../styles/luxury.css';
+
+const L = await luxury;
+const S = L.sales;
+const has = !!S?.now?.sold;
+const name = (slug: string) => communities.find((c) => c.slug === slug)?.name ?? slug;
+const monthName = (k: string) => new Date(`${k}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const towns = has ? Object.entries(S.cities as Record<string, any>).filter(([, c]) => c.now.sold >= 5).sort((a, b) => b[1].now.sold - a[1].now.sold) : [];
+const maxMonth = has ? Math.max(...S.monthly.map((m: any) => m.sold)) : 1;
+const busiest = has ? [...S.monthly].slice(-12).sort((a: any, b: any) => b.sold - a.sold)[0] : null;
+const slowest = has ? [...S.monthly].slice(-12).sort((a: any, b: any) => a.sold - b.sold)[0] : null;
+const twoPlus = has ? S.bands.slice(2).reduce((n: number, b: any) => n + b.now, 0) : 0;
+const twoPlusBefore = has ? S.bands.slice(2).reduce((n: number, b: any) => n + b.before, 0) : 0;
+const answer = has
+  ? `${S.now.sold.toLocaleString('en-US')} homes sold for $1 million or more in the Twin Cities area from ${S.from} through ${S.through}, against ${S.before.sold.toLocaleString('en-US')} in the 12 months before (${change(S.now.sold, S.before.sold) || 'unchanged'}). The median $1M+ sale price was ${money(S.now.median)} (${change(S.now.median, S.before.median) || 'unchanged'}). ${twoPlus.toLocaleString('en-US')} sold for $2 million or more. ${towns.slice(0, 3).map(([s]) => name(s)).join(', ')} had the most $1M+ sales. Busiest month: ${monthName(busiest.month)} (${busiest.sold}); slowest: ${monthName(slowest.month)} (${slowest.sold}).`
+  : '';
+const faq = has ? [
+  { q: 'How is the Twin Cities luxury market doing?', a: answer },
+  { q: 'What is the median price of a luxury home in the Twin Cities?', a: `${money(S.now.median)} for homes that sold for $1 million or more in the 12 months through ${S.through} (NorthstarMLS).` },
+  { q: 'Which Twin Cities towns have the most million-dollar home sales?', a: `By $1M+ sales in the 12 months through ${S.through}: ${towns.slice(0, 8).map(([s, c]) => `${name(s)} (${c.now.sold})`).join(', ')}. Sales are counted by the city in the home's mailing address.` },
+  { q: 'When do luxury homes sell in Minnesota?', a: `Most close in late spring and summer. In the last 12 months, ${monthName(busiest.month)} had the most $1M+ closings (${busiest.sold}) and ${monthName(slowest.month)} the fewest (${slowest.sold}). A home usually closes one to two months after it goes under contract.` },
+] : [];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+] });
+---
+<Base breadcrumbs={[{ name: 'Luxury', href: '/luxury' }, { name: 'Luxury market report', href: '/luxury/market-report' }]} noindex={!has}
+  title={`Twin Cities Luxury Real Estate Market Report${has ? ` (${S.through})` : ''}: $1M+ Home Sales | ${site.name}`}
+  description={has ? `${S.now.sold.toLocaleString('en-US')} Twin Cities homes sold for $1M+ in 12 months (${change(S.now.sold, S.before.sold)}), median ${money(S.now.median)}. By month, price range and town, from NorthstarMLS.` : 'Twin Cities $1M+ home sales by month, price range and town, from NorthstarMLS.'}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero photo={duskPhoto} eyebrow="Luxury market report" title="The Twin Cities luxury market, $1 million and up." lede={answer || 'The luxury sales snapshot is being updated. Call or text us for this month’s numbers.'} />
+
+  {has && (
+    <>
+      <section class="section">
+        <div class="wrap">
+          <ul class="lx-kpis">
+            <li><strong>{S.now.sold.toLocaleString('en-US')}</strong><span>$1M+ sales, {S.from} to {S.through} ({change(S.now.sold, S.before.sold) || 'unchanged'})</span></li>
+            <li><strong>{money(S.now.median)}</strong><span>median $1M+ sale price ({change(S.now.median, S.before.median) || 'unchanged'})</span></li>
+            <li><strong>{twoPlus.toLocaleString('en-US')}</strong><span>sold for $2M or more ({change(twoPlus, twoPlusBefore) || 'unchanged'})</span></li>
+            <li><strong>{L.forSale.length.toLocaleString('en-US')}</strong><span>$1M+ homes for sale now</span></li>
+          </ul>
+          <p class="lx-note">Source: NorthstarMLS sales of $1,000,000 or more in the Twin Cities area, {S.beforeFrom} through {S.through}, by Huerkamp Home Group's count. Homes whose sellers asked not to be advertised, and land, are left out. Not an appraisal or a valuation of any home.</p>
+        </div>
+      </section>
+
+      <section class="section section--paper" aria-labelledby="lxr-month">
+        <div class="wrap lx-narrow">
+          <h2 id="lxr-month">$1M+ sales by month</h2>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Month</th><th scope="col" class="num">Sold</th><th scope="col">&nbsp;</th><th scope="col" class="num">Median price</th></tr></thead>
+              <tbody>{[...S.monthly].reverse().map((m: any) => (
+                <tr><th scope="row">{monthName(m.month)}</th><td class="num">{m.sold}</td><td aria-hidden="true"><span class="lx-bar" style={`width:${Math.round((m.sold / maxMonth) * 10)}rem`}></span></td><td class="num">{money(m.median)}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lxr-band">
+        <div class="wrap lx-narrow">
+          <h2 id="lxr-band">By price range</h2>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Sale price</th><th scope="col" class="num">{S.from} to {S.through}</th><th scope="col" class="num">12 months before</th><th scope="col" class="num">Change</th></tr></thead>
+              <tbody>{S.bands.map((b: any) => (
+                <tr><th scope="row">{b.label}</th><td class="num">{b.now.toLocaleString('en-US')}</td><td class="num">{b.before.toLocaleString('en-US')}</td><td class="num">{change(b.now, b.before) || 'unchanged'}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--paper" aria-labelledby="lxr-town">
+        <div class="wrap lx-narrow">
+          <h2 id="lxr-town">By town</h2>
+          <p>Towns with 5 or more $1M+ sales in the last 12 months, by the city in the home's mailing address. A median needs at least 3 sales.</p>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Town</th><th scope="col" class="num">$1M+ sold</th><th scope="col" class="num">Median</th><th scope="col" class="num">Year before</th><th scope="col" class="num">Median</th></tr></thead>
+              <tbody>{towns.map(([slug, c]) => (
+                <tr><th scope="row">{AREA_SLUGS.includes(slug) ? <a href={luxuryHref(slug)}>{name(slug)}</a> : name(slug)}</th><td class="num">{c.now.sold}</td><td class="num">{money(c.now.median)}</td><td class="num">{c.before.sold}</td><td class="num">{money(c.before.median)}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lxr-faq">
+        <div class="wrap lx-narrow">
+          <h2 id="lxr-faq">Questions about the luxury market</h2>
+          <dl class="lx-faq">{faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}</dl>
+          <p style="margin-top:2rem">Thinking of selling a $1M+ home? <a href="/luxury#valuation">Get a private valuation</a> from the numbers for your street, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+        </div>
+      </section>
+    </>
+  )}
+</Base>
