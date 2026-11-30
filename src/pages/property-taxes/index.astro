@@ -2,6 +2,7 @@
 // /property-taxes: the metro counties' property taxes side by side, each linking to its own page.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import taxData from '../../data/property-tax.json';
 import { COUNTIES, countyHref } from '../../data/counties';
 import { site } from '../../data/site';
@@ -26,6 +27,7 @@ const lede = `Minnesota homeowners pay a median ${fmt(T.stateMedianTax)} a year 
       <p class="source">Owner-occupied homes; US Census Bureau, American Community Survey 2020–2024 (5-year). Statewide median: {fmt(T.stateMedianTax)} a year. Due dates: Minnesota Department of Revenue.</p>
     </div>
   </section>
+  <GuidePromo slugs={['minnesota-property-taxes-and-homestead']} title="Free guide" />
 </Base>
 
 <style>

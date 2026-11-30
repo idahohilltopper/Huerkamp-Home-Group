@@ -6,6 +6,7 @@
 // or April, which the page says.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import GuidePromo from '../components/GuidePromo.astro';
 import market from '../data/market.json';
 import { site } from '../data/site';
 
@@ -121,6 +122,7 @@ const src = (market as any).source;
       <p><a class="link-arrow" href="/selling-in-minnesota">What your city requires before you sell</a></p>
     </div>
   </section>
+  <GuidePromo slugs={['selling-your-home-in-winter', 'pricing-your-home-right']} />
 </Base>
 
 <style>

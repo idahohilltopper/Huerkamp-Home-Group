@@ -396,5 +396,77 @@
   "cover": "/free-guides/buying-a-luxury-home",
   "added": "2026-11-30",
   "luxury": true
+ },
+ {
+  "slug": "selling-a-lake-home",
+  "title": "Selling a Lake Home in Minnesota",
+  "tag": "Lake Home Seller Guide",
+  "audience": "Sellers",
+  "interest": "sell",
+  "blurb": "Pricing lakeshore, showing the water at its best, and the shoreline, septic and dock questions buyers will ask.",
+  "points": [
+   "Pricing from lakefront sales on your own lake",
+   "Photographing and showing the water",
+   "Septic, wells, shoreland rules, docks and lifts",
+   "Disclosures and the costs buyers will ask about"
+  ],
+  "pages": 6,
+  "pdf": "/free-guides/selling-a-lake-home.pdf",
+  "cover": "/free-guides/selling-a-lake-home",
+  "added": "2026-11-30"
+ },
+ {
+  "slug": "selling-your-home-in-winter",
+  "title": "Selling Your Home in a Minnesota Winter",
+  "tag": "Winter Selling Guide",
+  "audience": "Sellers",
+  "interest": "sell",
+  "blurb": "What the numbers say about winter sales, and how to show, price and inspect a home in the cold.",
+  "points": [
+   "Winter vs. spring: competition, price and days on market",
+   "Showing a warm, bright home with clear walks",
+   "Ice dams, inspection limits and safety alarms",
+   "Moving and closing in winter"
+  ],
+  "pages": 6,
+  "pdf": "/free-guides/selling-your-home-in-winter.pdf",
+  "cover": "/free-guides/selling-your-home-in-winter",
+  "added": "2026-11-30"
+ },
+ {
+  "slug": "minnesota-property-taxes-and-homestead",
+  "title": "Minnesota Property Taxes and Homestead, Explained",
+  "tag": "Property Tax Guide",
+  "audience": "Everyone",
+  "interest": "buy and sell",
+  "blurb": "How your tax is set, when it is due, how homestead lowers it, and the refunds most homeowners miss.",
+  "points": [
+   "How the assessor and local rates set your bill",
+   "Homestead: who qualifies, the December 31 deadline, what it saves",
+   "Due dates and the Homestead Credit Refund",
+   "How taxes are split when you buy or sell"
+  ],
+  "pages": 6,
+  "pdf": "/free-guides/minnesota-property-taxes-and-homestead.pdf",
+  "cover": "/free-guides/minnesota-property-taxes-and-homestead",
+  "added": "2026-11-30"
+ },
+ {
+  "slug": "building-a-custom-home",
+  "title": "Building a Custom Home in the Twin Cities",
+  "tag": "Custom Home Guide",
+  "audience": "Buyers",
+  "interest": "buy",
+  "blurb": "Finding the lot, choosing the builder, the contract, the money and the warranty, in the order you will need them.",
+  "points": [
+   "What a lot allows: zoning, soil, survey and fees",
+   "Checking a builder's license and past homes",
+   "Allowances, change orders, construction loans and lien waivers",
+   "Inspections, the punch list and Minnesota's new home warranty"
+  ],
+  "pages": 6,
+  "pdf": "/free-guides/building-a-custom-home.pdf",
+  "cover": "/free-guides/building-a-custom-home",
+  "added": "2026-11-30"
  }
 ]
