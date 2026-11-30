@@ -102,3 +102,10 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Why it helps:** the description is what search engines and AI assistants quote; it now keeps the live count and the price figures in full.
 - **Sources:** the page's own live NorthstarMLS counts; no new facts.
 - **Checked:** preflight passed.
+
+## 2026-11-30: city priority: Burnsville (links fixed); next city: apple-valley
+- **Checked:** /communities/burnsville uses the shared "Living in Burnsville, MN" title and FAQ templates (same sourced data as the other cities). Burnsville isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
+- **Changed:** the Highway 13 rebuild post (/blog/highway-13-rebuild-savage-burnsville-schedule) said the community guides had "homes for sale" but only linked the guides. It now also links "Savage, MN homes for sale" (/homes-for-sale/savage) and "Burnsville, MN homes for sale" (/homes-for-sale/burnsville), so "homes for sale" links go to the pages that own those searches.
+- **Why it helps:** one job per page: "<City> homes for sale" signals point to the homes-for-sale page, the guide keeps the fact searches.
+- **Sources:** none needed; no new facts.
+- **Checked:** preflight passed (the first run had one flaky live-data check, the second passed).
