@@ -26,3 +26,12 @@ test('other forms are not assigned by the luxury rule', () => {
   assert.equal(ev.person.assignedTo, undefined);
   assert.ok(!ev.person.tags.includes('Luxury lead'));
 });
+
+test('downloading a luxury free guide is a luxury lead; other guides are not', () => {
+  const lux = buildEvent({ form: 'free-guide', fields: { firstName: 'Pat', lastName: 'Lee', email: 'pat@example.net', guide: 'Luxury Seller Guide' }, page: '/free-guides/selling-a-luxury-home', elapsed: 9000 }).event;
+  assert.ok(lux.person.tags.includes('Luxury lead'));
+  assert.ok(['Colin Manson', 'Brooke Huerkamp'].includes(lux.person.assignedTo));
+  const other = buildEvent({ form: 'free-guide', fields: { firstName: 'Pat', lastName: 'Lee', email: 'pat@example.net', guide: 'VA Loan Guide' }, page: '/free-guides/va-loans-in-minnesota', elapsed: 9000 }).event;
+  assert.ok(!other.person.tags.includes('Luxury lead'));
+  assert.equal(other.person.assignedTo, undefined);
+});

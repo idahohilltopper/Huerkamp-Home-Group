@@ -21,6 +21,8 @@ export interface FreeGuide {
   added: string;
   /** Not on the site until Jason approves it (the PDF is made, the page isn't). */
   draft?: boolean;
+  /** Luxury guides: the lead is tagged "Luxury lead" and goes to Colin or Brooke (src/lib/lead.mjs). */
+  luxury?: boolean;
 }
 
 // The guides themselves are in free-guides.json, so the lead function can read them too (it emails each person

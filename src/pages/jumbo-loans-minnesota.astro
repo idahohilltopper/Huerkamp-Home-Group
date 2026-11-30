@@ -6,6 +6,7 @@
 // terms only ("often", "typically"), with the lender, Ken Rife, for specifics. Update LIMITS each November.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import GuidePromo from '../components/GuidePromo.astro';
 import { duskPhoto } from '../data/hero-photos';
 import { site } from '../data/site';
 import '../styles/luxury.css';
@@ -68,4 +69,5 @@ const rows = [1_000_000, 1_250_000, 1_500_000, 2_000_000, 3_000_000];
       <p style="margin-top:2rem">Looking at $1M+ homes? See <a href="/luxury">luxury real estate</a>, <a href="/luxury-homes-for-sale-mn">every $1M+ home for sale</a> and the <a href="/luxury/market-report">luxury market report</a>, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
     </div>
   </section>
+  <GuidePromo slugs={['buying-a-luxury-home']} title="Free guide" />
 </Base>

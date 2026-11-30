@@ -34,7 +34,7 @@ const faq = [
   { q: 'Can I see luxury homes privately?', a: `Yes. Tell us the homes or the area and we'll set up private showings on your schedule, and watch for homes that come up before they're widely marketed. Call or text ${site.phone}.` },
 ];
 ---
-<FeedTopicPage path="/luxury-homes-for-sale-mn" crumb="Luxury homes ($1M+)" at={data.at} noindex={data.preview || !homes.length}
+<FeedTopicPage path="/luxury-homes-for-sale-mn" crumb="Luxury homes ($1M+)" guides={['buying-a-luxury-home', 'selling-a-luxury-home']} at={data.at} noindex={data.preview || !homes.length}
   title={`Luxury Homes for Sale in MN${homes.length ? ` (${homes.length.toLocaleString('en-US')})` : ''}: Most Expensive Twin Cities Homes | ${site.name}`}
   description={answer || 'Luxury homes of $1 million and up for sale around the Twin Cities, most expensive first, by city and price, from NorthstarMLS.'}
   eyebrow="Luxury homes, $1 million and up" h1="Luxury homes for sale in Minnesota: the most expensive Twin Cities homes" answer={answer}

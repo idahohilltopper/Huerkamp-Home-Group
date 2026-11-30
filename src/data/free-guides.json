@@ -358,5 +358,43 @@
   "pdf": "/free-guides/real-estate-terms-explained.pdf",
   "cover": "/free-guides/real-estate-terms-explained",
   "added": "2026-11-26"
+ },
+ {
+  "slug": "selling-a-luxury-home",
+  "title": "Selling a Luxury Home in the Twin Cities",
+  "tag": "Luxury Seller Guide",
+  "audience": "Sellers",
+  "interest": "sell",
+  "blurb": "How to price, prepare and market a $1 million-plus home, and what it costs to sell one in Minnesota.",
+  "points": [
+   "Pricing from $1M+ sales near you, with the latest Twin Cities numbers",
+   "Preparing, photographing and showing a luxury home privately",
+   "Disclosures, time-of-sale inspections and lakeshore rules",
+   "Deed tax, taxes on your gain and choosing the right agent"
+  ],
+  "pages": 7,
+  "pdf": "/free-guides/selling-a-luxury-home.pdf",
+  "cover": "/free-guides/selling-a-luxury-home",
+  "added": "2026-11-30",
+  "luxury": true
+ },
+ {
+  "slug": "buying-a-luxury-home",
+  "title": "Buying a $1M+ Home in the Twin Cities",
+  "tag": "Luxury Buyer Guide",
+  "audience": "Buyers",
+  "interest": "buy",
+  "blurb": "Jumbo loans, lakefront and acreage, due diligence and closing costs, for buyers of luxury homes.",
+  "points": [
+   "Jumbo loans and Minnesota's 2027 loan limit",
+   "Where luxury homes sell, and lakefront vs. lake access",
+   "Inspections, appraisals and surveys for larger homes",
+   "Closing costs and working with a $1M+ agent"
+  ],
+  "pages": 7,
+  "pdf": "/free-guides/buying-a-luxury-home.pdf",
+  "cover": "/free-guides/buying-a-luxury-home",
+  "added": "2026-11-30",
+  "luxury": true
  }
 ]

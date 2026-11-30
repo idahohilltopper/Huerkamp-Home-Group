@@ -2,6 +2,7 @@
 // Used by netlify/functions/lead.mjs; kept separate so it can be tested without sending anything.
 
 import team from '../data/team.json' with { type: 'json' };
+import { guideFor } from './guide-email.mjs';
 import sites from '../data/agent-sites.json' with { type: 'json' };
 import { CONSENT_VERSION, consentText } from './consent.mjs';
 
@@ -178,7 +179,10 @@ export function buildEvent(input, meta = {}) {
   if (cfg.freeGuide && f.guide) tags.add(`Guide: ${clean(f.guide, 60)}`);
   // Open house: the host gets the lead (unless it came through an agent's site), and the agent sees what to ask about.
   // Luxury forms: Colin or Brooke (an agent's own site still wins).
-  const host = cfg.openHouse ? AGENTS[String(f.host ?? '').toLowerCase()] : cfg.luxury ? luxuryAgent(f.email) : null;
+  // A luxury free guide (src/data/free-guides.json "luxury") counts as a luxury lead too.
+  const luxury = !!cfg.luxury || (!!cfg.freeGuide && !!guideFor(f.guide)?.luxury);
+  if (luxury) tags.add('Luxury lead');
+  const host = cfg.openHouse ? AGENTS[String(f.host ?? '').toLowerCase()] : luxury ? luxuryAgent(f.email) : null;
   if (cfg.openHouse) {
     if (f.propStreet) tags.add(`Open house: ${f.propStreet}`);
     if (host) tags.add(`Open house host: ${host.name}`);
@@ -197,7 +201,7 @@ export function buildEvent(input, meta = {}) {
     .concat(!consented && f.phone ? ['No call/text consent: did not check the box. Personal replies only; no automated calls or texts.'] : [])
     .concat(agentSite ? [`Came through ${agentSite.name}'s agent site: assigned to ${agentSite.fubName}, team lead`] : [])
     .concat(host && cfg.openHouse ? [`Open house hosted by ${host.name}${agentSite ? '' : `: assigned to ${host.fubName}`}`] : [])
-    .concat(host && cfg.luxury && !agentSite ? [`Luxury lead: assigned to ${host.fubName} (luxury leads go to Colin Manson and Brooke Huerkamp)`] : []);
+    .concat(host && luxury && !agentSite ? [`Luxury lead: assigned to ${host.fubName} (luxury leads go to Colin Manson and Brooke Huerkamp)`] : []);
   const pageUrl = page ? `https://www.huerkamphomes.com${clean(page, 300)}` : undefined;
   const message = [`${cfg.label}${title ? ` on "${clean(title, 200)}"` : ''}`, ...details].join('\n');
 

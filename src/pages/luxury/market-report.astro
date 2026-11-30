@@ -5,6 +5,7 @@
 // homes, and no single sale is named.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import { duskPhoto } from '../../data/hero-photos';
 import { site } from '../../data/site';
 import { communities } from '../../data/areas';
@@ -97,6 +98,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
           </div>
         </div>
       </section>
+
+      <GuidePromo slugs={['selling-a-luxury-home', 'buying-a-luxury-home']} title="Free luxury guides" />
 
       <section class="section" aria-labelledby="lxr-faq">
         <div class="wrap lx-narrow">

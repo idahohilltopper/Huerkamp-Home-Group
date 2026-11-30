@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Quotes from '../../components/Quotes.astro';
 import VideoCard from '../../components/VideoCard.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import HomesStrip from '../../components/HomesStrip.astro';
 import { duskPhoto } from '../../data/hero-photos';
 import { site } from '../../data/site';
@@ -200,6 +201,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
       </div>
     </section>
   )}
+
+  <GuidePromo slugs={['selling-a-luxury-home', 'buying-a-luxury-home']} title="Free luxury guides" />
 
   <section class="section section--paper" aria-labelledby="lx-faq">
     <div class="wrap lx-narrow">
