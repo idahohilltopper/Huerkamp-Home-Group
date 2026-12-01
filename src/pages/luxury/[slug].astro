@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import HomesStrip from '../../components/HomesStrip.astro';
+import LuxuryReportSignup from '../../components/LuxuryReportSignup.astro';
 import GuidePromo from '../../components/GuidePromo.astro';
 import { cityPhotos, duskPhoto } from '../../data/hero-photos';
 import { site } from '../../data/site';
@@ -107,6 +108,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
       </div>
     </section>
   )}
+
+  <LuxuryReportSignup town={n} />
 
   <GuidePromo slugs={['selling-a-luxury-home', 'buying-a-luxury-home']} title="Free luxury guides" />
 

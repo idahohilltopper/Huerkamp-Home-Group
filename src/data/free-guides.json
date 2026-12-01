@@ -468,5 +468,24 @@
   "pdf": "/free-guides/building-a-custom-home.pdf",
   "cover": "/free-guides/building-a-custom-home",
   "added": "2026-11-30"
+ },
+ {
+  "slug": "buying-on-lake-minnetonka",
+  "title": "Buying a Home on Lake Minnetonka",
+  "tag": "Lake Minnetonka Guide",
+  "audience": "Buyers",
+  "interest": "buy",
+  "blurb": "Prices, the towns around the lake, docks and lake rules, and what to check before you buy lakeshore.",
+  "points": [
+   "Lakefront sales and median price on Lake Minnetonka",
+   "The 14 towns on the lake and how they differ",
+   "Docks, the Lake Minnetonka Conservation District and shoreline rules",
+   "Inspections, jumbo loans and insurance for lakeshore"
+  ],
+  "pages": 6,
+  "pdf": "/free-guides/buying-on-lake-minnetonka.pdf",
+  "cover": "/free-guides/buying-on-lake-minnetonka",
+  "added": "2026-12-01",
+  "luxury": true
  }
 ]

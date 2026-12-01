@@ -1,0 +1,83 @@
+---
+// Luxury lakefront (/luxury/lakefront, Dec 1, 2026): $1M+ lakefront homes for sale now (listings feed) and what
+// lakefront sold for on each lake with 5 or more sales in the last 12 months (src/lib/lake-sales.mjs). Data only.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import HomesStrip from '../../components/HomesStrip.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
+import LuxuryReportSignup from '../../components/LuxuryReportSignup.astro';
+import { duskPhoto } from '../../data/hero-photos';
+import { site } from '../../data/site';
+import { luxury, money } from '../../data/luxury';
+import { loadLakeSales } from '../../lib/lake-sales.mjs';
+import { lakeBySlug, lakeHref } from '../../data/lakes';
+import '../../styles/luxury.css';
+
+const L = await luxury;
+const sales: any = await loadLakeSales();
+const homes = L.forSale.filter((l) => l.lakefront).sort((a, b) => b.price - a.price);
+const lakes = Object.entries((sales.lakes ?? {}) as Record<string, any>)
+  .map(([slug, s]) => ({ lake: lakeBySlug(slug), s }))
+  .filter((r) => r.lake && r.s.now.sold >= 5 && r.s.now.median)
+  .sort((a, b) => b.s.now.median - a.s.now.median);
+const top = lakes[0];
+const mtka = lakes.find((r) => r.lake!.slug === 'lake-minnetonka');
+const answer = [
+  homes.length ? `${homes.length} lakefront homes of $1 million or more are for sale around the Twin Cities now.` : '',
+  lakes.length ? `In the 12 months through ${sales.through}, ${top.lake!.name} had the highest median lakefront sale among lakes with 5 or more sales (${money(top.s.now.median)})${mtka && mtka !== top ? `, and Lake Minnetonka, by far the busiest lake, had ${mtka.s.now.sold} lakefront sales at a median of ${money(mtka.s.now.median)}` : ''}.` : '',
+].filter(Boolean).join(' ');
+const indexable = !L.preview && (homes.length >= 3 || lakes.length >= 3);
+const faq = [
+  ...(lakes.length ? [{ q: 'Which Twin Cities lake has the most expensive lakefront homes?', a: `By median lakefront sale price in the 12 months through ${sales.through}, among lakes with 5 or more sales: ${lakes.slice(0, 5).map((r) => `${r.lake!.name} (${money(r.s.now.median)}, ${r.s.now.sold} sales)`).join('; ')} (NorthstarMLS).` }] : []),
+  ...(mtka ? [{ q: 'What do Lake Minnetonka lakefront homes sell for?', a: `${mtka.s.now.sold} lakefront homes sold on Lake Minnetonka in the 12 months through ${sales.through}, at a median of ${money(mtka.s.now.median)}${mtka.s.before.median ? `, against ${mtka.s.before.sold} at ${money(mtka.s.before.median)} the year before` : ''}.` }] : []),
+  { q: 'What should I check before buying lakefront?', a: 'Frontage, the bottom and water depth at the dock, shoreline and dock permits, any lake association and its rules, septic and well if the home has them, and the lake itself (the DNR\'s LakeFinder shows depth, clarity and invasive species). Our free lake guides cover each.' },
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base breadcrumbs={[{ name: 'Luxury', href: '/luxury' }, { name: 'Luxury lakefront', href: '/luxury/lakefront' }]} noindex={!indexable}
+  title={`Luxury Lakefront Homes for Sale in Minnesota ($1M+)${homes.length ? ` (${homes.length})` : ''} | ${site.name}`}
+  description={answer || 'Lakefront homes of $1 million and up around the Twin Cities, and what lakefront sells for on each lake.'}>
+  {faq.length > 0 && <script slot="head" type="application/ld+json" set:html={ld} />}
+  <PageHero photo={duskPhoto} eyebrow="Luxury lakefront" title="Lakefront homes of $1 million and up" lede={answer || 'Lakefront homes of $1 million and up around the Twin Cities, and what lakefront sells for on each lake.'} />
+
+  {homes.length > 0 && (
+    <section class="section" aria-labelledby="lxl-homes">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">For sale now</p>
+          <h2 id="lxl-homes">$1M+ homes on the water.</h2>
+        </div>
+        <HomesStrip listings={homes} allHref="/lake-homes" allLabel="Every lake and its lakefront homes" at={L.at} show={12} />
+      </div>
+    </section>
+  )}
+
+  {lakes.length > 0 && (
+    <section class="section section--paper" aria-labelledby="lxl-lakes">
+      <div class="wrap lx-narrow">
+        <h2 id="lxl-lakes">What lakefront sold for, lake by lake</h2>
+        <p>Lakes with 5 or more lakefront sales from {sales.from} through {sales.through}, highest median first.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <thead><tr><th scope="col">Lake</th><th scope="col" class="num">Lakefront sales</th><th scope="col" class="num">Median sale price</th><th scope="col" class="num">Acres</th></tr></thead>
+            <tbody>{lakes.map((r) => (
+              <tr><th scope="row"><a href={lakeHref(r.lake!)}>{r.lake!.name}</a></th><td class="num">{r.s.now.sold}</td><td class="num">{money(r.s.now.median)}</td><td class="num">{Math.round(r.lake!.acres).toLocaleString('en-US')}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p class="lx-note">Source: NorthstarMLS sales of homes marked lakefront within 200 meters of each lake's DNR shoreline, {sales.from} through {sales.through}, counted by Huerkamp Home Group; land left out. Lake size: Minnesota DNR. Medians, not appraisals.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="lxl-faq">
+    <div class="wrap lx-narrow">
+      <h2 id="lxl-faq">Questions about luxury lakefront</h2>
+      <dl class="lx-faq">{faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}</dl>
+      <p style="margin-top:2rem">Selling lakeshore? <a href="/luxury#valuation">Get a private valuation</a>. Looking? <a href="/luxury#find">Tell us what you want</a>, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+
+  <GuidePromo slugs={['buying-on-lake-minnetonka', 'selling-a-lake-home', 'buying-a-lake-home-or-cabin']} title="Free lake guides" />
+  <LuxuryReportSignup id="lxl-r" />
+</Base>

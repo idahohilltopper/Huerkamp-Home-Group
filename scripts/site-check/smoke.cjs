@@ -395,6 +395,8 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     if (!sent) throw new Error('no luxury-valuation lead was sent');
     const report = await p.request.get(BASE + '/luxury/market-report');
     const guide = await p.request.get(BASE + '/luxury/edina');
+    const lake = await p.request.get(BASE + '/luxury/lakefront');
+    if (!lake.ok()) throw new Error('/luxury/lakefront answered ' + lake.status());
     ok('Luxury valuation form', report.ok() && guide.ok(), `lead sent with ${sent.fields?.address ? 'the address' : 'no address'}; market report ${report.status()}, Edina guide ${guide.status()}`);
   });
   // Open house sign-in (Jlopo, Nov 13, 2026): a tablet page for a team listing, no site menus, the lead goes to the host,

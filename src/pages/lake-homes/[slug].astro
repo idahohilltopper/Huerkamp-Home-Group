@@ -11,6 +11,7 @@ import AreaMap from '../../components/AreaMap.astro';
 import YlopoListings from '../../components/YlopoListings.astro';
 import MlsListings from '../../components/MlsListings.astro';
 import HomesStrip from '../../components/HomesStrip.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import { listingsData } from '../../data/listings';
 import {
   lakes, lakeHref, lakeCommunities, lakeSearchUrl, lakefrontWidgetSearch, lakeInfo, lakeGeoUrl, lakeSources, INDEX_MIN_ACRES, type Lake,
@@ -227,6 +228,8 @@ const ld = JSON.stringify([
       <p class="source">Lake outline, acreage and shoreline: {lakeSources.water}. Lakefront homes: listings marked lakefront in NorthstarMLS. Depth and water quality: <a href={`https://www.dnr.state.mn.us/lakefind/lake.html?id=${l.dnrId}`}>Minnesota DNR LakeFinder</a>.</p>
     </div>
   </section>
+  <GuidePromo slugs={l.slug === 'lake-minnetonka' ? ['buying-on-lake-minnetonka', 'selling-a-lake-home', 'buying-a-lake-home-or-cabin'] : ['buying-a-lake-home-or-cabin', 'selling-a-lake-home']} title="Free lake guides" />
+  <p class="wrap" style="margin:0 auto 2rem"><a class="link-arrow" href="/luxury/lakefront">Luxury lakefront: $1M+ homes on the water and prices by lake</a></p>
 </Base>
 
 <style>

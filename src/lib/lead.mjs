@@ -60,6 +60,7 @@ export const FORMS = {
   // Brooke Huerkamp (LUXURY_AGENTS), alternating by the person's email so a returning visitor keeps the same agent.
   'luxury-valuation':  { type: 'Seller Inquiry',  label: 'Luxury home private valuation', tags: ['Seller lead', 'Luxury lead', 'Home valuation'], luxury: true },
   'luxury-buyer':      { type: 'Property Search', label: 'Luxury home search request',    tags: ['Buyer lead', 'Luxury lead'], luxury: true },
+  'luxury-report':     { type: 'General Inquiry', label: 'Monthly luxury market report sign-up', tags: ['Luxury lead', 'Luxury market report'], luxury: true },
   'favorite':          { type: 'Saved Property',   label: 'Hot buyer: saved a home (heart)', tags: ['Buyer lead', 'Saved home', 'Hot buyer', 'Hot: saved a home'] },
   // Hot-buyer signals from known visitors (src/scripts/hot.ts). `hot`: sent by email address only, so they never change
   // the person's name, phone, tags about consent or assigned agent in Follow Up Boss; no copy to the team inbox.
