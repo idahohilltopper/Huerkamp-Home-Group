@@ -47,7 +47,9 @@ async function ask(key, params, body) {
 /** The 24 complete months before this one: { months: ['2024-12', ...], now: [from, to), before: [from, to), labels }. */
 export function windows(at = new Date()) {
   const d = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
-  const y = at.getUTCFullYear(), m = at.getUTCMonth();
+  // Closings reach the MLS days to weeks late, so until the 15th the month just ended is still filling in (Dec 1, 2026:
+  // November showed 23 $1M+ sales and read as the "slowest month"). Until then, the window ends a month earlier.
+  const y = at.getUTCFullYear(), m = at.getUTCMonth() - (at.getUTCDate() < 15 ? 1 : 0);
   const months = Array.from({ length: 24 }, (_, i) => new Date(Date.UTC(y, m - 24 + i, 1)).toISOString().slice(0, 7));
   const label = (yy, mm) => new Date(Date.UTC(yy, mm, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   return { months, now: [d(y - 1, m), d(y, m)], before: [d(y - 2, m), d(y - 1, m)], through: label(y, m - 1), from: label(y - 1, m), beforeFrom: label(y - 2, m), beforeThrough: label(y - 1, m - 1) };
