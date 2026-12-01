@@ -14,7 +14,7 @@ import { business, origin } from '../../data/schema';
 import { site } from '../../data/site';
 import {
   source, latest, REGION, history, monthLabel, money, moneyK, count, change, signed, SMALL_SAMPLE,
-  pastMonths, monthKeys, areaIn, asOfFor, archiveHref, type AreaMarket, type Metric,
+  pastMonths, monthKeys, areaIn, asOfFor, archiveHref, hasMarket, type AreaMarket, type Metric,
 } from '../../data/market';
 
 type Place = { key: string; name: string; full: string; main: string; guide: string; c?: Community; h?: Hood };
@@ -22,7 +22,7 @@ const sold = (m?: AreaMarket) => m?.closedSales?.month[1] ?? 0;
 
 export function getStaticPaths() {
   // (getStaticPaths runs on its own, so it can't use the page's other helpers.)
-  const placeOf = (c: Community): Place => ({ key: c.slug, name: c.name, full: `${c.name}, MN`, main: `/market/${c.slug}`, guide: `/communities/${c.slug}`, c });
+  const placeOf = (c: Community): Place => ({ key: c.slug, name: c.name, full: `${c.name}, MN`, main: hasMarket(c.slug) ? `/market/${c.slug}` : `/communities/${c.slug}`, guide: `/communities/${c.slug}`, c });
   const placeOfHood = (h: Hood): Place => ({ key: hoodKey(h), name: h.name, full: `${h.name}, ${CITY_NAME[h.city]}`, main: `${hoodHref(h)}#market`, guide: hoodHref(h), h });
   const sold = (m?: AreaMarket) => m?.closedSales?.month[1] ?? 0;
   const places = [...communities.map(placeOf), ...hoods.map(placeOfHood)];

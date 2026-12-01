@@ -71,4 +71,4 @@ Example: a **$230,000 condo** with 10% down at a rate a little over 7% is about 
 3. Are any **special assessments** coming?
 4. When does the **master policy** renew?
 
-Your buyer's lender and your agent should be able to check all of it. Browse [condos for sale](/condos-for-sale-mn), our [condo buildings guide](/condo-buildings) or [townhomes](/townhomes-for-sale-mn), see the [Minneapolis market](/market/minneapolis), or read [house vs. condo](/blog/the-great-divide-should-you-buy-a-single-family-house-or-a-condo). Own a condo or eyeing one? Call or text us at (612) 502-7653 and we'll check the building with you.
+Your buyer's lender and your agent should be able to check all of it. Browse [condos for sale](/condos-for-sale-mn), our [condo buildings guide](/condo-buildings) or [townhomes](/townhomes-for-sale-mn), see the [Minneapolis market](/market/minneapolis), or read [house vs. condo](/blog/2022/10/27/the-great-divide-should-you-buy-a-single-family-house-or-a-condo). Own a condo or eyeing one? Call or text us at (612) 502-7653 and we'll check the building with you.

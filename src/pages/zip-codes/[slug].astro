@@ -11,6 +11,7 @@ import detailData from '../../data/community-details.json';
 import zipTowns from '../../data/zip-towns.json';
 import { listingsData, homesHref, median, money } from '../../data/listings';
 import { searchUrl } from '../../data/ylopo';
+import { hasMarket } from '../../data/market';
 import { origin } from '../../data/schema';
 import { site } from '../../data/site';
 import CityAlert from '../../components/CityAlert.astro';
@@ -94,7 +95,7 @@ const neighbors = communities.filter((x) => x.slug !== c.slug && rows.some((r) =
       <ul class="zip-links">
         <li><a href={`/communities/${c.slug}`}><strong>Living in {c.name}</strong><span>Home prices, property taxes, commute times and what's nearby.</span></a></li>
         {live && exists(c.slug) && <li><a href={homesHref(c.slug)}><strong>{c.name} homes for sale</strong><span>Every home for sale in the city, with photos and prices.</span></a></li>}
-        <li><a href={`/market/${c.slug}`}><strong>{c.name} housing market</strong><span>Median sale price, days on market and inventory each month.</span></a></li>
+        {hasMarket(c.slug) && <li><a href={`/market/${c.slug}`}><strong>{c.name} housing market</strong><span>Median sale price, days on market and inventory each month.</span></a></li>}
       </ul>
 
       <h2>Questions about {c.name} ZIP codes</h2>

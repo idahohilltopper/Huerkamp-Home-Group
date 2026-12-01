@@ -58,4 +58,4 @@ A lot of people ask us this. My answer is **no**. I'm not seeing prices near the
 
 Right now traffic is rough. I-35W in Burnsville should ease first, and the rest runs in stages through 2030. The commute you test today won't be your commute in two years, so keep that in mind when you pick your home.
 
-Compare drive times with our [commute guide](/commute), or read [how to factor your commute into buying a home](/blog/how-to-factor-your-commute-time-in-your-home-buying-decision). Want help matching a suburb to the commute you want? Call or text us at (612) 502-7653.
+Compare drive times with our [commute guide](/commute), or read [how to factor your commute into buying a home](/blog/2022/10/27/how-to-factor-your-commute-time-in-your-home-buying-decision). Want help matching a suburb to the commute you want? Call or text us at (612) 502-7653.
