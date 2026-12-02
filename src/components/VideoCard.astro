@@ -33,4 +33,9 @@ const date = v.published ? new Date(v.published).toLocaleDateString('en-US', { m
   .vcard h3 a { color: var(--text); text-decoration: none; }
   .vcard h3 a:hover { color: var(--crimson); }
   .vcard__meta { font-size: .85rem; color: var(--text-soft); }
+  /* On a dark band (the home page's video row) the titles were dark ink on near-black: OpenSEO/Lighthouse contrast
+     failure, Dec 2, 2026. */
+  :global(.section--dark) .vcard h3 a { color: var(--on-dark); }
+  :global(.section--dark) .vcard h3 a:hover { color: var(--rose); }
+  :global(.section--dark) .vcard__meta { color: var(--on-dark-soft); }
 </style>
