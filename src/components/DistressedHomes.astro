@@ -48,7 +48,7 @@ const faq = S ? [
   description={answer || (S ? 'Short sale homes for sale in Minnesota, from NorthstarMLS, by city and price.' : 'Bank-owned, foreclosed and HUD homes for sale in Minnesota, from NorthstarMLS, by city and price.')}
   eyebrow={S ? 'Short sales' : 'Foreclosures & bank-owned'} h1={S ? 'Short sale homes for sale in Minnesota' : 'Foreclosures for sale in Minnesota'} answer={answer}
   lede={S
-    ? `Every NorthstarMLS listing whose description says it’s a short sale or needs the lender’s approval, in the Twin Cities and <a href="/minnesota-homes-for-sale">Greater Minnesota towns</a>, updated ${day}. Lowest price first. New to short sales? Read <a href="/foreclosure/buying-a-short-sale">how buying a short sale works</a>.`
+    ? `Every NorthstarMLS listing whose description says it’s a short sale or needs third-party (lender) approval, in the Twin Cities and <a href="/minnesota-homes-for-sale">Greater Minnesota towns</a>, updated ${day}. Lowest price first. New to short sales? Read <a href="/foreclosure/buying-a-short-sale">how buying a short sale works</a>.`
     : `Every NorthstarMLS listing whose description says it’s bank-owned, lender-owned, a foreclosure or a HUD home, in the Twin Cities and <a href="/minnesota-homes-for-sale">Greater Minnesota towns</a>, updated ${day}. Lowest price first. Before you bid, read <a href="/foreclosure/buying-foreclosures">how buying a foreclosure works</a>.`}
   tables={[{ h: 'By city', col: 'City', rows: byPlace }, { h: 'By home type', col: 'Type', rows: byType }]}
   note={`Picked by each listing’s own description, so a few may be missed or out of date; ask us about any home. Updated ${day}.`}
