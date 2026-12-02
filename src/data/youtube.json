@@ -7,12 +7,86 @@
  },
  "videos": [
   {
+   "id": "hPVq3k1jwDY",
+   "kind": "long",
+   "title": "Where Minnesota’s Ultra-Wealthy Choose To Live",
+   "published": "2026-12-01T22:00:23Z",
+   "seconds": null,
+   "views": 296,
+   "summary": [
+    "Where do Minnesota's ultra-wealthy choose to live? From a $50 million estate on Lake Minnetonka to exclusive waterfront compounds and luxury penthouses in downtown Minneapolis, Minnesota's ultra-luxury real estate market offers more variety than you might expect.",
+    "In this video, Minnesota real estate expert Jason Huerkamp explores the state's most exclusive communities, including Lake Minnetonka, Edina, Summit Avenue, Credit River, Medina, and the St. Croix River Valley. Discover luxury vacation homes in the Brainerd Lakes Area, Lake Vermilion, and the Whitefish Chain of Lakes.",
+    "We'll also compare luxury home prices, waterfront estates, private acreage, historic mansions, and high-end condos to reveal where Minnesota's wealthiest homebuyers are spending their money and what makes each location desirable."
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "label": "Minnesota’s Ultra Luxury Real Estate Market"
+    },
+    {
+     "t": 36,
+     "label": "What Defines Ultra Luxury in Minnesota?"
+    },
+    {
+     "t": 157,
+     "label": "Lake Minnetonka’s Most Expensive Homes"
+    },
+    {
+     "t": 281,
+     "label": "Brainerd Lakes Luxury Vacation Homes"
+    },
+    {
+     "t": 348,
+     "label": "Edina’s Wealthiest Neighborhoods"
+    },
+    {
+     "t": 479,
+     "label": "Summit Avenue’s Historic Mansions"
+    },
+    {
+     "t": 570,
+     "label": "Lake Vermilion’s Luxury Estates"
+    },
+    {
+     "t": 628,
+     "label": "Credit River’s Luxury Homes"
+    },
+    {
+     "t": 700,
+     "label": "Downtown Minneapolis Luxury Condos"
+    },
+    {
+     "t": 787,
+     "label": "Whitefish Chain Luxury Lake Homes"
+    },
+    {
+     "t": 842,
+     "label": "Medina’s Private Luxury Estates"
+    },
+    {
+     "t": 890,
+     "label": "Rochester’s Luxury Housing Market"
+    },
+    {
+     "t": 930,
+     "label": "St. Croix River Luxury Homes"
+    },
+    {
+     "t": 995,
+     "label": "Where Minnesota’s Wealthiest People Live"
+    }
+   ],
+   "topic": "Living in Minnesota",
+   "order": 0,
+   "slug": "where-minnesotas-ultra-wealthy-choose-to-live"
+  },
+  {
    "id": "6sL8WWSeB5o",
    "kind": "long",
    "title": "The COLD TRUTH About Living in Minneapolis Through Winter",
    "published": "2026-11-27T22:00:01Z",
    "seconds": null,
-   "views": 718,
+   "views": 744,
    "summary": [
     "How much does your first Minnesota winter really cost?",
     "Moving to Minnesota from a warmer state? Winter costs can catch many newcomers completely off guard! In this video, I break down all the line-item expenses of your first Minnesota winter—from heating costs and winter tires to cold-weather gear, snow removal, hidden city fines, and home insulation. I also share how Minnesotans make the most of the season with local winter activities, festivals, and outdoor fun. If you are considering a move to Minneapolis, St. Paul, or the Twin Cities area, watch this guide before making your move!"
@@ -60,7 +134,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 0,
+   "order": 1,
    "slug": "the-cold-truth-about-living-in-minneapolis-through-winter"
   },
   {
@@ -81,7 +155,7 @@
    "title": "The Reality Of The I-35W Construction Nightmare",
    "published": "2026-11-24T22:20:20Z",
    "seconds": null,
-   "views": 1169,
+   "views": 1170,
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
@@ -93,7 +167,7 @@
    "title": "Minneapolis' Condo Nightmare Is Getting Worse",
    "published": "2026-11-24T22:00:09Z",
    "seconds": null,
-   "views": 21453,
+   "views": 22275,
    "summary": [
     "In this video, I break down why Minneapolis condos are losing value while single-family homes keep moving higher. I’ll cover rising inventory, HOA dues, insurance costs, special assessments, tighter lending rules, new Minnesota HOA laws, and how the monthly cost of a condo can compare with a house or townhome."
    ],
@@ -148,7 +222,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 1,
+   "order": 2,
    "slug": "minneapolis-condo-nightmare-is-getting-worse"
   },
   {
@@ -157,7 +231,7 @@
    "title": "The billion dollar nightmare of I-94 construction",
    "published": "2026-11-23T17:41:52Z",
    "seconds": null,
-   "views": 1033,
+   "views": 1036,
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
@@ -181,7 +255,7 @@
    "title": "Minnesota Just Solved Minneapolis’ Serious Traffic Problem",
    "published": "2026-11-20T22:00:10Z",
    "seconds": null,
-   "views": 6930,
+   "views": 6969,
    "summary": [
     "In this video, I break down the major road projects reshaping commutes across the Twin Cities and what they could mean for home buyers and sellers. I’ll cover I-35W, I-494, I-94, Highway 65, Highway 252, south metro crossings, construction timelines, and why today’s painful commute may look very different by 2030."
    ],
@@ -228,7 +302,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 2,
+   "order": 3,
    "slug": "minnesota-just-solved-minneapolis-serious-traffic-problem"
   },
   {
@@ -237,7 +311,7 @@
    "title": "New Construction Deals in Lakeville",
    "published": "2026-11-18T18:45:12Z",
    "seconds": null,
-   "views": 136,
+   "views": 137,
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
@@ -261,7 +335,7 @@
    "title": "If I Were Buying A Home in Minneapolis for $1M, I’d Buy Here",
    "published": "2026-11-17T22:00:30Z",
    "seconds": null,
-   "views": 320,
+   "views": 328,
    "summary": [
     "Where should you buy a $1 million home in Minneapolis, Minnesota? With luxury home sales gaining momentum across the Twin Cities, a million-dollar budget can buy very different homes depending on the suburb. From brand-new construction and spacious properties to lakefront homes and established neighborhoods, choosing the right location makes all the difference.",
     "In this video, Minnesota real estate expert Jason Huerkamp compares six suburbs around Minneapolis: Lakeville, Prior Lake, Plymouth, Blaine, Lake Elmo, and Faribault. Discover what $1 million buys in each location, including home sizes, lot sizes, luxury amenities, lake access, and the trade-offs between new construction and older homes.",
@@ -310,7 +384,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 3,
+   "order": 4,
    "slug": "if-i-were-buying-a-home-in-minneapolis-for-1m-id-buy-here"
   },
   {
@@ -388,7 +462,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 4,
+   "order": 5,
    "slug": "selling-a-minnesota-home-the-costs-nobody-warns-you-about"
   },
   {
@@ -409,7 +483,7 @@
    "title": "Should you buy at 7% or wait",
    "published": "2026-11-12T21:18:32Z",
    "seconds": null,
-   "views": 142,
+   "views": 143,
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
@@ -482,7 +556,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 5,
+   "order": 6,
    "slug": "rent-vs-buy-in-minneapolis-the-math-nobody-tells-you"
   },
   {
@@ -560,7 +634,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 6,
+   "order": 7,
    "slug": "is-this-the-worst-time-ever-to-buy-a-home-in-minnesota"
   },
   {
@@ -624,7 +698,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 7,
+   "order": 8,
    "slug": "the-minneapolis-housing-forecast-nobody-wants-to-hear"
   },
   {
@@ -704,7 +778,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 8,
+   "order": 9,
    "slug": "7-scary-things-we-find-in-minnesota-home-inspections"
   },
   {
@@ -784,7 +858,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 9,
+   "order": 10,
    "slug": "minneapolis-home-sellers-have-a-decision-to-make"
   },
   {
@@ -848,7 +922,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 10,
+   "order": 11,
    "slug": "new-interest-rates-could-paralyze-minneapolis-housing-market"
   },
   {
@@ -900,7 +974,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 11,
+   "order": 12,
    "slug": "builders-are-slashing-prices-in-the-minneapolis-metro"
   },
   {
@@ -948,7 +1022,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 12,
+   "order": 13,
    "slug": "the-minnesota-exodus-everyone-talks-about-is-wrong"
   },
   {
@@ -1010,7 +1084,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 13
+   "order": 14
   },
   {
    "id": "LzXzz3JRNS4",
@@ -1073,7 +1147,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 14,
+   "order": 15,
    "slug": "this-will-be-worse-than-a-housing-market-crash-in-minneapolis"
   },
   {
@@ -1129,7 +1203,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 15,
+   "order": 16,
    "slug": "which-major-minnesota-city-is-the-best-place-to-live"
   },
   {
@@ -1189,7 +1263,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 16,
+   "order": 17,
    "slug": "something-doesnt-add-up-in-the-minneapolis-housing-market"
   },
   {
@@ -1249,7 +1323,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 17,
+   "order": 18,
    "slug": "minnesota-just-ranked-for-quality-of-life-in-the-u-s-heres-why"
   },
   {
@@ -1301,7 +1375,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 18,
+   "order": 19,
    "slug": "never-buy-these-types-of-homes-in-minnesota"
   },
   {
@@ -1361,7 +1435,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 19,
+   "order": 20,
    "slug": "ranking-the-best-and-worst-places-to-live-in-minnesota"
   },
   {
@@ -1417,7 +1491,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 20,
+   "order": 21,
    "slug": "what-they-dont-tell-you-about-living-in-minnesota"
   },
   {
@@ -1461,7 +1535,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 21,
+   "order": 22,
    "slug": "homes-that-are-practically-worthless-right-now-in-minnesota"
   },
   {
@@ -1509,7 +1583,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 22,
+   "order": 23,
    "slug": "housing-inventory-hits-a-7-year-high-in-minnesota-minneapolis-market-update"
   },
   {
@@ -1553,7 +1627,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 23,
+   "order": 24,
    "slug": "these-4-new-minnesota-laws-are-insane-in-a-good-way"
   },
   {
@@ -1613,7 +1687,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 24,
+   "order": 25,
    "slug": "sellers-losing-money-in-minneapolis-heres-whats-actually-happening"
   },
   {
@@ -1665,7 +1739,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 25,
+   "order": 26,
    "slug": "minneapolis-mega-projects-that-will-transform-minnesota"
   },
   {
@@ -1713,7 +1787,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 26,
+   "order": 27,
    "slug": "if-i-had-750k-to-buy-in-minneapolis-id-buy-here"
   },
   {
@@ -1766,7 +1840,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 27,
+   "order": 28,
    "slug": "minneapolis-homeowners-are-finally-selling-twin-cities-housing-market"
   },
   {
@@ -1815,7 +1889,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 28,
+   "order": 29,
    "slug": "why-wall-street-is-quietly-buying-up-minneapolis-homes"
   },
   {
@@ -1872,7 +1946,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 29,
+   "order": 30,
    "slug": "how-massive-data-centers-are-quietly-reshaping-minneapolis-real-estate"
   },
   {
@@ -1945,7 +2019,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 30,
+   "order": 31,
    "slug": "best-places-to-retire-in-minneapolis"
   },
   {
@@ -2002,7 +2076,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 31,
+   "order": 32,
    "slug": "bloomington-vs-woodbury-which-minneapolis-suburb-is-right-for-you"
   },
   {
@@ -2054,7 +2128,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 32,
+   "order": 33,
    "slug": "minnesota-just-landed-the-biggest-thing-in-decades"
   },
   {
@@ -2107,7 +2181,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 33,
+   "order": 34,
    "slug": "moving-to-minneapolis-suburbs-vs-the-city-full-breakdown"
   },
   {
@@ -2156,7 +2230,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 34,
+   "order": 35,
    "slug": "the-california-exodus-to-minneapolis-is-bigger-than-anyone-thought"
   },
   {
@@ -2209,7 +2283,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 35,
+   "order": 36,
    "slug": "the-minneapolis-suburbs-that-will-be-unrecognizable-by-2050"
   },
   {
@@ -2254,7 +2328,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 36,
+   "order": 37,
    "slug": "why-minneapolis-housing-market-is-frozen-in-place"
   },
   {
@@ -2302,7 +2376,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 37,
+   "order": 38,
    "slug": "what-nobody-tells-you-about-old-vs-new-homes-in-minneapolis"
   },
   {
@@ -2346,7 +2420,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 38,
+   "order": 39,
    "slug": "the-biggest-mistake-minneapolis-sellers-are-making-right-now"
   },
   {
@@ -2399,7 +2473,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 39,
+   "order": 40,
    "slug": "minneapolis-next-biggest-suburb-is-growing-faster-than-anyone-predicted"
   },
   {
@@ -2448,7 +2522,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 40,
+   "order": 41,
    "slug": "minneapolis-just-broke-ground-on-its-most-exciting-riverfront-project"
   },
   {
@@ -2504,7 +2578,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 41,
+   "order": 42,
    "slug": "minneapolis-housing-market-has-completely-fractured"
   },
   {
@@ -2552,7 +2626,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 42,
+   "order": 43,
    "slug": "avoid-moving-to-the-wrong-minneapolis-suburb"
   },
   {
@@ -2610,7 +2684,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 43
+   "order": 44
   },
   {
    "id": "0BEEkRxEUnQ",
@@ -2649,7 +2723,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 44,
+   "order": 45,
    "slug": "minneapolis-is-sitting-on-a-housing-market-time-bomb"
   },
   {
@@ -2697,7 +2771,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 45,
+   "order": 46,
    "slug": "why-minneapolis-is-the-opposite-of-every-other-major-u-s-city"
   },
   {
@@ -2730,7 +2804,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 46,
+   "order": 47,
    "slug": "every-minneapolis-suburb-ranked-by-appreciation-2015-2025"
   },
   {
@@ -2790,7 +2864,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 47,
+   "order": 48,
    "slug": "minneapolis-home-buyers-are-doing-something-unexpected"
   },
   {
@@ -2850,7 +2924,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 48,
+   "order": 49,
    "slug": "the-problem-with-living-in-st-paul-nobody-talks-about"
   },
   {
@@ -2902,7 +2976,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 49,
+   "order": 50,
    "slug": "the-750m-project-transforming-this-minneapolis-suburb"
   },
   {
@@ -2946,7 +3020,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 50,
+   "order": 51,
    "slug": "why-this-charming-river-town-near-minneapolis-is-so-underrated"
   },
   {
@@ -3036,7 +3110,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 51
+   "order": 52
   },
   {
    "id": "nyv9dwyHU-A",
@@ -3119,7 +3193,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 52,
+   "order": 53,
    "slug": "inside-one-of-minneapoliss-best-suburbs-shakopee-mn"
   },
   {
@@ -3171,7 +3245,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 53,
+   "order": 54,
    "slug": "why-minneapolis-is-growing-backwards"
   },
   {
@@ -3219,7 +3293,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 54,
+   "order": 55,
    "slug": "small-towns-near-minneapolis-people-are-quietly-moving-to"
   },
   {
@@ -3269,7 +3343,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 55
+   "order": 56
   },
   {
    "id": "pLK5X9YbFEA",
@@ -3329,7 +3403,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 56,
+   "order": 57,
    "slug": "minneapolis-shakopee-will-never-be-the-same"
   },
   {
@@ -3379,7 +3453,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 57,
+   "order": 58,
    "slug": "minneapolis-cheapest-vs-most-expensive-neighborhoods"
   },
   {
@@ -3444,7 +3518,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 58,
+   "order": 59,
    "slug": "the-minneapolis-migration-story-nobody-is-talking-about"
   },
   {
@@ -3500,7 +3574,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 59,
+   "order": 60,
    "slug": "its-finally-become-impossible-to-move-to-wayzata-mn"
   },
   {
@@ -3526,7 +3600,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 60,
+   "order": 61,
    "slug": "living-in-minneapolis-top-5-golf-course-communities"
   },
   {
@@ -3575,7 +3649,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 61,
+   "order": 62,
    "slug": "why-this-st-paul-neighborhood-has-become-so-irresistible"
   },
   {
@@ -3647,7 +3721,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 62,
+   "order": 63,
    "slug": "minneapolis-housing-crisis-the-data-no-ones-showing-you"
   },
   {
@@ -3713,7 +3787,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 63,
+   "order": 64,
    "slug": "why-minneapolis-is-the-most-underrated-economic-powerhouse-in-america"
   },
   {
@@ -3726,7 +3800,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 64
+   "order": 65
   },
   {
    "id": "zlcnfSa3QS4",
@@ -3777,7 +3851,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 65,
+   "order": 66,
    "slug": "a-realistic-driving-tour-of-downtown-st-paul-mn-2026-update"
   },
   {
@@ -3825,7 +3899,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 66,
+   "order": 67,
    "slug": "the-honest-reality-of-living-in-bloomington-minnesota"
   },
   {
@@ -3862,7 +3936,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 67,
+   "order": 68,
    "slug": "avoid-these-5-minneapolis-suburbs-if-you-are-from-out-of-state"
   },
   {
@@ -3956,7 +4030,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 68,
+   "order": 69,
    "slug": "driving-tour-of-minneapolis-fastest-growing-suburb-lakeville"
   },
   {
@@ -4005,7 +4079,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 69,
+   "order": 70,
    "slug": "5-reasons-not-to-retire-in-minneapolis-mn"
   },
   {
@@ -4049,7 +4123,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 70,
+   "order": 71,
    "slug": "which-is-minneapolis-best-area-north-vs-east-vs-south-vs-west"
   },
   {
@@ -4123,7 +4197,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 71,
+   "order": 72,
    "slug": "8-billion-in-data-centers-is-about-to-change-these-3-minneapolis-suburbs-forever"
   },
   {
@@ -4159,7 +4233,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 72,
+   "order": 73,
    "slug": "why-these-minneapolis-homes-arent-selling-but-others-are"
   },
   {
@@ -4224,7 +4298,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 73,
+   "order": 74,
    "slug": "massive-new-megaprojects-coming-to-minneapolis-in-2026"
   },
   {
@@ -4280,7 +4354,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 74,
+   "order": 75,
    "slug": "top-7-luxury-suburbs-in-the-twin-cities-minnesota"
   },
   {
@@ -4340,7 +4414,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 75,
+   "order": 76,
    "slug": "minneapolis-eden-prairie-will-never-be-the-same"
   },
   {
@@ -4396,7 +4470,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 76,
+   "order": 77,
    "slug": "why-mall-of-americas-waterpark-will-change-minneapolis-forever"
   },
   {
@@ -4440,7 +4514,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 77,
+   "order": 78,
    "slug": "the-minneapolis-suburbs-nobody-talks-about-but-should"
   },
   {
@@ -4504,7 +4578,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 78,
+   "order": 79,
    "slug": "massive-changes-coming-to-minneapolis-in-2026"
   },
   {
@@ -4560,7 +4634,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 79,
+   "order": 80,
    "slug": "st-paul-vs-minneapolis-which-is-better-for-you"
   },
   {
@@ -4622,7 +4696,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 80
+   "order": 81
   },
   {
    "id": "0Ug_INUjDMc",
@@ -4670,7 +4744,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 81,
+   "order": 82,
    "slug": "touring-one-of-the-rarest-homes-in-minneapolis-most-prestigious-neigborhood"
   },
   {
@@ -4722,7 +4796,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 82,
+   "order": 83,
    "slug": "whats-suddenly-happening-to-minneapolis-home-values"
   },
   {
@@ -4774,7 +4848,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 83,
+   "order": 84,
    "slug": "a-driving-tour-of-minneapolis-most-desirable-suburb-edina-minnesota"
   },
   {
@@ -4822,7 +4896,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 84,
+   "order": 85,
    "slug": "5-reasons-why-minneapolis-will-thrive-over-the-next-10-years"
   },
   {
@@ -4882,7 +4956,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 85,
+   "order": 86,
    "slug": "where-the-old-money-choose-to-live-in-minneapolis-mn"
   },
   {
@@ -4938,7 +5012,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 86,
+   "order": 87,
    "slug": "minneapolis-housing-market-just-shifted"
   },
   {
@@ -4974,7 +5048,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 87,
+   "order": 88,
    "slug": "ive-lived-in-minneapolis-all-my-life-my-honest-thoughts"
   },
   {
@@ -5010,7 +5084,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 88,
+   "order": 89,
    "slug": "never-buy-these-types-of-homes-in-minneapolis"
   },
   {
@@ -5042,7 +5116,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 89,
+   "order": 90,
    "slug": "the-real-truth-about-living-in-minneapolis-minnesota"
   },
   {
@@ -5074,7 +5148,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 90,
+   "order": 91,
    "slug": "ranking-minneapolis-best-and-worst-suburbs-tier-list"
   },
   {
@@ -5106,7 +5180,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 91,
+   "order": 92,
    "slug": "if-i-could-live-anywhere-in-minneapolis-in-2026-id-move-here"
   },
   {
@@ -5138,7 +5212,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 92,
+   "order": 93,
    "slug": "mistake-people-make-when-moving-to-minneapolis"
   },
   {
@@ -5168,7 +5242,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 93
+   "order": 94
   },
   {
    "id": "yePHad_d-vw",
@@ -5180,7 +5254,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 94
+   "order": 95
   },
   {
    "id": "ziB03wbfloQ",
@@ -5227,7 +5301,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 95,
+   "order": 96,
    "slug": "inside-a-5-bedroom-luxury-home-in-inver-grove-heights-minnesota"
   },
   {
@@ -5288,7 +5362,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 96,
+   "order": 97,
    "slug": "new-construction-home-in-minnesota-lake-elmo-mn"
   },
   {
@@ -5336,7 +5410,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 97,
+   "order": 98,
    "slug": "6-twin-cities-towns-locals-love-but-dont-want-you-to-know-about"
   },
   {
@@ -5355,7 +5429,7 @@
    ],
    "chapters": [],
    "topic": "Home tours",
-   "order": 98,
+   "order": 99,
    "slug": "iconic-1885-st-paul-brownstone-is-for-sale-you-have-to-see-inside"
   },
   {
@@ -5409,7 +5483,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 99,
+   "order": 100,
    "slug": "1-000-000-new-construction-home-in-minnesota-lake-elmo-luxury-tour"
   },
   {
@@ -5455,7 +5529,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 100,
+   "order": 101,
    "slug": "best-real-estate-agent-in-twin-cities-ranked-by-reviews-and-results"
   },
   {
@@ -5527,7 +5601,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 101,
+   "order": 102,
    "slug": "i-ranked-twin-cities-neighborhoods-heres-the-truth"
   },
   {
@@ -5598,7 +5672,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 102,
+   "order": 103,
    "slug": "minnesota-land-fraud-alert-protect-your-home-from-deed-and-title-theft"
   },
   {
@@ -5636,7 +5710,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 103,
+   "order": 104,
    "slug": "this-2-25m-lake-house-will-blow-you-away-prior-lake-minnesota"
   },
   {
@@ -5653,7 +5727,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 104,
+   "order": 105,
    "slug": "home-insurance-savings-most-people-miss"
   },
   {
@@ -5717,7 +5791,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 105,
+   "order": 106,
    "slug": "house-hunting-headache-this-lakeville-mn-home-solves-it"
   },
   {
@@ -5757,7 +5831,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 106,
+   "order": 107,
    "slug": "never-buy-a-home-in-minnesota-until-you-watch-this-7-costly-mistakes"
   },
   {
@@ -5789,7 +5863,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 107,
+   "order": 108,
    "slug": "this-massive-lakeville-villa-will-take-your-breath-away"
   },
   {
@@ -5821,7 +5895,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 108,
+   "order": 109,
    "slug": "never-make-these-7-costly-home-renovation-mistakes"
   },
   {
@@ -5854,7 +5928,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 109,
+   "order": 110,
    "slug": "speed-tour-600k-new-construction-home-in-lakeville"
   },
   {
@@ -5887,7 +5961,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 110,
+   "order": 111,
    "slug": "this-lakeville-home-just-hit-the-market-new-construction-in-minnesota"
   },
   {
@@ -5919,7 +5993,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 111,
+   "order": 112,
    "slug": "you-wont-believe-what-600k-gets-you-in-lakeville"
   },
   {
@@ -5932,7 +6006,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 112
+   "order": 113
   },
   {
    "id": "09nOTdKeliM",
@@ -5961,7 +6035,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 113
+   "order": 114
   },
   {
    "id": "k2zWcQnzKZY",
@@ -5992,7 +6066,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 114,
+   "order": 115,
    "slug": "the-perfect-new-home-actually-exists-in-prior-lake"
   },
   {
@@ -6024,7 +6098,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 115,
+   "order": 116,
    "slug": "new-dr-horton-home-ends-buyer-frustration-in-farmington-mn"
   },
   {
@@ -6056,7 +6130,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 116,
+   "order": 117,
    "slug": "must-see-affordable-homes-in-lakevilles-hottest-community"
   },
   {
@@ -6088,7 +6162,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 117,
+   "order": 118,
    "slug": "stunning-turn-key-home-just-listed-in-lakeville-mn"
   },
   {
@@ -6109,7 +6183,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 118,
+   "order": 119,
    "slug": "home-buyers-will-notice-these-quick-property-upgrades"
   },
   {
@@ -6141,7 +6215,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 119,
+   "order": 120,
    "slug": "your-dream-home-in-farmington-mn-costs-less-than-you-think"
   },
   {
@@ -6173,7 +6247,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 120,
+   "order": 121,
    "slug": "modern-luxury-in-shakopees-whispering-waters-new-construction-mn"
   },
   {
@@ -6205,7 +6279,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 121,
+   "order": 122,
    "slug": "luxury-golf-communitys-most-stunning-new-build-prior-lake-mn"
   },
   {
@@ -6237,7 +6311,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 122,
+   "order": 123,
    "slug": "whats-new-in-woodbury-mn-lennars-westwind-model-home-tour"
   },
   {
@@ -6269,7 +6343,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 123,
+   "order": 124,
    "slug": "fall-in-love-with-lakevilles-perfect-new-home-in-minnesota"
   },
   {
@@ -6301,7 +6375,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 124,
+   "order": 125,
    "slug": "lakeville-mn-twin-homes-the-secret-housing-alternative"
   },
   {
@@ -6333,7 +6407,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 125,
+   "order": 126,
    "slug": "what-every-seller-must-know-about-cash-offers-in-the-market"
   },
   {
@@ -6365,7 +6439,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 126,
+   "order": 127,
    "slug": "south-metros-most-affordable-new-construction-homes-in-minnesota"
   },
   {
@@ -6397,7 +6471,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 127,
+   "order": 128,
    "slug": "twin-cities-home-inspection-secrets-revealed-avoid-costly-mistakes"
   },
   {
@@ -6429,7 +6503,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 128,
+   "order": 129,
    "slug": "new-build-in-rosemount-mn-is-this-the-one"
   },
   {
@@ -6461,7 +6535,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 129,
+   "order": 130,
    "slug": "master-your-credit-score-before-your-next-mortgage"
   },
   {
@@ -6493,7 +6567,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 130,
+   "order": 131,
    "slug": "million-dollar-home-on-2-5-acres-prior-lake-mn"
   },
   {
@@ -6525,7 +6599,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 131,
+   "order": 132,
    "slug": "explore-highview-ridge-in-lakeville-mn-a-community-youll-love"
   },
   {
@@ -6558,7 +6632,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 132,
+   "order": 133,
    "slug": "the-ultimate-garage-lakeville-mn"
   },
   {
@@ -6590,7 +6664,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 133,
+   "order": 134,
    "slug": "hidden-gem-with-prior-lake-mn-views"
   },
   {
@@ -6622,7 +6696,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 134,
+   "order": 135,
    "slug": "lakevilles-newest-community-new-construction-homes-in-minnesota"
   },
   {
@@ -6658,7 +6732,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 135,
+   "order": 136,
    "slug": "modern-elegance-prior-lake-home-tour"
   },
   {
@@ -6690,7 +6764,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 136,
+   "order": 137,
    "slug": "20-bedroom-home-sleeps-80-spooner-lake-island-oasis"
   },
   {
@@ -6722,7 +6796,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 137,
+   "order": 138,
    "slug": "caramore-crossing-the-ideal-rosemount-mn-neighborhood"
   },
   {
@@ -6754,7 +6828,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 138,
+   "order": 139,
    "slug": "exclusive-tour-of-big-sky-estates-in-savage-mn"
   },
   {
@@ -6786,7 +6860,7 @@
     }
    ],
    "topic": "Home tours",
-   "order": 139,
+   "order": 140,
    "slug": "step-inside-credit-rivers-best-new-builds-by-cuddigan-homes"
   },
   {
@@ -6819,7 +6893,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 140,
+   "order": 141,
    "slug": "experience-luxury-living-at-credit-river-ranch-acreage-lots"
   },
   {
@@ -6853,7 +6927,7 @@
     }
    ],
    "topic": "Market updates",
-   "order": 141,
+   "order": 142,
    "slug": "chaska-minnesotas-hidden-gem-for-home-buyers"
   },
   {
@@ -6891,7 +6965,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 142,
+   "order": 143,
    "slug": "is-oak-creek-the-hottest-new-neighborhood-in-chaska"
   },
   {
@@ -6930,7 +7004,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 143,
+   "order": 144,
    "slug": "bridle-creek-in-jordan-mn-new-construction-community"
   },
   {
@@ -6967,7 +7041,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 144,
+   "order": 145,
    "slug": "highview-park-in-shakopee-mn-new-construction-twin-homes-community"
   },
   {
@@ -7003,7 +7077,7 @@
     }
    ],
    "topic": "Suburbs & neighborhoods",
-   "order": 145,
+   "order": 146,
    "slug": "6-million-dollar-clubhouse-in-this-lakeville-mn-neighborhood"
   },
   {
@@ -7041,7 +7115,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 146,
+   "order": 147,
    "slug": "lakeshore-living-minnesota-and-wisconsin-lakefront-buying-guide"
   },
   {
@@ -7054,7 +7128,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 147
+   "order": 148
   },
   {
    "id": "xoLo1W0i8hQ",
@@ -7068,7 +7142,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 148,
+   "order": 149,
    "slug": "stunning-prior-lake-estate-perfect-for-hosting"
   },
   {
@@ -7104,7 +7178,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 149,
+   "order": 150,
    "slug": "listing-tour-13822-grothe-circle-apple-valley-mn"
   },
   {
@@ -7145,7 +7219,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 150,
+   "order": 151,
    "slug": "steps-to-sell-your-home"
   },
   {
@@ -7181,7 +7255,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 151,
+   "order": 152,
    "slug": "2-1-buydown-how-does-that-help-you"
   },
   {
@@ -7217,7 +7291,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 152,
+   "order": 153,
    "slug": "steps-in-buying-a-home"
   },
   {
@@ -7253,7 +7327,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 153,
+   "order": 154,
    "slug": "pros-and-cons-of-selling-in-winter-living-in-minneapolis-minnesota"
   },
   {
@@ -7285,7 +7359,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 154,
+   "order": 155,
    "slug": "what-does-600-000-get-you-in-lakeville-minnesota"
   },
   {
@@ -7330,7 +7404,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 155,
+   "order": 156,
    "slug": "living-in-farmington-minnesota-moving-to-farmington-minnesota"
   },
   {
@@ -7379,7 +7453,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 156,
+   "order": 157,
    "slug": "living-in-lakeville-minnesota-moving-to-lakeville-minnesota"
   },
   {
@@ -7432,7 +7506,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 157,
+   "order": 158,
    "slug": "living-in-prior-lake-minnesota-moving-to-prior-lake-minnesota"
   },
   {
@@ -7460,7 +7534,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 158,
+   "order": 159,
    "slug": "what-does-675-000-get-you-in-lakeville-minnesota"
   },
   {
@@ -7488,7 +7562,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 159,
+   "order": 160,
    "slug": "what-does-460-000-get-you-in-burnsville-minnesota-a-dream-home"
   },
   {
@@ -7533,7 +7607,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 160,
+   "order": 161,
    "slug": "living-in-burnsville-minnesota-moving-to-burnsville-minnesota"
   },
   {
@@ -7586,7 +7660,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 161,
+   "order": 162,
    "slug": "living-in-apple-valley-minnesota-moving-to-apple-valley-minnesota"
   },
   {
@@ -7651,7 +7725,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 162,
+   "order": 163,
    "slug": "dont-move-to-minnesota-10-reasons-not-to-live-in-minnesota"
   },
   {
@@ -7696,7 +7770,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 163,
+   "order": 164,
    "slug": "living-in-eden-prairie-minnesota-in-2022-moving-to-eden-prairie-minnesota"
   },
   {
@@ -7760,7 +7834,7 @@
     }
    ],
    "topic": "Living in Minnesota",
-   "order": 164,
+   "order": 165,
    "slug": "move-to-minnesota-10-reasons-to-live-in-minneapolis-minnesota"
   },
   {
