@@ -814,6 +814,9 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
   // (a blocker or bot), not a site error; a missing file still reports "script failed".
   await step('Error reporter: blocked script', async () => {
     const bc = await b.newContext();
+    // Safari's engine in Playwright doesn't let tests intercept sendBeacon, so the report would slip past the check;
+    // without sendBeacon the page sends the same report with fetch, which can be intercepted (Dec 2, 2026).
+    await bc.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'sendBeacon', { value: undefined, configurable: true }); } catch {} });
     const sent = [];
     await bc.route('**/api/client-error', async (r) => { sent.push(r.request().postDataJSON?.() ?? JSON.parse(r.request().postData() || '{}')); await r.fulfill({ status: 202, body: '{}' }); });
     let aborted = '';
