@@ -261,7 +261,9 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await btn.click();
     await p.waitForFunction(() => !new URLSearchParams(location.search).get('place') && !!new URLSearchParams(location.search).get('bbox'), null, { timeout: 15000 });
     await p.waitForSelector('[data-results] .lcard', { timeout: 20000 });
-    await p.waitForTimeout(1000);
+    // The map can take a moment to redraw after the outline is removed (Dec 2, 2026: two runs read it after 1 s and
+    // still saw it; by hand it was gone every time), so wait up to 6 s for it to clear before judging.
+    await p.waitForFunction(() => { const { kind, map } = window.__hsMap; return kind === 'main' ? map.queryRenderedFeatures({ layers: ['place-line', 'place-fill'].filter((l) => map.getLayer(l)) }).length === 0 : !map.__place; }, null, { timeout: 6000 }).catch(() => {});
     const outline = await p.evaluate(() => {
       const { kind, map } = window.__hsMap;
       if (kind === 'main') return map.queryRenderedFeatures({ layers: ['place-line', 'place-fill'].filter((l) => map.getLayer(l)) }).length;
