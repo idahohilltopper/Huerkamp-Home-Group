@@ -1,17 +1,34 @@
 ---
-// Short sales & foreclosure hub: the guides for homeowners (behind on payments, the Minnesota process, short
-// sales), the buyer guide, free counseling, related posts, and the confidential help form.
+// Short sales & foreclosure hub: the guides for homeowners (behind on payments, the Minnesota process, stopping a
+// foreclosure, redemption), for sellers (short sales, deeds in lieu, taxes), for buyers (short sales, bank-owned and
+// HUD homes, sheriff's sales, homes for sale now), other situations (tax forfeiture, contract for deed, association
+// dues, renters), the Minnesota timeline, free counseling, the free guides, related posts and the confidential form.
+// Expanded Dec 2, 2026 (src/data/foreclosure-more.ts).
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
 import ForeclosureForm from '../../components/ForeclosureForm.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import { fguides, fguideHref, HOC, EXPERIENCE } from '../../data/foreclosure';
 import { getPosts } from '../../data/blog';
 import reviews from '../../data/reviews.json';
 import { site } from '../../data/site';
 
 const owners = fguides.filter((x) => x.audience === 'owner');
+const sellers = fguides.filter((x) => x.audience === 'seller');
 const buyers = fguides.filter((x) => x.audience === 'buyer');
+const other = fguides.filter((x) => x.audience === 'other');
+// The Minnesota timeline for a foreclosure by advertisement (each step's law is on the process guide).
+const timeline = [
+  ['Day 36 to 45', 'Your servicer must try to reach you by phone and send a written notice of your options (12 CFR 1024.39).'],
+  ['Before it starts', 'A notice that free foreclosure counseling is available (Minn. Stat. 580.021).'],
+  ['After 120 days behind', 'The earliest a servicer can generally make the first foreclosure filing (12 CFR 1024.41(f)).'],
+  ['Six weeks of notice', 'The notice of sale runs in a legal newspaper for six weeks and is served on you at least four weeks before the sale (580.03), with the “Help for Homeowners in Foreclosure” notice (580.041).'],
+  ['15 days before the sale', 'Last day to record a homestead postponement affidavit (580.07). Keep applying for help: a complete application before midnight of the 7th business day before the sale must be evaluated (582.043).'],
+  ['The sheriff’s sale', 'The home is auctioned; the winner gets a sheriff’s certificate, not the keys.'],
+  ['Redemption, usually six months', 'You can live there, redeem or sell (580.23). Twelve months in some cases; five weeks after a postponement.'],
+  ['The end of redemption', 'If you haven’t redeemed or sold, you must be out by 11:59 p.m. on the date in your notice (580.04).'],
+];
 const postPaths = [...new Set(fguides.flatMap((g) => g.posts ?? []))];
 const posts = (await getPosts()).filter((p) => postPaths.includes(p.data.path)).slice(0, 6);
 const g = reviews.summary.google;
@@ -25,10 +42,10 @@ const faq = [
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
 <Base breadcrumbs={[{ name: 'Short sales & foreclosure', href: '/foreclosure' }]}
-  title={`Short Sales & Foreclosure Help in Minnesota | ${site.name}`}
-  description="Behind on your mortgage in Minnesota? Plain-English guides to your options, the foreclosure timeline and redemption period, short sales, and buying foreclosures in the Twin Cities.">
+  title={`Foreclosure Help & Short Sales in Minnesota: ${fguides.length} Guides | ${site.name}`}
+  description="Behind on your mortgage in Minnesota? Plain-English guides to stopping a foreclosure, the timeline and redemption period, short sales and deeds in lieu, taxes, buying foreclosures and sheriff’s sales, with the law behind each step.">
   <script slot="head" type="application/ld+json" set:html={ld} />
-  <PageHero eyebrow="Short sales & foreclosure" title="Behind on your mortgage? You have more options than you think."
+  <PageHero eyebrow="Foreclosure help & short sales" title="Behind on your mortgage? You have more options than you think."
     lede="Minnesota law gives homeowners real time and real choices, from catching up to selling on your own terms. These guides explain each step and deadline in plain English, with the law behind it. When you're ready, we'll talk it through privately." />
 
   <section class="section">
@@ -43,12 +60,40 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
     </div>
   </section>
 
-  <section class="section section--paper">
+  <section class="section section--paper" aria-labelledby="tl-title">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">For buyers</p><h2>Buying a foreclosure or short sale</h2></div>
-      <ul class="dcards">{buyers.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}</ul>
+      <div class="head"><p class="eyebrow">The Minnesota timeline</p><h2 id="tl-title">How a Minnesota foreclosure unfolds</h2></div>
+      <ol class="tline">{timeline.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
+      <p class="fine">Most Minnesota home foreclosures are “by advertisement,” without a court case. Every step and its law: <a href="/foreclosure/minnesota-foreclosure-process">the Minnesota foreclosure process</a>.</p>
     </div>
   </section>
+
+  <section class="section" aria-labelledby="sell-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Selling</p><h2 id="sell-title">Short sales and deeds in lieu</h2></div>
+      <ul class="dcards">{sellers.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}<li><a href="/short-sales"><strong>Short sales with our team</strong><span>How we handle short sales, step by step, with our partner law firm.</span></a></li></ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="buy-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">For buyers</p><h2 id="buy-title">Buying a foreclosure or short sale</h2></div>
+      <ul class="dcards">
+        <li><a href="/foreclosures-for-sale-mn"><strong>Foreclosures for sale now</strong><span>Bank-owned, foreclosed and HUD homes listed in NorthstarMLS.</span></a></li>
+        <li><a href="/short-sales-for-sale-mn"><strong>Short sales for sale now</strong><span>Listings that say they need the lender’s approval.</span></a></li>
+        {buyers.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="other-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Other situations</p><h2 id="other-title">Property taxes, contracts for deed, association dues and renters</h2></div>
+      <ul class="dcards">{other.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <GuidePromo slugs={['minnesota-foreclosure-guide', 'minnesota-short-sale-guide']} title="Free guides" />
 
   {posts.length > 0 && (
     <section class="section" aria-labelledby="posts-title">
@@ -81,6 +126,12 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
   .hoc h2 { margin: 0 0 .5rem; font: 500 1.45rem/1.2 var(--serif); }
   .hoc p { font-size: 1.08rem; }
   .dcall { margin-top: 2rem; font-size: 1.15rem; }
+  .tline { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; max-width: 52rem; border-left: 3px solid var(--crimson); }
+  .tline li { display: grid; grid-template-columns: minmax(9rem, 12rem) 1fr; gap: 1rem; padding: .6rem 0 .6rem 1.25rem; }
+  @media (max-width: 600px) { .tline li { grid-template-columns: 1fr; gap: .2rem; } }
+  .tline strong { font: 600 1.15rem/1.3 var(--serif); }
+  .tline span { color: var(--text-soft); }
+  .section--paper .dcards a { background: var(--bg); }
   .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
   .faq { display: grid; gap: .75rem; max-width: 52rem; }
   .faq details { padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); }

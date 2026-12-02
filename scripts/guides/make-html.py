@@ -12,6 +12,7 @@ from guides_content4 import GUIDES4
 from guides_content5 import GUIDES5
 from guides_content6 import GUIDES6
 from guides_content7 import GUIDES7
+from guides_content8 import GUIDES8
 
 HERE = Path(__file__).resolve().parent
 FOOT = '<strong>Huerkamp Home Group</strong> · Keller Williams Preferred Realty<br>(612) 502-7653 · huerkamphomes.com'
@@ -71,6 +72,6 @@ def page(g):
 
 
 if __name__ == '__main__':
-    for g in GUIDES + GUIDES2 + GUIDES3 + GUIDES4 + GUIDES5 + GUIDES6 + GUIDES7:
+    for g in GUIDES + GUIDES2 + GUIDES3 + GUIDES4 + GUIDES5 + GUIDES6 + GUIDES7 + GUIDES8:
         (HERE / f"{g['slug']}.html").write_text(page(g))
         print('wrote', g['slug'], sum(len(t) for _, t in g['parts']), 'tips')

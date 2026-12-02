@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
 import ForeclosureForm from '../../components/ForeclosureForm.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import { fguides, fguideHref, HOC, CHECKED, type FGuide } from '../../data/foreclosure';
 import { getPosts } from '../../data/blog';
 import { videos } from '../../data/youtube';
@@ -18,19 +19,23 @@ export function getStaticPaths() {
 const { g } = Astro.props as { g: FGuide };
 const posts = (await getPosts()).filter((p) => g.posts?.includes(p.data.path));
 const vids = (g.videos ?? []).map((id) => videos.find((v) => v.id === id)).filter(Boolean) as typeof videos;
-const others = fguides.filter((x) => x !== g);
+const checked = g.checked ?? CHECKED;
+// Sidebar: the same kind of guide first, then the rest, eight in all (the hub lists every guide).
+const others = [...fguides.filter((x) => x !== g && x.audience === g.audience), ...fguides.filter((x) => x !== g && x.audience !== g.audience)].slice(0, 8);
+const EYEBROW = { owner: 'Foreclosure help', seller: 'Short sales', buyer: 'Buying foreclosures & short sales', other: 'Foreclosure help' } as const;
+const freeGuide = g.audience === 'seller' || /short/.test(g.slug) ? ['minnesota-short-sale-guide', 'minnesota-foreclosure-guide'] : ['minnesota-foreclosure-guide', 'minnesota-short-sale-guide'];
 const url = `${origin}${fguideHref(g)}`;
 const ld = JSON.stringify([
   { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: g.title, description: g.description, url,
-    author: { '@type': 'Person', name: 'Jason Huerkamp' }, publisher: { '@id': business['@id'] }, dateModified: CHECKED,
+    author: { '@type': 'Person', name: 'Jason Huerkamp' }, publisher: { '@id': business['@id'] }, dateModified: checked,
     ...(g.sources?.length && { citation: g.sources.map((s) => s.url) }) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ]);
 ---
 <Base breadcrumbs={[{ name: 'Short sales & foreclosure', href: '/foreclosure' }, { name: g.title, href: fguideHref(g) }]}
-  title={`${g.seo} | ${site.name}`} description={g.description} article={{ published: new Date(`${CHECKED}T12:00:00`) }}>
+  title={`${g.seo} | ${site.name}`} description={g.description} article={{ published: new Date(`${checked}T12:00:00`) }}>
   <script slot="head" type="application/ld+json" set:html={ld} />
-  <PageHero eyebrow={g.audience === 'buyer' ? 'Buying foreclosures' : 'Short sales & foreclosure'} title={g.title} lede={g.answer} />
+  <PageHero eyebrow={EYEBROW[g.audience]} title={g.title} lede={g.answer} />
 
   <section class="section">
     <div class="wrap dguide">
@@ -38,7 +43,7 @@ const ld = JSON.stringify([
         <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>{g.sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.h.replace(/^\d+\.\s*/, '')}</a></li>)}</ol></nav>
         {g.sections.map((s, i) => (<><h2 id={`s${i + 1}`}>{s.h}</h2><Fragment set:html={s.html} /></>))}
         {g.sources && g.sources.length > 0 && (
-          <div class="dsources"><h2>Sources</h2><p>Checked {new Date(`${CHECKED}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p><ul>{g.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></div>
+          <div class="dsources"><h2>Sources</h2><p>Checked {new Date(`${checked}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p><ul>{g.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></div>
         )}
       </article>
       <aside class="dside">
@@ -59,7 +64,7 @@ const ld = JSON.stringify([
         )}
         <div class="dcard">
           <h2>More guides</h2>
-          <ul>{others.map((x) => <li><a href={fguideHref(x)}>{x.title}</a></li>)}<li><a href="/selling-in-minnesota">What every Minnesota seller must disclose</a></li></ul>
+          <ul>{others.map((x) => <li><a href={fguideHref(x)}>{x.title}</a></li>)}<li><a href="/foreclosure">All foreclosure guides</a></li><li><a href="/short-sales">Short sales with our team</a></li></ul>
         </div>
       </aside>
     </div>
@@ -89,6 +94,8 @@ const ld = JSON.stringify([
       </div>
     </section>
   )}
+
+  <GuidePromo slugs={freeGuide} title="Free guides" />
 
   <ForeclosureForm topic={g.topic} buyer={g.audience === 'buyer'} />
 </Base>

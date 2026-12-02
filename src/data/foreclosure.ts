@@ -7,8 +7,9 @@
 import type { DGuide } from './downsizing';
 import { site } from './site';
 import { homeSearchHref } from './search';
+import { moreGuides } from './foreclosure-more';
 
-export type FGuide = DGuide & { audience: 'owner' | 'buyer' };
+export type FGuide = DGuide & { audience: 'owner' | 'seller' | 'buyer' | 'other'; checked?: string };
 
 export const CHECKED = '2026-10-28';
 const MN = (cite: string) => `https://www.revisor.mn.gov/statutes/cite/${cite}`;
@@ -19,7 +20,7 @@ export const LAWFIRM = { name: 'Markve, Zweifel & Heinrich, PLLC', url: 'https:/
 export const EXPERIENCE = `Huerkamp Home Group has handled hundreds of short sales, and we work with ${LAWFIRM.name}, a Minnesota law firm whose short sale team has closed ${LAWFIRM.closed} short sales for Minnesota homeowners since ${LAWFIRM.since}.`;
 const NOT_LEGAL = '<p class="fnote">This is general information about Minnesota law, not legal advice. Your notices, your loan and your lender’s rules decide the details; an attorney or a free foreclosure prevention advisor can look at your papers.</p>';
 
-export const fguides: FGuide[] = [
+const baseGuides: FGuide[] = [
   {
     slug: 'behind-on-your-mortgage',
     audience: 'owner',
@@ -156,4 +157,7 @@ export const fguides: FGuide[] = [
   },
 ];
 
+// The short sale guide and its relatives are 'seller' guides; the originals keep their URLs.
+baseGuides.find((g) => g.slug === 'short-sale')!.audience = 'seller';
+export const fguides: FGuide[] = [...baseGuides, ...moreGuides];
 export const fguideHref = (g: FGuide) => `/foreclosure/${g.slug}`;

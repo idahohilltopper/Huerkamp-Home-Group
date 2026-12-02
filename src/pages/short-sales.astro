@@ -1,0 +1,135 @@
+---
+// Short sales hub (/short-sales, Dec 2, 2026): selling for less than you owe with the team (hundreds of short sales,
+// with Markve, Zweifel & Heinrich's short sale team), how it works, the rules by loan type, the short sale guides,
+// short sales for sale now, the free guide and the confidential form. Open SEO, Dec 2, 2026: "short sale agent" 320
+// searches a month (KD 1), "short sale realtor" 320 (KD 9), "how does a short sale work" 1,600 (KD 27),
+// "short sale process" 320, "short sale mn" 50 (KD 0). Every rule names its source on the guide pages it links.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ForeclosureForm from '../components/ForeclosureForm.astro';
+import GuidePromo from '../components/GuidePromo.astro';
+import { fguides, fguideHref, HOC, EXPERIENCE, LAWFIRM } from '../data/foreclosure';
+import { listingsData } from '../data/listings';
+import { distress } from '../lib/distressed.mjs';
+import reviews from '../data/reviews.json';
+import { site } from '../data/site';
+
+const sellerGuides = fguides.filter((g) => g.audience === 'seller');
+const buyerGuides = fguides.filter((g) => ['buying-a-short-sale', 'buying-a-home-after-foreclosure-or-short-sale'].includes(g.slug));
+const data = await listingsData;
+const forSale = data.mode === 'off' ? 0 : data.listings.filter((l) => l.price > 1000 && l.type !== 'land' && distress(l) === 'short').length;
+const g = reviews.summary.google;
+const steps = [
+  ['Talk it through', 'A private call: what you owe, what the home would sell for, your loan type and any foreclosure dates. If you have equity, we’ll tell you a regular sale is better.'],
+  ['Get the package together', 'A hardship letter, income, bank statements, tax returns and permission to talk with your servicer. Every lien holder has to agree too.'],
+  ['List and market it', 'Priced from recent sales, marketed like any listing, with buyers told the sale needs the lender’s approval.'],
+  ['Negotiate with the lender', `Our partner, ${LAWFIRM.name}, handles the lender side: the package, the valuation, counteroffers and any second mortgage.`],
+  ['Read the approval letter', 'Price, closing deadline, what each lien holder gets, and whether the deficiency is forgiven. An attorney reviews it before you sign.'],
+  ['Close and move on', 'The sale pays the lender what it agreed to, and any relocation money is paid at closing.'],
+];
+const faq = [
+  { q: 'What is a short sale?', a: 'A sale where your lender agrees to accept less than you owe so the home can be sold. It needs the lender’s written approval, and every other lien holder has to agree too.' },
+  { q: 'Do I need a special agent for a short sale?', a: `It helps to work with a team that does them regularly: the lender’s package, timelines and approval letters are different from a normal sale. ${EXPERIENCE}` },
+  { q: 'Does a short sale cost me anything up front?', a: 'No. Like any listing, the agent is paid from the sale at closing, and the lender approves those costs. Never pay anyone an upfront fee to “save” your home; Minnesota bars foreclosure consultants from collecting fees before the work is done.' },
+  { q: 'Can I do a short sale if I’m not behind yet?', a: 'Sometimes. Fannie Mae evaluates borrowers who are current or less than 90 days behind, with a complete application and a hardship. FHA requires 61 days or more behind. Ask your servicer, or ask us.' },
+  { q: 'Will I get money to move?', a: 'Often. Fannie Mae pays eligible owner-occupants $7,500, and FHA up to $3,000, with conditions (Fannie Mae Servicing Guide D2-3.3-01; HUD Handbook 4000.1).' },
+  { q: 'Can a short sale stop my foreclosure?', a: 'It can end it, if it closes. In Minnesota a servicer can’t go ahead with the sheriff’s sale once a short sale is approved and the buyer has shown proof of funds (Minn. Stat. 582.043). Start early, and keep every sale date in writing.' },
+];
+const ld = JSON.stringify([
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How a short sale works in Minnesota', step: steps.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })) },
+]);
+---
+<Base breadcrumbs={[{ name: 'Short sales', href: '/short-sales' }]}
+  title={`Short Sale Agent in Minnesota: Hundreds of Short Sales Closed | ${site.name}`}
+  description={`Owe more than your home is worth? ${site.name} has handled hundreds of short sales in Minnesota. How a short sale works, FHA and Fannie Mae rules, money to move, taxes, and a confidential call.`}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero eyebrow="Short sales in Minnesota" title="Owe more than your home is worth? A short sale can end it on your terms."
+    lede={`A short sale lets you sell for less than you owe, with your lender’s approval. ${EXPERIENCE}`} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="ss-split">
+        <div class="prose big">
+          <h2>Why a short sale</h2>
+          <ul>
+            <li><strong>You choose the buyer and the date,</strong> instead of a sheriff’s auction.</li>
+            <li><strong>The deficiency is often forgiven.</strong> FHA and Fannie Mae short sale rules release it; other lenders say so in the approval letter.</li>
+            <li><strong>There can be money to move:</strong> $7,500 from Fannie Mae, up to $3,000 from FHA, for eligible owner-occupants.</li>
+            <li><strong>You can buy again sooner:</strong> Fannie Mae’s wait is four years after a short sale versus seven after a foreclosure; FHA has no wait if you stayed current for the 12 months before.</li>
+          </ul>
+          <p>Every situation is different. Compare your options with a free advisor at the <a href={HOC.url} rel="noopener">{HOC.name}</a> (<a href="tel:+18664626466">{HOC.phone}</a>), and with us.</p>
+        </div>
+        <aside class="ss-card">
+          <h2>Talk to us privately</h2>
+          <p>No cost and no obligation. We’ll tell you what the home would sell for and whether a short sale, a regular sale or something else fits.</p>
+          <p><a class="btn" href="#help">Request a confidential call</a></p>
+          <p>Or call <a href={site.phoneHref}>{site.phone}</a>. Rated {g.rating.toFixed(1)} stars across {g.count} Google reviews.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="ss-steps">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">How it works</p><h2 id="ss-steps">A short sale, step by step</h2></div>
+      <ol class="ss-steps">{steps.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
+      <p class="ss-note">Partner: <a href={LAWFIRM.url} rel="noopener">{LAWFIRM.name}</a>. The firm’s count of more than 4,000 short sales since {LAWFIRM.since} is its own published figure.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ss-guides">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Guides for sellers</p><h2 id="ss-guides">Short sales, deeds in lieu and the rules behind them</h2></div>
+      <ul class="dcards">{sellerGuides.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="ss-buy">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">For buyers</p><h2 id="ss-buy">Buying a short sale</h2></div>
+      <ul class="dcards">
+        <li><a href="/short-sales-for-sale-mn"><strong>Short sales for sale now</strong><span>{forSale > 0 ? `${forSale} Twin Cities listings say they’re short sales, by their own descriptions.` : 'Every Minnesota listing that says it’s a short sale.'}</span></a></li>
+        {buyerGuides.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ss-faq">
+    <div class="wrap faq">
+      <div class="head"><p class="eyebrow">Quick answers</p><h2 id="ss-faq">Short sale questions</h2></div>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="fine">General information, not legal or tax advice. Sources are listed on each guide.</p>
+    </div>
+  </section>
+
+  <GuidePromo slugs={['minnesota-short-sale-guide', 'minnesota-foreclosure-guide']} title="Free guides" />
+  <ForeclosureForm topic="Short sales hub" />
+</Base>
+
+<style>
+  .head { margin-bottom: 1.5rem; }
+  .big { font-size: 1.12rem; line-height: 1.7; }
+  .big li { margin-bottom: .5rem; }
+  .ss-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .ss-split { grid-template-columns: 1fr; } }
+  .ss-card { padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-top: 4px solid var(--crimson); background: var(--paper); }
+  .ss-card h2 { margin: 0 0 .6rem; font: 500 1.45rem/1.2 var(--serif); }
+  .ss-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+  .ss-steps li { counter-increment: s; display: grid; gap: .35rem; padding: 1.2rem 1.3rem; background: var(--bg, #fff); border: 1px solid var(--line); }
+  .ss-steps li::before { content: counter(s); font: 600 1.6rem/1 var(--serif); color: var(--crimson); }
+  .ss-steps strong { font: 600 1.2rem/1.25 var(--serif); }
+  .ss-steps span { color: var(--text-soft); }
+  .ss-note { margin-top: 1.25rem; font-size: .95rem; color: var(--text-soft); }
+  .dcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .dcards a { display: grid; gap: .4rem; height: 100%; padding: 1.25rem 1.4rem; border: 1px solid var(--line); background: var(--paper); color: var(--text); text-decoration: none; }
+  .section--paper .dcards a { background: var(--bg, #fff); }
+  .dcards strong { font: 600 1.3rem/1.25 var(--serif); }
+  .dcards span { font-size: 1.02rem; color: var(--text-soft); }
+  .dcards a:hover strong { color: var(--crimson); }
+  .faq { display: grid; gap: .75rem; max-width: 52rem; }
+  .faq details { padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font: 600 1.2rem/1.3 var(--serif); }
+  .faq details p { margin-top: .6rem; font-size: 1.05rem; }
+  .fine { font-size: .92rem; color: var(--text-soft); }
+</style>

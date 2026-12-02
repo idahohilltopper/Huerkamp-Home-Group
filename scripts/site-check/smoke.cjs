@@ -399,6 +399,24 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     if (!lake.ok()) throw new Error('/luxury/lakefront answered ' + lake.status());
     ok('Luxury valuation form', report.ok() && guide.ok(), `lead sent with ${sent.fields?.address ? 'the address' : 'no address'}; market report ${report.status()}, Edina guide ${guide.status()}`);
   });
+  // Short sales & foreclosure section (Dec 2, 2026): the confidential form on /short-sales sends a "foreclosure" lead,
+  // and the hub, a new guide and both homes-for-sale pages answer.
+  await step('Short sale form', async () => {
+    await p.goto(BASE + '/short-sales', { waitUntil: 'domcontentloaded' });
+    const f = p.locator('form[data-lead="foreclosure"]');
+    for (const [n, v] of [['firstName', 'Test'], ['lastName', 'Smoke'], ['email', 'smoke@example.com'], ['phone', '6125550100']]) await f.locator(`[name=${n}]`).fill(v);
+    await f.locator('[name=situation]').selectOption({ index: 6 });
+    if (await f.locator('[name=smsConsent]').isChecked()) throw new Error('call/text box is pre-checked');
+    const before = leads.length; await f.locator('button[type=submit]').click();
+    for (let i = 0; i < 40 && !leads.slice(before).some((l) => l.form === 'foreclosure'); i++) await p.waitForTimeout(250);
+    const sent = leads.slice(before).find((l) => l.form === 'foreclosure');
+    if (!sent) throw new Error('no foreclosure lead was sent');
+    const pages = {};
+    for (const u of ['/foreclosure', '/foreclosure/redemption-period-minnesota', '/short-sales-for-sale-mn', '/foreclosures-for-sale-mn']) {
+      const r = await p.request.get(BASE + u); if (!r.ok()) throw new Error(`${u} answered ${r.status()}`); pages[u] = r.status();
+    }
+    ok('Short sale form', true, `lead sent (${sent.fields?.situation || 'no situation'}); hub, redemption guide and both listing pages answer`);
+  });
   // Open house sign-in (Jlopo, Nov 13, 2026): a tablet page for a team listing, no site menus, the lead goes to the host,
   // and the page forgets the visitor before the next one signs in.
   await step('Open house sign-in', async () => {

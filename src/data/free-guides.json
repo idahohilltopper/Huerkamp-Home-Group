@@ -487,5 +487,41 @@
   "cover": "/free-guides/buying-on-lake-minnetonka",
   "added": "2026-12-01",
   "luxury": true
+ },
+ {
+  "slug": "minnesota-foreclosure-guide",
+  "title": "Facing Foreclosure in Minnesota: Your Options and Deadlines",
+  "tag": "Foreclosure Guide",
+  "audience": "Sellers",
+  "interest": "sell",
+  "blurb": "Every notice, deadline and choice, from the first missed payment to the end of the redemption period, with the law behind each step.",
+  "points": [
+   "The 120-day window and how to apply for help in time",
+   "Minnesota's notices, reinstatement and postponement",
+   "The sheriff's sale, the six-month redemption period and surplus money",
+   "Selling, short sales, deeds in lieu, taxes and avoiding scams"
+  ],
+  "pages": 7,
+  "pdf": "/free-guides/minnesota-foreclosure-guide.pdf",
+  "cover": "/free-guides/minnesota-foreclosure-guide",
+  "added": "2026-12-02"
+ },
+ {
+  "slug": "minnesota-short-sale-guide",
+  "title": "Short Sales in Minnesota: The Complete Guide",
+  "tag": "Short Sale Guide",
+  "audience": "Everyone",
+  "interest": "sell",
+  "blurb": "How to sell for less than you owe: lender approval, FHA and Fannie Mae rules, money to move, taxes, credit, and buying a short sale.",
+  "points": [
+   "Whether a short sale fits your situation",
+   "FHA and Fannie Mae short sale rules, timelines and relocation money",
+   "The paperwork, the approval letter and the deficiency",
+   "Taxes, buying again, and tips for short sale buyers"
+  ],
+  "pages": 7,
+  "pdf": "/free-guides/minnesota-short-sale-guide.pdf",
+  "cover": "/free-guides/minnesota-short-sale-guide",
+  "added": "2026-12-02"
  }
 ]
