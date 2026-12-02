@@ -1,0 +1,124 @@
+---
+// One county's foreclosures and sheriff's sales (/foreclosure/sheriff-sales/<county>-county, Dec 2, 2026): how and when
+// the sheriff holds sales, how a winning bidder pays, where notices are found, redemption details, and the
+// foreclosures and short sales listed now in the county's communities (by each listing's description,
+// src/lib/distressed.mjs). Facts from the sheriff's own site (src/data/sheriff-counties.ts). Not legal advice.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ListingCard from '../../../components/ListingCard.astro';
+import IdxDisclosure from '../../../components/IdxDisclosure.astro';
+import ForeclosureForm from '../../../components/ForeclosureForm.astro';
+import GuidePromo from '../../../components/GuidePromo.astro';
+import { SHERIFF_COUNTIES, sheriffHref, type SheriffCounty } from '../../../data/sheriff-counties';
+import { HOC } from '../../../data/foreclosure';
+import { COUNTIES, countyHref } from '../../../data/counties';
+import { communities } from '../../../data/areas';
+import detailData from '../../../data/community-details.json';
+import { listingsData } from '../../../data/listings';
+import { distress } from '../../../lib/distressed.mjs';
+import { origin } from '../../../data/schema';
+import { site } from '../../../data/site';
+
+export function getStaticPaths() {
+  return SHERIFF_COUNTIES.map((c) => ({ params: { county: `${c.slug}-county` }, props: { c } }));
+}
+const { c } = Astro.props as { c: SheriffCounty };
+const D = detailData.communities as Record<string, { primaryCounty?: { fips: string } }>;
+const inCounty = new Set(communities.filter((x) => D[x.slug]?.primaryCounty?.fips === c.fips).map((x) => x.slug));
+const data = await listingsData;
+const homes = data.mode === 'off' ? [] : data.listings.filter((l) => l.price > 1000 && l.type !== 'land' && inCounty.has(l.community) && distress(l));
+const bank = homes.filter((l) => distress(l) === 'bank');
+const short = homes.filter((l) => distress(l) === 'short');
+const shown = [...homes].sort((a, b) => a.price - b.price).slice(0, 24);
+const day = data.at ? new Date(data.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const taxCounty = COUNTIES.find((k) => k.fips === c.fips);
+const name = `${c.name} County`;
+const answer = `${name} mortgage foreclosure sales are held by the ${name} Sheriff. ${c.when} The winner gets a sheriff’s certificate, not the keys, and the owner usually has six months to redeem (Minn. Stat. 580.23).${homes.length ? ` ${homes.length} foreclosures and short sales are listed in the county’s communities now.` : ''}`;
+const faq = [
+  { q: `When are ${name} sheriff’s sales held?`, a: c.when },
+  { q: `How do I pay at a ${name} sheriff’s sale?`, a: c.pay },
+  { q: `Is there a list of upcoming ${name} foreclosure sales?`, a: c.list },
+  { q: `I’m facing foreclosure in ${name}. What should I do?`, a: `Call your servicer and a free foreclosure prevention advisor at the ${HOC.name} (${HOC.phone}) right away. You can reinstate before the sale, apply for help, or sell; after the sale you usually have six months to redeem or sell. Our team can tell you what the home would sell for: ${site.phone}.` },
+  ...(homes.length ? [{ q: `Are there foreclosures for sale in ${name} now?`, a: `${bank.length} bank-owned or foreclosed ${bank.length === 1 ? 'home' : 'homes'} and ${short.length} short ${short.length === 1 ? 'sale' : 'sales'} are listed in our ${name} communities in NorthstarMLS as of ${day}, by their own descriptions.` }] : []),
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', url: `${origin}${sheriffHref(c)}`, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base breadcrumbs={[{ name: 'Foreclosure help', href: '/foreclosure' }, { name: 'Sheriff’s sales', href: '/foreclosure/sheriff-sales' }, { name, href: sheriffHref(c) }]}
+  title={`${name} Foreclosures & Sheriff’s Sales, MN | ${site.name}`}
+  description={answer.slice(0, 300)}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero eyebrow={`${name}, Minnesota`} title={`${name} foreclosures and sheriff’s sales`} lede={answer} />
+
+  <section class="section">
+    <div class="wrap cs">
+      <div class="prose big">
+        <h2>How {name} sheriff’s sales work</h2>
+        <dl class="cs-facts">
+          <dt>When and where</dt><dd>{c.when}</dd>
+          <dt>How a winning bidder pays</dt><dd>{c.pay}</dd>
+          <dt>Finding upcoming sales</dt><dd>{c.list}</dd>
+          {c.extra.map((e, i) => <><dt>{i ? 'Also' : 'Redemption and fees'}</dt><dd>{e}</dd></>)}
+        </dl>
+        <p class="fine">From the <a href={c.url} rel="noopener">{name} Sheriff’s foreclosure page</a>, read December 2, 2026. Procedures and fees change, so confirm with the sheriff before a sale or redemption.</p>
+        <h2>Before you bid</h2>
+        <p>You usually can’t see inside, the sheriff’s counties we checked require payment in full at the sale, and you get a sheriff’s certificate, not the house: the owner can usually redeem for six months, and junior creditors after that. Check title with an attorney or title company first. Most buyers do better with <a href="/foreclosures-for-sale-mn">bank-owned homes listed for sale</a>, where you can inspect and use a mortgage. More: <a href="/foreclosure/sheriff-sales">sheriff’s sales in Minnesota</a>.</p>
+        <h2>If it’s your home</h2>
+        <p>You have options before and after the sale: <a href="/foreclosure/how-to-stop-foreclosure-minnesota">ways to stop or pause a foreclosure</a>, <a href="/foreclosure/selling-a-house-in-foreclosure-minnesota">selling a house in foreclosure</a>, <a href="/foreclosure/redemption-period-minnesota">the redemption period</a> and <a href="/short-sales">short sales</a>. Free counseling: {HOC.name}, <a href="tel:+18664626466">{HOC.phone}</a>.{taxCounty && <> Behind on property taxes instead? See <a href={countyHref(taxCounty)}>{name} property taxes</a> and <a href="/foreclosure/tax-forfeited-property-minnesota">tax forfeiture</a>.</>}</p>
+      </div>
+      <aside class="cs-side">
+        <div class="cs-card">
+          <h2>Other counties</h2>
+          <ul>{SHERIFF_COUNTIES.filter((x) => x !== c).map((x) => <li><a href={sheriffHref(x)}>{x.name} County</a></li>)}</ul>
+        </div>
+        <div class="cs-card">
+          <h2>Talk to us privately</h2>
+          <p>Facing a sheriff’s sale in {name}? We’ll tell you what the home would sell for and which deadlines matter.</p>
+          <a class="btn" href="#help">Request a call</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {shown.length > 0 && (
+    <section class="section section--paper">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">For sale now</p><h2>Foreclosures and short sales in {name}</h2></div>
+        <div data-idx><ul class="lcards">{shown.map((l, i) => <ListingCard l={l} eager={i < 3} />)}</ul></div>
+        <p class="fine">Listings in our {name} communities whose own description says bank-owned, foreclosure, HUD home or short sale. All of them: <a href="/foreclosures-for-sale-mn">foreclosures</a> and <a href="/short-sales-for-sale-mn">short sales</a> for sale in Minnesota.</p>
+        <IdxDisclosure at={data.at} />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="cs-faq">
+    <div class="wrap faq">
+      <div class="head"><p class="eyebrow">Quick answers</p><h2 id="cs-faq">{name} foreclosure questions</h2></div>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="fine">General information, not legal advice.</p>
+    </div>
+  </section>
+
+  <GuidePromo slugs={['minnesota-foreclosure-guide', 'minnesota-short-sale-guide']} title="Free guides" />
+  <ForeclosureForm topic={`${name} foreclosure`} />
+</Base>
+
+<style>
+  .head { margin-bottom: 1.5rem; }
+  .big { font-size: 1.1rem; line-height: 1.7; }
+  .big h2 { margin-top: 2rem; font: 500 clamp(1.45rem, 3vw, 1.8rem)/1.2 var(--serif); }
+  .big h2:first-child { margin-top: 0; }
+  .cs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .cs { grid-template-columns: 1fr; } }
+  .cs-facts { display: grid; gap: .3rem; margin: 1rem 0; }
+  .cs-facts dt { font-weight: 700; margin-top: .75rem; }
+  .cs-facts dd { margin: 0; }
+  .cs-side { display: grid; gap: 1.25rem; }
+  .cs-card { padding: 1.25rem 1.4rem; border: 1px solid var(--line); background: var(--paper); }
+  .cs-card h2 { margin: 0 0 .6rem; font: 500 1.35rem/1.2 var(--serif); }
+  .cs-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
+  .fine { font-size: .95rem; color: var(--text-soft); }
+  .faq { display: grid; gap: .75rem; max-width: 52rem; }
+  .faq details { padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font: 600 1.2rem/1.3 var(--serif); }
+  .faq details p { margin-top: .6rem; font-size: 1.05rem; }
+</style>

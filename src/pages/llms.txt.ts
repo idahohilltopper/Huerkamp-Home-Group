@@ -17,6 +17,7 @@ import { publishedGuides } from '../data/free-guides';
 import { pairs, compareHref } from '../data/compare';
 import { dguides, dguideHref } from '../data/downsizing';
 import { fguides, fguideHref } from '../data/foreclosure';
+import { SHERIFF_COUNTIES, sheriffHref } from '../data/sheriff-counties';
 import { fsboGuides, fsboHref } from '../data/fsbo';
 import { DESTS, commuteHref } from '../data/commute';
 import { listingsData, homesHref, stats, money as lMoney } from '../data/listings';
@@ -74,6 +75,7 @@ Facts (with sources on ${url('/')}):
 - [Sell by owner (FSBO)](${url('/for-sale-by-owner')}): selling your own home in Minnesota, with official sources: ${fsboGuides.map((g) => `[${g.title}](${url(fsboHref(g))})`).join('; ')}
 - [Short sales](${url('/short-sales')}): how Huerkamp Home Group handles short sales (hundreds closed, with a Minnesota law firm's short sale team); [short sales for sale](${url('/short-sales-for-sale-mn')}) and [foreclosures for sale](${url('/foreclosures-for-sale-mn')}) in NorthstarMLS, updated with every build.
 - [Foreclosure help & short sales](${url('/foreclosure')}): Minnesota foreclosure law in plain English, with statute citations: ${fguides.map((g) => `[${g.title}](${url(fguideHref(g))})`).join('; ')}
+- Sheriff’s foreclosure sales by county (when, where, how to pay, from each sheriff’s own site): ${SHERIFF_COUNTIES.map((c) => `[${c.name} County](${url(sheriffHref(c))})`).join('; ')}
 - [Minneapolis suburbs compared](${url('/minneapolis-suburbs')}): every suburb within 40 minutes of downtown Minneapolis by drive time, median sale price, property tax rate and walkability, sortable
 - [Our home sales by city](${url('/real-estate-agents')}): how many homes Huerkamp Home Group closed for buyers and sellers in each city in the last 3 years, from the team's closing records, with the median price (e.g. ${url('/real-estate-agents/burnsville-mn')})
 - [Calculators](${url('/calculators')}): [Minnesota mortgage calculator](${url('/calculators/mortgage')}) with this week's rates, each city's property tax rate and the mortgage registry tax, [seller net proceeds](${url('/calculators/seller-net-proceeds')}) with Minnesota deed tax, [how much house can I afford](${url('/calculators/affordability')}) with each city's property tax rate and the Ramsey 25% guideline, and [rent vs. buy](${url('/calculators/rent-vs-buy')})

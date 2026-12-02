@@ -9,6 +9,7 @@ import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
 import ForeclosureForm from '../../components/ForeclosureForm.astro';
 import GuidePromo from '../../components/GuidePromo.astro';
+import { SHERIFF_COUNTIES, sheriffHref } from '../../data/sheriff-counties';
 import { fguides, fguideHref, HOC, EXPERIENCE } from '../../data/foreclosure';
 import { getPosts } from '../../data/blog';
 import reviews from '../../data/reviews.json';
@@ -83,6 +84,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
         <li><a href="/short-sales-for-sale-mn"><strong>Short sales for sale now</strong><span>Listings that say they need the lender’s approval.</span></a></li>
         {buyers.map((x) => <li><a href={fguideHref(x)}><strong>{x.title}</strong><span>{x.short}</span></a></li>)}
       </ul>
+      <p class="dcall">Foreclosures and sheriff’s sales by county: {SHERIFF_COUNTIES.map((c, i) => <>{i ? ', ' : ''}<a href={sheriffHref(c)}>{c.name} County</a></>)}.</p>
     </div>
   </section>
 

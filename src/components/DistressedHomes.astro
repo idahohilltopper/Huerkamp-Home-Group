@@ -44,7 +44,7 @@ const faq = S ? [
 ---
 <FeedTopicPage path={S ? '/short-sales-for-sale-mn' : '/foreclosures-for-sale-mn'} crumb={S ? 'Short sales' : 'Foreclosures'} at={data.at} noindex={data.preview || homes.length < 3}
   guides={[S ? 'minnesota-short-sale-guide' : 'minnesota-foreclosure-guide', 'first-time-home-buyer-guide-minnesota']}
-  title={S ? `Short Sale Homes for Sale in MN${homes.length ? ` (${homes.length})` : ''}: Twin Cities Short Sales | ${site.name}` : `Foreclosures for Sale in MN${homes.length ? ` (${homes.length})` : ''}: Bank-Owned & HUD Homes | ${site.name}`}
+  title={S ? `Short Sale Homes for Sale in Minnesota${homes.length ? ` (${homes.length})` : ''} | ${site.name}` : `Minnesota Foreclosure Listings${homes.length ? ` (${homes.length})` : ''}: Foreclosed & Bank-Owned Homes | ${site.name}`}
   description={answer || (S ? 'Short sale homes for sale in Minnesota, from NorthstarMLS, by city and price.' : 'Bank-owned, foreclosed and HUD homes for sale in Minnesota, from NorthstarMLS, by city and price.')}
   eyebrow={S ? 'Short sales' : 'Foreclosures & bank-owned'} h1={S ? 'Short sale homes for sale in Minnesota' : 'Foreclosures for sale in Minnesota'} answer={answer}
   lede={S
