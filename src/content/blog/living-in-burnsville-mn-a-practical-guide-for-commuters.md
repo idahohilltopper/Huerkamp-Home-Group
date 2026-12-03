@@ -39,7 +39,7 @@ Burnsville sits in Dakota County on the south side of the Twin Cities, along the
 
 ### METRO Orange Line BRT
 
-The METRO Orange Line runs along the I-35W corridor with limited stops and frequent service to downtown Minneapolis. It is a major asset if you prefer to avoid rush-hour driving. Many commuters pair a short drive, bike, or walk to a station with the Orange Line for a predictable trip.
+The METRO Orange Line runs along the I-35W corridor with limited stops and frequent service to downtown Minneapolis. It is a major asset if you prefer to avoid rush-hour driving. Many commuters pair a short drive or bike ride to a station with the Orange Line for a predictable trip.
 
 ### Express buses and park-and-ride
 

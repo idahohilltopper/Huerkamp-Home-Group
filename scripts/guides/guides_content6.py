@@ -27,7 +27,7 @@ GUIDES6 = [
                  '2025 through October 2026 at a median of $1,850,000, against 164 at $1,697,500 the year before '
                  '(NorthstarMLS, by our count). Start from your own lake\'s sales, not the town\'s.'),
                 ('Know what buyers pay extra for',
-                 'Frontage, a sandy or firm bottom, water depth at the dock, a level walk to the water, the direction the '
+                 'Frontage, a sandy or firm bottom, water depth at the dock, a level path to the water, the direction the '
                  'shore faces and the view all move the price. Two homes the same size on the same lake can sell far apart.'),
                 ('Lakefront, lake access or lake view: say which',
                  'Lakefront means the lot meets the water. Be exact in the listing about frontage and what comes with the '
@@ -40,7 +40,7 @@ GUIDES6 = [
                 ('Photograph the lake side first',
                  'Show the view from the main rooms, the shoreline, the dock and the home seen from the water. A drone '
                  'photo can show the frontage and the lot lines better than any description.'),
-                ('Make the walk to the water easy',
+                ('Make the path to the water easy',
                  'Clear the path, trim what blocks the view, put the dock and lift in if the season allows, and stage the '
                  'patio or deck that faces the lake.'),
             ]),

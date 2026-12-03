@@ -28,7 +28,7 @@ There are **37 parks**, including **Bryant Lake Regional Park** and **Purgatory 
 
 ## Food
 
-Start at **Eden Prairie Center**, an enclosed mall with plenty of restaurants. (Fun fact: the first enclosed mall in the country was Southdale, in neighboring Edina; we need them because it gets really cold.) Beyond the mall, there's everything from **Redstone** to sushi at **Kona Grill** to the **5-8 Tavern**, from steaks to greasy cheeseburgers, often within walking distance of home.
+Start at **Eden Prairie Center**, an enclosed mall with plenty of restaurants. (Fun fact: the first enclosed mall in the country was Southdale, in neighboring Edina; we need them because it gets really cold.) Beyond the mall, there's everything from **Redstone** to sushi at **Kona Grill** to the **5-8 Tavern**, from steaks to greasy cheeseburgers.
 
 ## Getting around
 

@@ -42,7 +42,7 @@ Letting go of a long-time home and belongings can be emotionally taxing. Give yo
 
 ## 7. “Where do I want to live next?”
 
-Location matters just as much as house size. Think about proximity to healthcare, family, shopping, transit, and community amenities. Some empty nesters [find vibrant neighborhoods](/communities) like South Minneapolis or St. Paul add real value. Choose a community that aligns with your lifestyle and support network. Answer the question: I dream of living in… (fill in the blank!) Now is the perfect opportunity to make that come true!
+Location matters just as much as house size. Think about proximity to healthcare, family, shopping, transit, and community amenities. Our [community guides](/communities) compare parks, commutes, property taxes and homes for sale in each town. Choose a community that fits the amenities and support network you want. Answer the question: I dream of living in… (fill in the blank!) Now is the perfect opportunity to make that come true!
 
 ## 🏠 WHY DOWNSIZE NOW?
 

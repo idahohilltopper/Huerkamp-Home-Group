@@ -37,7 +37,7 @@ Developer Flaherty & Collins is turning the Central Station light rail stop into
 
 ## 4. The METRO E Line
 
-This 13-mile bus rapid transit line connects the Green Line's Westgate Station in Saint Paul to Southdale Transit Center in [Edina](/communities/edina), running along University, Hennepin and France Avenues, past the University of Minnesota, Uptown and Southdale. Since 2014, more than **$1.3 billion** of development has gone up along the route, including about **3,100 homes**. If you're within walking distance of a station, this matters.
+This 13-mile bus rapid transit line connects the Green Line's Westgate Station in Saint Paul to Southdale Transit Center in [Edina](/communities/edina), running along University, Hennepin and France Avenues, past the University of Minnesota, Uptown and Southdale. Since 2014, more than **$1.3 billion** of development has gone up along the route, including about **3,100 homes**. If your home is near a station, this matters.
 
 ## 5. Mall of America water park: about $430 million
 

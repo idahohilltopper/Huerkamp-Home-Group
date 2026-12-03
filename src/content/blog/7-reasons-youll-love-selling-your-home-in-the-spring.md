@@ -28,7 +28,7 @@ When the clocks sprang forward in March, the days became longer. More daylight h
 
 ### **3. It's a perfect time for families who want to move before the new school year.**
 
-Many home buyers with families are looking to move before the summer and the start of a new school year. This way, their children will still have a couple of months to get settled in their new neighborhood. If you put your home on the market early enough in the spring, your pool of buyers won’t have the same sense of urgency seen in summer or winter sales. Parents who buy in the spring can move during the summer, avoiding juggling their time between school pickup and packing up their stuff to get ready for their new home.
+Many home buyers want to move before the summer and the start of a new school year. If you put your home on the market early enough in the spring, your pool of buyers won’t have the same sense of urgency seen in summer or winter sales. Buyers who buy in the spring can move during the summer.
 
 ### **4. The buyer's demand is higher and could spark bidding wars.**
 

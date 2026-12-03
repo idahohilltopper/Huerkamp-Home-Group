@@ -61,7 +61,7 @@ These are the figures I shared in the video (December 2025). Ask us for current 
 A few more details:
 
 - **Mill District** lofts run about 1,400 to 3,000 square feet, with a Walk Score of 91 and a Bike Score of 93.
-- **Elliot Park** is walking distance to U.S. Bank Stadium, the Guthrie and Hennepin County Medical Center, and connects to the skyways.
+- **Elliot Park** is near U.S. Bank Stadium, the Guthrie and Hennepin County Medical Center, and connects to the skyways.
 - **Loring Park** has one of the city's largest parks and hosts the Twin Cities Pride festival. Its Walk Score is 91, Bike Score 86 and Transit Score 78, a strong pick if you want to live car-free.
 
 ## Is downtown Minneapolis right for you?

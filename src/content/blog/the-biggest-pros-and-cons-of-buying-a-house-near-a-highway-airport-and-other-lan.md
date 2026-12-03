@@ -39,11 +39,11 @@ The occasional booming sound of planes landing and taking off can be a huge nuis
 
 **Biggest pro: Accessibility**
 
-You have easy access to mass transit, such as buses and trains, and even freeways. Living next to a main road also means you're within walking distance to grocery stores, restaurants, retail outlets, and shopping centers, so getting what you need will be a breeze. You may also be closer to fire and police stations, which could be critical in an emergency.  
+You have easy access to mass transit, such as buses and trains, and even freeways. Living next to a main road also means you're close to grocery stores, restaurants, retail outlets, and shopping centers, so getting what you need will be a breeze. You may also be closer to fire and police stations, which could be critical in an emergency.  
 
 **Biggest con: Safety risks**
 
-Aside from the noise from honking cars and chatting passersby, busy roads can bring all kinds of hazards, especially speeding cars. If you’re a buyer with kids and/or pets, their safety is a big priority, which means homes in these areas might be a no-go.  
+Aside from the noise from honking cars and chatting passersby, busy roads can bring all kinds of hazards, especially speeding cars. If traffic hazards are a concern for your household, weigh this carefully.  
 
 **Pro tip:** If you’ve fallen in love with a property that’s on or near a busy road and you want to live in proximity to stores and conveniences, the best thing to do is to visit at different times of the day to get a realistic feel for the noise situation.
 

@@ -26,7 +26,7 @@ Edina's median sits around **$600,000**, so $750,000 puts you comfortably above 
 
 ## Linden Hills: city living by the lakes
 
-In this southwest Minneapolis neighborhood near Lake Harriet and Bde Maka Ska, $750,000 is almost exactly the median. It buys a charming home from the 1920s to 1940s, a bungalow or Tudor, often three bedrooms or more, steps from paths that lead to the water.
+In this southwest Minneapolis neighborhood near Lake Harriet and Bde Maka Ska, $750,000 is almost exactly the median. It buys a charming home from the 1920s to 1940s, a bungalow or Tudor, often three bedrooms or more, in a neighborhood with paths that lead to the water.
 
 The Linden Hills village has small shops, coffee shops and restaurants. The **Lake Harriet Bandshell** has music all summer, and spots like Wild Rumpus bookstore add to the charm.
 

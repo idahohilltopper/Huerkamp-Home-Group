@@ -46,7 +46,7 @@ For many buyers, that tradeoff feels worth it. You may be willing to accept a lo
 
 Transit is available, but it works differently here than it would in a more transit-oriented suburb. Waconia does not have regular in-town fixed-route bus service. Instead, the nearest regular transit service is in Chaska, about a 15-minute drive from downtown Waconia.
 
-Carver County says Waconia residents can use Transit Link and SmartLink shared-ride service. These can help with local mobility and regional connections, but they do not function like a typical local bus network running throughout town. If you are hoping to walk to a frequent bus stop in Waconia, this is probably not the right fit.
+Carver County says Waconia residents can use Transit Link and SmartLink shared-ride service. These can help with local mobility and regional connections, but they do not function like a typical local bus network running throughout town. If you are hoping for frequent local bus service in Waconia, this is probably not the right fit.
 
 ### Express bus and park-and-ride pattern
 

@@ -20,7 +20,7 @@ Minnetonka is also largely built out, which shapes the housing market in an impo
 
 ## What Low-Maintenance Living Means Here
 
-In Minnetonka, low-maintenance living usually means attached housing rather than a detached home with a big yard. The city points to condos, townhomes, age-restricted co-ops, and active senior rental housing as practical options for people who want to age in place or reduce upkeep. For many empty nesters, that means staying in the community while giving up mowing, snow removal, and some exterior maintenance.
+In Minnetonka, low-maintenance living usually means attached housing rather than a detached home with a big yard. The city points to condos, townhomes, age-restricted co-ops, and active senior rental housing as practical options for people who want to age in place or reduce upkeep. For many people who are downsizing, that means staying in the community while giving up mowing, snow removal, and some exterior maintenance.
 
 That does not mean a smaller detached house is off the table. But a smaller home is not automatically a lower-maintenance home. Minnetonka’s housing planning documents note that older homes often need updates and ongoing work to remain safe, accessible, energy efficient, and habitable, so the details matter.
 

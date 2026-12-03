@@ -1,5 +1,5 @@
 ---
-title: "Free Family-Friendly Summer Activities in the Twin Cities (2025 Guide)"
+title: "Free Summer Activities in the Twin Cities (2025 Guide)"
 description: "Summer is officially here —and whether you’re already settled into your new home or just getting to know the area, there are plenty of ways for families to…"
 path: "free-family-summer-activities-twin-cities-2025"
 date: 2025-05-22

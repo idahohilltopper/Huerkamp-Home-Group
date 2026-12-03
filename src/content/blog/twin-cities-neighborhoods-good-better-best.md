@@ -23,7 +23,7 @@ Prices are as of my video above and change with the market. For current numbers,
 
 ## Saint Paul
 
-- **Summit Hill and Cathedral Hill:** Victorian mansions along **Summit Avenue**, including the **James J. Hill House**, once the largest residence in Minnesota. Many of these homes are beautifully preserved, and there are even historic ghost walks around Halloween (my kids loved it). **Moscow on the Hill** is one of my favorite restaurants. I love history, so this was a personal favorite, generally for buyers above **$1 million**.
+- **Summit Hill and Cathedral Hill:** Victorian mansions along **Summit Avenue**, including the **James J. Hill House**, once the largest residence in Minnesota. Many of these homes are beautifully preserved, and there are even historic ghost walks around Halloween. **Moscow on the Hill** is one of my favorite restaurants. I love history, so this was a personal favorite, generally for buyers above **$1 million**.
 - **Mac-Groveland:** west of Summit Hill, with **Macalester College** and the **University of St. Thomas** (now Division I in basketball and hockey), more restaurants, and homes a bit closer together. For roughly **$500,000 to $750,000**, it's a great place to look.
 - **Highland Park:** a little more affordable than Summit Hill and Mac-Groveland, with plenty of restaurants and a nice setting.
 

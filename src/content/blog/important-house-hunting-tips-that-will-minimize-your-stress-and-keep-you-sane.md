@@ -20,7 +20,7 @@ However, there are a lot of minor inconveniences that most buyers fail to antici
 
 ### **1| Be on the same page about everything.**
 
-Whether you're buying a house as newlyweds or as a family, be sure that you’re all on the same page about what you NEED and WANT in a home. It’s easy to say that you’ll know what you want when you see it, but this is actually a terrible idea when it comes to buying property.
+If you're buying a house with someone else, be sure that you’re all on the same page about what you NEED and WANT in a home. It’s easy to say that you’ll know what you want when you see it, but this is actually a terrible idea when it comes to buying property.
 
 You’ll be attending a lot of viewings, and will have to keep your enthusiasm at bay for each house you look at. If one family member gets overly excited about a house with five rooms, and you, on the other hand, have already decided on a house with just four--it won’t look good to the seller if you argue about it while you’re touring the house.
 

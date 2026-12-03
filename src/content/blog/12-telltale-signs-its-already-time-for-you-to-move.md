@@ -50,7 +50,7 @@ And speaking of renovations, it might be helpful to take a step back and examine
 
 **8. Your neighborhood is in decline or you just don’t like it anymore.**
 
-If your neighborhood’s quality is starting to decline and it has lost its former reputation and charm, it can be a very compelling reason for you to move. Anyone who’s experienced the home buying process would have encountered the real estate mantra: location, location, location. Well, the importance of location should not be underestimated even when you’re already a homeowner. It’s now time for you to consider if your once good and welcoming neighborhood is now changing in ways that don't suit you—heavier traffic, new construction, dogs barking loudly at night, increased pollution and other environmental hazards. If it no longer fits the way you live, it might be a good idea to relocate as quickly as possible before it gets harder to rent or sell your place. There’s nothing more important than living in a safe and secure neighborhood. You need to also consider the fact that the value of homes in bad neighborhoods can also decline, including your home.
+If the things around your home have changed in ways that don't suit you, that can be a reason to move. Anyone who’s experienced the home buying process would have encountered the real estate mantra: location, location, location. Location still matters once you own: heavier traffic, new construction, noise at night, increased pollution and other environmental hazards can all change how a home fits the way you live. If they no longer fit, look at recent sale prices nearby so you know what your home would sell for, and plan your move from there.
 
 **9. You desire a different climate.**
 

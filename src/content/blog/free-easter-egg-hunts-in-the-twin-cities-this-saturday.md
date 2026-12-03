@@ -12,7 +12,7 @@ importedFrom: squarespace
 ---
 ## 🐣 Free Easter Egg Hunts for All Ages in the Twin Cities THIS Saturday
 
-Spring is in full swing, and that means it’s time for one of the most beloved springtime traditions—**Easter egg hunts!** Whether you're looking for **family-friendly fun** or a unique **adult event**, we’ve rounded up some of the best (and free!) options happening across the **Twin Cities metro** on **Saturday, April 19, 2025**.
+Spring is in full swing, and that means it’s time for one of the most beloved springtime traditions—**Easter egg hunts!** Whether you're looking for **a free egg hunt** or a unique **evening event**, we’ve rounded up some of the best (and free!) options happening across the **Twin Cities metro** on **Saturday, April 19, 2025**.
 
 ## 📍 Minneapolis
 

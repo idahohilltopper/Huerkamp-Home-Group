@@ -26,7 +26,7 @@ The city has **13 lakes** inside its limits. The biggest include **Bde Maka Ska,
 
 **Stadiums:** **Target Field** (Twins), one of the best ballparks in the country, in the North Loop; **U.S. Bank Stadium** (Vikings) on the east side of downtown; and **Target Center** (Timberwolves) downtown.
 
-**Northeast Minneapolis** packs 20-plus taprooms within walking distance (Bauhaus and Indeed among them), with homes from the $300,000s to $600,000s and lots of inventory from $350,000 to $500,000. It's an easy commute downtown and close to the University of Minnesota.
+**Northeast Minneapolis** packs in 20-plus taprooms (Bauhaus and Indeed among them), with homes from the $300,000s to $600,000s and lots of inventory from $350,000 to $500,000. It's an easy commute downtown and close to the University of Minnesota.
 
 ## West suburbs
 

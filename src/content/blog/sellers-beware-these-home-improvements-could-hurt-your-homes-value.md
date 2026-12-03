@@ -22,7 +22,7 @@ Unless you’ll never want to move, relocate or downsize in the coming years, th
 
 Combining two bedrooms to create a much bigger room, or turning a bedroom into another permanent living space, such as a home office or a huge master closet, is a common mistake that homeowners make. However, removing a bedroom is definitely the number one home improvement that could lower a home's value. The number of rooms in a home can actually make or break a sale because buyers always want the maximum number of rooms available in a home.
 
-Merging two small bedrooms to create a bigger one might seem a good idea for young couples and empty nesters, but if you plan to sell after a few years, then it's a wrong move. Most buyers with families want their children to have their own rooms, or want to use a spare room as a guest room or an extra storage space.
+Merging two small bedrooms to create a bigger one might seem a good idea if you only need one large bedroom, but if you plan to sell after a few years, then it's a wrong move. Many buyers want a spare room for a guest room, office or extra storage space.
 
 ***The right fix:***
 
@@ -38,7 +38,7 @@ If you do have wallpaper all over the home and you’re planning to sell, it’s
 
 **Wall-to-wall Carpeting**
 
-New carpet looks great at first, but it can quickly show signs of damage compared to hardwood floors. Today’s buyers may cringe at the idea of having wall-to-wall carpeting in a home. It’s because not only is carpeting expensive to purchase and install, but there’s also a growing health concern over its potential for allergens. It can be a serious concern for families with children, especially those who have allergies. Carpeting is also not recommended for buyers who are dog or cat owners since carpets can easily be clawed and ripped off by these pets.
+New carpet looks great at first, but it can quickly show signs of damage compared to hardwood floors. Today’s buyers may cringe at the idea of having wall-to-wall carpeting in a home. It’s because not only is carpeting expensive to purchase and install, but there’s also a growing health concern over its potential for allergens. It can be a serious concern for anyone with allergies. Carpeting is also not recommended for buyers who are dog or cat owners since carpets can easily be clawed and ripped off by these pets.
 
 Besides, carpeting still comes down to personal choice. Your favorite color and style may not be as appealing to prospective buyers as it is to you. Because of these problems, it may prove difficult for you as a seller to recoup the costs because you may end up spending thousands of dollars to install it, only to have it removed because buyers don’t want it.
 

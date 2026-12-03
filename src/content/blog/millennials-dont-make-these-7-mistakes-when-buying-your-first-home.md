@@ -41,9 +41,9 @@ To find the right agent for you, get referrals from friends and family whose int
 
 **3. Making decisions based solely on price**
 
-When you're working with a limited budget, a house that is within or even below your price range may seem like a great deal. While some people do get lucky with relatively cheap purchases, banking on price alone can be disastrous. If you decide to buy a home just because of its attractive price, you may be missing out on some critical details such as the safety of the neighborhood, its accessibility to schools and hospitals, and plenty of other things that must be on your criteria.
+When you're working with a limited budget, a house that is within or even below your price range may seem like a great deal. While some people do get lucky with relatively cheap purchases, banking on price alone can be disastrous. If you decide to buy a home just because of its attractive price, you may be missing out on some critical details such as the commute, the distance to hospitals and the services you use, and plenty of other things that must be on your criteria.
 
-Price is important, but it is only part of the equation. Weigh your options wisely by considering more than just the cost. For example, a more expensive house located in a safe and progressive area is a much better investment than a cheap house in a declining neighborhood.
+Price is important, but it is only part of the equation. Weigh your options wisely by considering more than just the cost. For example, compare recent sale prices and how long homes have taken to sell in each area, not just the asking price.
 
 ---
 

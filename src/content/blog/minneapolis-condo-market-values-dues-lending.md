@@ -56,7 +56,7 @@ It protects you from a bad board, but it doesn't fix insurance prices or lending
 
 ## Should you buy a condo at all?
 
-Buying a condo is like buying a Corvette: you buy it because you love driving it, not because you expect it to go up in value. If you want to live downtown, walk to dinner or a game and skip the yard work and snow shoveling, go for it, just don't count on big appreciation. (You can also skip the mowing and shoveling in a house by hiring it out.)
+Buying a condo is like buying a Corvette: you buy it because you love driving it, not because you expect it to go up in value. If you want to live downtown, near restaurants and the stadiums, and skip the yard work and snow shoveling, go for it, just don't count on big appreciation. (You can also skip the mowing and shoveling in a house by hiring it out.)
 
 The mistake I see: buying a condo as a **first step to build equity** and move up. Right now, that plan doesn't work very well. Buy a condo if you want that way of living, plan to stay a while, and check the building first.
 

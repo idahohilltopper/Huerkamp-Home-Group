@@ -36,7 +36,7 @@ importedFrom: squarespace
 
 **5. Find the best time of the day to schedule open houses.** If your house is in the same street as a school or a string of commercial properties, don’t have your clients come to your house at a time when the traffic of people and cars are at their worst. Schedule your open houses wisely so you’d have more time to prepare.
 
-**6. Use problem areas to your (and your client’s) advantage.**You can’t certainly hide the problem areas from your clients, but you can turn the tables (or you can brief your agent) by telling your clients how these could benefit them. For instance, if your house is near a school, you can tell them that this could help them keep a closer eye on their kids. Or if it’s situated in a busy streets with a lot of traffic and activity, home break-ins would be least likely to happen.
+**6. Use problem areas to your (and your client’s) advantage.**You can’t certainly hide the problem areas from your clients, but you can turn the tables (or you can brief your agent) by telling your clients how these could benefit them. For instance, if your house is near a school, point out facts buyers can check, such as a playground or fields open to the public, if the school has them. If it’s on a busy street, point out the access to main roads.
 
 <figure class="post-figure"><img src="/blog/7-tips-to-sell-a-good-house-from-a-challenging-location/8.webp" alt="" loading="lazy" decoding="async" width="167" height="166" /></figure>
 

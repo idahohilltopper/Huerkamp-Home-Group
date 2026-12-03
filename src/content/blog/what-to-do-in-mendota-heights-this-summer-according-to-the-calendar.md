@@ -34,7 +34,7 @@ Music in the Park runs Wednesdays from May through early September at Market Squ
 | August 19 | The Working Stiffs | — |
 | September 2 | Lilianna Rindal with Lili Horizon | — |
 
-Concerts run 6 to 7:30 p.m. at Market Square Park, 720 Main Street, family-friendly, outdoor, free, and residents are told to bring a lawn chair or blanket for seating. The August 5 date is the one to circle. A New Orleans-style brass band in a Minnesota suburb park is not the default draw at a municipal concert series, and it is on a Wednesday two days before Heights Fest opens across town. Those two events together are effectively the peak of the local summer.
+Concerts run 6 to 7:30 p.m. at Market Square Park, 720 Main Street, outdoor and free, and residents are told to bring a lawn chair or blanket for seating. The August 5 date is the one to circle. A New Orleans-style brass band in a Minnesota suburb park is not the default draw at a municipal concert series, and it is on a Wednesday two days before Heights Fest opens across town. Those two events together are effectively the peak of the local summer.
 
 If you cannot make a Wednesday, Mendota Days runs the weekend before all this, on the other side of the river. The Mendota community celebrates July 10 to 11, 2026 with a parade, live music, car show, historic site tours, a bags tournament, food trucks, bounce houses and a treasure hunt, a tradition since 1969. Different city, ten-minute drive, same summer.
 
@@ -65,7 +65,7 @@ For the rest of the local list, Yelp's June 2026 top-ten reads Copperfield, Copp
 If you want the compressed version of everything above, this is what August 7 through 9 can look like without driving more than ten minutes at a stretch:
 
 - **Friday, 5 p.m.** Heights Fest at Mendakota Park. Get food from a truck before the 6:30 band starts.
-- **Friday, 8:30 p.m.** Stay for the movie in the park, or leave with kids and come back Saturday.
+- **Friday, 8:30 p.m.** Stay for the movie in the park, or head home and come back Saturday.
 - **Saturday morning.** Walk the Dodge Nature Center Loop from the Lily property, or bike the Big Rivers Trail from the 1498 Mendota Heights Road trailhead. Skip Lone Oak until the bridge work wraps.
 - **Saturday, noon to 2 p.m.** Heights Fest kids programming at Mendakota, including the foam pit.
 - **Sunday, 2 p.m.** Mini & Me Golf at the Par 3 Community Course, if you pre-registered.
