@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
-const updated = 'November 24, 2026';
+const updated = 'December 3, 2026';
 ---
 <Base breadcrumbs={[{ name: 'Team text messages', href: '/team-text-messages' }]} noindex={true} title={`Team Text Message Program | ${site.name}`}
   description={`How the licensed agents of ${site.name} (H2 Corporation) agree to receive team text messages, what the messages say, and how to stop them.`}>
@@ -25,9 +25,9 @@ const updated = 'November 24, 2026';
       </ul>
 
       <h2>How an agent opts in</h2>
-      <p>Each agent opts in themselves. In our internal Lead Tracker tool they save their own mobile number, tick <strong>"Text me"</strong> and press Save, directly under the consent wording shown below. An agent can also ask a team administrator to record their consent. Texts are sent only to numbers opted in this way.</p>
-      <p><img class="optin" src="/brand/team-text-opt-in.png" width="760" height="608" loading="lazy"
-        alt="The Lead Tracker opt-in screen: the Huerkamp Home Group logo, a mobile number field, the Text me box ticked, and the consent wording: By ticking Text me and saving, I agree to receive text messages from H2 Corporation (Huerkamp Home Group) about new leads, lead follow-ups, hot-lead alerts and appointment reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, HELP for help." /></p>
+      <p>Each agent opts in themselves. In our internal Lead Tracker tool they save their own mobile number, tick <strong>"Text me"</strong> and press Save, directly under the consent wording shown below. <strong>The box starts empty and nothing is pre-ticked: the agent ticks it themselves.</strong> An agent can also ask a team administrator to record their consent. Texts are sent only to numbers opted in this way.</p>
+      <p><img class="optin" src="/brand/team-text-opt-in-empty.png" width="832" height="631" loading="lazy"
+        alt="The Lead Tracker opt-in screen as an agent first sees it: the Huerkamp Home Group logo, a mobile number field, the Text me box and the two choices beneath it all empty, and the consent wording: By ticking Text me and saving, I agree to receive text messages from H2 Corporation (Huerkamp Home Group) about new leads, lead follow-ups, hot-lead alerts and appointment reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, HELP for help." /></p>
 
       <h2>Example messages</h2>
       <blockquote>Huerkamp Home Group: Hot lead, Kim: Maria L. - Saved 3 properties in the last 24 hours. Reach out now: https://app.followupboss.com/2/people/view/12345 Reply STOP to opt out.</blockquote>
