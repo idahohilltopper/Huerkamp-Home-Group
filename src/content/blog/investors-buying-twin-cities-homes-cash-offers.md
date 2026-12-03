@@ -26,7 +26,7 @@ youtube: "t4guYeI7iQk"
 
 **The other side:** big firms own only a small slice; most investor buying is by local people, including people like me. Investors often buy homes that need repairs first-time buyers can't afford, then fix them up, and they can give sellers a fast, certain option when a home is slow to sell. The biggest firm even says it has recently sold more Minnesota homes than it bought.
 
-Across the whole metro, the effect is small. It's concentrated on **suburban starter homes**, and that's where first homes can be harder to land. Personally, I keep a closer eye on out-of-state firms that treat neighborhoods like spreadsheets; a local owner down the street has a much closer tie to the area. (For more, see [the private equity ban that almost passed](/blog/minnesota-housing-laws-homeowners-2026).)
+Across the whole metro, the effect is small. It's concentrated on **suburban starter homes**, and that's where first homes can be harder to land. Personally, I keep a closer eye on out-of-state firms that treat neighborhoods like spreadsheets; a local owner in the neighborhood has a much closer tie to the area. (For more, see [the private equity ban that almost passed](/blog/minnesota-housing-laws-homeowners-2026).)
 
 ## If you're a seller with a cash offer
 

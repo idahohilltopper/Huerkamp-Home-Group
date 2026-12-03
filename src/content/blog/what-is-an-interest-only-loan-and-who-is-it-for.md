@@ -52,10 +52,10 @@ In fact, you should consider an interest-only loan only under certain circumstan
 
 - Your source of income tends to be sporadic (i.e. commission-based, dependent on periodic bonuses, etc.).
 - You're an investor who receives dividends in quarterly or semiannual payments, or a high net worth individual who wants to maintain liquid assets for higher yielding investments.
-- You’re a young professional who is confident that your income will considerably increase by the time the loan reverts to a conventional mortgage with higher payments.
+- You’re confident, based on your work, that your income will considerably increase by the time the loan reverts to a conventional mortgage with higher payments.
 - You’re a short-term homeowner planning to refinance or sell your home before the interest-only term expires, who prefers to have cash on hand rather than build equity.
 
-These are just some situations in which interest-only mortgages can be a good idea. Still, borrowers must fully understand the risks involved in taking this kind of loan. Investors, for example, should make sure that they really invest the difference they save from low mortgage payments. Young professionals must be realistic about their future income, since optimism doesn’t always translate into money. There is also the risk of a market collapse, in which case first-time homebuyers cannot expect low interest rates.
+These are just some situations in which interest-only mortgages can be a good idea. Still, borrowers must fully understand the risks involved in taking this kind of loan. Investors, for example, should make sure that they really invest the difference they save from low mortgage payments. Anyone counting on a higher future income must be realistic about it, since optimism doesn’t always translate into money. There is also the risk of a market collapse, in which case first-time homebuyers cannot expect low interest rates.
 
 Interest-only loans may not be ideal if you are a standard home buyer who wants to pay less on your monthly repayments. You’ll only end up paying more in interest over the years, since low monthly repayments on the principal will translate to higher loan interests over time**.**
 

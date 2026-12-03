@@ -32,7 +32,7 @@ That is a deliberate sequencing choice, and it matters because of where this cor
 
 ## The blocks that did not wait around
 
-While the anchor corner sits empty on purpose, the rest of downtown has not been standing still. Two projects moving through the pipeline this year show what kind of momentum is already building just blocks from Dodd and 145th.
+While the anchor corner sits empty on purpose, the rest of downtown has not been standing still. Two projects moving through the pipeline this year show what kind of momentum is already building around Dodd and 145th.
 
 - **Lucky Lola Coffee Shop** is planning to open adjacent to The Morrison apartments, with coffee and sundries served inside plus a drive-thru, and a wine bar component built into the concept from the start, according to [Sun Thisweek's year-end business roundup](https://www.hometownsource.com/sun_thisweek/community/rosemount/year-in-review-2025-rosemount-still-a-magnet-for-new-business/article_9e6d1fb0-5b94-42fe-bf21-1d368b87bbea.html).
 - **The Copperfield**, an upscale breakfast-lunch-dinner restaurant with an existing location in Mendota Heights, [won unanimous site plan approval](https://www.hometownsource.com/sun_thisweek/community/rosemount/rosemount-planning-commission-approves-site-plan-for-the-copperfields-second-location/article_6072b70b-0507-48a7-973d-2ec8f7661e68.html) from the Rosemount Planning Commission for a second location at 1070 Upper 144th St. W.

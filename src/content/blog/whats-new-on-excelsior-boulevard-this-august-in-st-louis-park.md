@@ -29,7 +29,7 @@ The St. Louis Park Rotary Summer Concert Series runs Wednesdays at Veterans Memo
 Two things about the 2026 run are worth knowing if you live here:
 
 1. The series ends August 12. That is the last Wednesday. The [full 2026 calendar](https://www.familyfuntwincities.com/events/st-louis-park-summer-concert-series-free/) runs June 17 through August 12, and there is no makeup week.
-2. Programming isn't only the Wednesday evening slot. The [Sun Sailor's preview](https://www.hometownsource.com/sun_sailor/free/st-louis-park-summer-performance-series-returning-for-2026/article_81cad2db-b93a-4c4e-81b4-f536ce67b2e6.html) of the series lists an Open Mic Night on Thursdays and a Kids Summer Concert Series on Wednesday mornings around 10 a.m., which is the schedule most parents of small kids don't know about until year three of living here.
+2. Programming isn't only the Wednesday evening slot. The [Sun Sailor's preview](https://www.hometownsource.com/sun_sailor/free/st-louis-park-summer-performance-series-returning-for-2026/article_81cad2db-b93a-4c4e-81b4-f536ce67b2e6.html) of the series lists an Open Mic Night on Thursdays and a Kids Summer Concert Series on Wednesday mornings around 10 a.m., a slot that's easy to miss if you only know the evening shows.
 
 The amphitheater is directly across Monterey from the Rec Center Aquatic Park, which means you can build a Wednesday around the pool closing time and the concert start. That geography is why Parktacular, back in June, worked so well as a four-day festival on the same footprint.
 
@@ -45,7 +45,7 @@ That cluster will draw traffic off I-394 and pull weekday lunch demand out of th
 
 Here is what a Wednesday night between now and August 12 can look like without leaving a two-mile radius:
 
-- **5:00 p.m.** Aquatic Park at the Rec Center, 3700 Monterey Drive, if you have kids or the temperature warrants it.
+- **5:00 p.m.** Aquatic Park at the Rec Center, 3700 Monterey Drive, if the temperature warrants it.
 - **6:00 p.m.** Walk or drive to Sweet Lou's on Minnetonka Boulevard for sausages and brats to eat in the car or on a bench. Order at the counter.
 - **6:45 p.m.** Veterans Memorial Amphitheater for the Rotary concert. Bring a blanket. Parking fills the Rec Center lot first, then Excelsior & Grand ramps.
 - **8:30 p.m.** The Candy Shop at 4615 Excelsior on the way home for princess cake or a dirty soda before it closes.

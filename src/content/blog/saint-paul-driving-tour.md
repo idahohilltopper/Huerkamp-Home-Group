@@ -42,7 +42,7 @@ At the east end sits the **James J. Hill House**, once one of the largest homes 
 
 ## Downtown and West 7th
 
-The **Minnesota History Center** is great for kids and events. Downtown has hospitals, museums and **Grand Casino Arena** (home of the Wild), one of the best places to watch hockey and great acoustically for concerts. On **West 7th**: **Mancini's** for charbroiled steaks (with a shuttle to Wild games), **Tom Reid's** before a game, **Cossetta's** with its multilevel rooftop, and the **Truck Park** food trucks, plus new condos across from the arena. The **RiverCentre** hosts boat and fishing shows.
+The **Minnesota History Center** hosts exhibits and events. Downtown has hospitals, museums and **Grand Casino Arena** (home of the Wild), one of the best places to watch hockey and great acoustically for concerts. On **West 7th**: **Mancini's** for charbroiled steaks (with a shuttle to Wild games), **Tom Reid's** before a game, **Cossetta's** with its multilevel rooftop, and the **Truck Park** food trucks, plus new condos across from the arena. The **RiverCentre** hosts boat and fishing shows.
 
 Nearby: the **Science Museum of Minnesota**, **Harriet Island** (with concerts where people listen from their boats or from blankets on the lawn), **Union Depot** (being renovated for transit), the **Saint Paul Farmers Market** in Lowertown, and **CHS Field**, home of the Saints, the Twins' Triple-A team, once co-owned by Bill Murray. Saint Paul has fewer skyways and one-way streets than Minneapolis, and skyways close at night, since buildings own them.
 

@@ -22,7 +22,7 @@ Aside from price, here are the key factors and considerations you need to discus
 
 ### **1. Location and your lifestyle**
 
-In the question of whether you should buy a single-family house or a condo also comes another dilemma: choosing between suburban or city/urban living. If you love city living and also enjoy the nightlife, there's no doubt that a condo suits you. But it also depends if you are willing to sacrifice space over lifestyle and convenient location, especially if you want to be within walking distance of cinemas, restaurants, malls and shops, and other activities that can be found in large metro areas. It’s a common situation that is applicable to many young professionals and newlywed couples. 
+In the question of whether you should buy a single-family house or a condo also comes another dilemma: choosing between suburban or city/urban living. If you love city living and also enjoy the nightlife, there's no doubt that a condo suits you. But it also depends if you are willing to sacrifice space over lifestyle and convenient location, especially if you want to be close to cinemas, restaurants, malls and shops, and other activities that can be found in large metro areas. 
 
 But if having extra bedrooms, bathrooms, and a big yard have more appeal to you, buying a home that is commonly located in the suburbs is likely your best choice. 
 
@@ -76,4 +76,4 @@ If you’re planning to put less than 20% down payment on your home purchase, ke
 
 ### **Bottom Line**
 
-Regardless of what type of dwelling you choose to purchase, it's important to do your research on the pros and cons, as well as the costs that may come on top of mortgage and taxes. Aside from the given considerations, there is nothing more important than your comfort and happiness. Will you be happier spending your days in a single-family home in the quiet suburbs? Or do you prefer the convenience of living in a condo, which is mostly within walking distance of many urban hot spots? Whatever you choose, don’t settle for something that you will likely regret and won’t find yourself enjoying.
+Regardless of what type of dwelling you choose to purchase, it's important to do your research on the pros and cons, as well as the costs that may come on top of mortgage and taxes. Aside from the given considerations, there is nothing more important than your comfort and happiness. Will you be happier spending your days in a single-family home in the quiet suburbs? Or do you prefer the convenience of living in a condo, often close to many urban hot spots? Whatever you choose, don’t settle for something that you will likely regret and won’t find yourself enjoying.

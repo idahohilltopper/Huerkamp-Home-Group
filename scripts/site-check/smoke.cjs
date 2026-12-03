@@ -261,7 +261,9 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await btn.click();
     await p.waitForFunction(() => !new URLSearchParams(location.search).get('place') && !!new URLSearchParams(location.search).get('bbox'), null, { timeout: 15000 });
     await p.waitForSelector('[data-results] .lcard', { timeout: 20000 });
-    await p.waitForTimeout(1000);
+    // The map can take a moment to redraw after the outline is removed (Dec 2, 2026: two runs read it after 1 s and
+    // still saw it; by hand it was gone every time), so wait up to 6 s for it to clear before judging.
+    await p.waitForFunction(() => { const { kind, map } = window.__hsMap; return kind === 'main' ? map.queryRenderedFeatures({ layers: ['place-line', 'place-fill'].filter((l) => map.getLayer(l)) }).length === 0 : !map.__place; }, null, { timeout: 6000 }).catch(() => {});
     const outline = await p.evaluate(() => {
       const { kind, map } = window.__hsMap;
       if (kind === 'main') return map.queryRenderedFeatures({ layers: ['place-line', 'place-fill'].filter((l) => map.getLayer(l)) }).length;
@@ -316,6 +318,9 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     ok('Market page: home value box', true, `opened ${new URL(p.url()).pathname} with the address filled in`);
   });
   await step('Instant home estimate', async () => {
+    // The county-records box (Nov 24, 2026) gets a stand-in answer, so this step doesn't depend on one home's records;
+    // the real lookup is checked hourly by services.mjs.
+    await p.route('**/api/public-record**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, last: { price: 335000, date: '2012-09-24' }, prior: null, source: 'Public Record Data' }) }));
     await p.goto(BASE + '/home-estimate?address=17000+Kenwood+Trail%2C+Lakeville&zip=55044', { waitUntil: 'domcontentloaded' });
     // Step 1: the home's details show the range with no contact details (Nov 12, 2026).
     const f = p.locator('[data-estimate-form]');
@@ -324,6 +329,9 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await f.locator('button[type=submit]').click();
     await p.waitForSelector('.est__range', { timeout: 30000 });
     const range = (await p.textContent('.est__range')).trim();
+    await p.waitForSelector('[data-est-record]:not([hidden])', { timeout: 10000 });
+    const rec = (await p.textContent('[data-est-record]')).replace(/\s+/g, ' ');
+    if (!/\$335,000 in September 2012/.test(rec) || !/Source: Public Record Data/.test(rec)) throw new Error(`county records box said: ${rec.slice(0, 120)}`);
     // Step 2: name, email and phone unlock the sales behind the number (the lead is intercepted, never sent).
     const lead = p.locator('[data-est-lead]');
     await lead.waitFor({ state: 'visible', timeout: 10000 });
@@ -332,7 +340,7 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await lead.locator('button[type=submit]').click();
     await p.waitForSelector('[data-est-comps]:not([hidden]) .est__mailed', { timeout: 15000 });
     const comps = await p.locator('.est-comp').count();
-    ok('Instant home estimate', comps > 0, `${range}; full report showed ${comps} sales`);
+    ok('Instant home estimate', comps > 0, `${range}; county records box shown; full report showed ${comps} sales`);
   });
   for (const [path, form] of [['/contact', 'contact'], ['/cash-offer', 'cash-offer'], ['/expired-listing', 'expired'], ['/sell', null],
     // Lead forms added 2026-11-07/08: lake report, new construction (hub and a builder page), land, hobby farms, first-time buyer.
@@ -350,6 +358,67 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
       ok(`Form ${path}`, leads.length > before, (await f.locator('.form__status').textContent().catch(() => '')).trim().slice(0, 60));
     });
   }
+  // Free guides (Nov 26, 2026): the list links to a guide; its form (name, email, phone) sends a "free-guide" lead with
+  // the guide's tag and then shows the PDF download, which must load.
+  // Guide boxes (Nov 27, 2026): pages show the free guides that fit them; a box link opens that guide's form.
+  await step('Free guide box on a page', async () => {
+    await p.goto(BASE + '/sell', { waitUntil: 'domcontentloaded' });
+    const links = await p.locator('.gpromo__list a').count();
+    await p.locator('.gpromo__list a').first().click();
+    await p.waitForSelector('form[data-lead="free-guide"]', { timeout: 10000 });
+    ok('Free guide box on a page', links > 0, `${links} guides on /sell; opened ${new URL(p.url()).pathname}`);
+  });
+  await step('Free guide download', async () => {
+    await p.goto(BASE + '/free-guides', { waitUntil: 'domcontentloaded' });
+    await p.locator('.fg-list a').first().click();
+    await p.waitForSelector('form[data-lead="free-guide"]', { timeout: 10000 });
+    const f = p.locator('form[data-lead="free-guide"]');
+    for (const [n, v] of [['firstName', 'Test'], ['lastName', 'Smoke'], ['email', 'smoke@example.com'], ['phone', '6125550100']]) await f.locator(`[name=${n}]`).fill(v);
+    const before = leads.length; await f.locator('button[type=submit]').click();
+    await p.waitForSelector('[data-guide-done]:not([hidden])', { timeout: 10000 });
+    const sent = leads.slice(before).find((l) => l.form === 'free-guide');
+    if (!sent?.fields?.guide) throw new Error('the lead did not carry the guide name');
+    const href = await p.locator('[data-guide-pdf]').getAttribute('href');
+    const r = await p.request.get(new URL(href, BASE).href);
+    // The file itself must be a PDF (Netlify labels it application/pdf; the local test server may not label it).
+    const isPdf = (await r.body()).subarray(0, 5).toString() === '%PDF-';
+    ok('Free guide download', r.ok() && isPdf, `lead tagged "${sent.fields.guide}"; ${href} ${r.status()}${isPdf ? ', a PDF' : ', not a PDF'}`);
+  });
+  // Luxury (Nov 30, 2026): the private valuation form on /luxury sends a "luxury-valuation" lead (tagged Luxury lead and
+  // assigned to Colin or Brooke by src/lib/lead.mjs), and the market report and an area guide open with their numbers.
+  await step('Luxury valuation form', async () => {
+    await p.goto(BASE + '/luxury', { waitUntil: 'domcontentloaded' });
+    const f = p.locator('form[data-lead="luxury-valuation"]');
+    for (const [n, v] of [['firstName', 'Test'], ['lastName', 'Smoke'], ['email', 'smoke@example.com'], ['phone', '6125550100'], ['address', '100 Test Lane, Edina, MN']]) await f.locator(`[name=${n}]`).fill(v);
+    if (await f.locator('[name=smsConsent]').isChecked()) throw new Error('call/text box is pre-checked');
+    const before = leads.length; await f.locator('button[type=submit]').click();
+    for (let i = 0; i < 40 && !leads.slice(before).some((l) => l.form === 'luxury-valuation'); i++) await p.waitForTimeout(250);
+    const sent = leads.slice(before).find((l) => l.form === 'luxury-valuation');
+    if (!sent) throw new Error('no luxury-valuation lead was sent');
+    const report = await p.request.get(BASE + '/luxury/market-report');
+    const guide = await p.request.get(BASE + '/luxury/edina');
+    const lake = await p.request.get(BASE + '/luxury/lakefront');
+    if (!lake.ok()) throw new Error('/luxury/lakefront answered ' + lake.status());
+    ok('Luxury valuation form', report.ok() && guide.ok(), `lead sent with ${sent.fields?.address ? 'the address' : 'no address'}; market report ${report.status()}, Edina guide ${guide.status()}`);
+  });
+  // Short sales & foreclosure section (Dec 2, 2026): the confidential form on /short-sales sends a "foreclosure" lead,
+  // and the hub, a new guide and both homes-for-sale pages answer.
+  await step('Short sale form', async () => {
+    await p.goto(BASE + '/short-sales', { waitUntil: 'domcontentloaded' });
+    const f = p.locator('form[data-lead="foreclosure"]');
+    for (const [n, v] of [['firstName', 'Test'], ['lastName', 'Smoke'], ['email', 'smoke@example.com'], ['phone', '6125550100']]) await f.locator(`[name=${n}]`).fill(v);
+    await f.locator('[name=situation]').selectOption({ index: 6 });
+    if (await f.locator('[name=smsConsent]').isChecked()) throw new Error('call/text box is pre-checked');
+    const before = leads.length; await f.locator('button[type=submit]').click();
+    for (let i = 0; i < 40 && !leads.slice(before).some((l) => l.form === 'foreclosure'); i++) await p.waitForTimeout(250);
+    const sent = leads.slice(before).find((l) => l.form === 'foreclosure');
+    if (!sent) throw new Error('no foreclosure lead was sent');
+    const pages = {};
+    for (const u of ['/foreclosure', '/foreclosure/redemption-period-minnesota', '/short-sales-for-sale-mn', '/foreclosures-for-sale-mn']) {
+      const r = await p.request.get(BASE + u); if (!r.ok()) throw new Error(`${u} answered ${r.status()}`); pages[u] = r.status();
+    }
+    ok('Short sale form', true, `lead sent (${sent.fields?.situation || 'no situation'}); hub, redemption guide and both listing pages answer`);
+  });
   // Open house sign-in (Jlopo, Nov 13, 2026): a tablet page for a team listing, no site menus, the lead goes to the host,
   // and the page forgets the visitor before the next one signs in.
   await step('Open house sign-in', async () => {
@@ -448,7 +517,16 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await c4.route('**/api/client-error', (r) => r.fulfill({ status: 202, body: '{}' }));
     const hits = [];
     const ids = [];
-    c4.on('request', (r) => { const u = r.url(); if (/facebook\.com\/tr/.test(u)) { const q = new URL(u).searchParams; hits.push(q.get('ev')); if (q.get('ev') === 'ViewContent' && q.get('cd[content_ids]')) ids.push(q.get('cd[content_ids]')); } });
+    // Meta's script sends some events in the web address and others as a form POST (since about Nov 26, 2026), so both
+    // are read.
+    c4.on('request', (r) => {
+      const u = r.url(); if (!/facebook\.com\/tr/.test(u)) return;
+      const q = new URL(u).searchParams;
+      const body = r.postData() ?? '';
+      const field = (n) => q.get(n) ?? (body.match(new RegExp(`name="${n.replace(/[[\]]/g, '\\$&')}"\\r?\\n\\r?\\n([^\\r\\n]*)`)) ?? [])[1] ?? null;
+      const ev = field('ev'); hits.push(ev);
+      if (ev === 'ViewContent' && field('cd[content_ids]')) ids.push(field('cd[content_ids]'));
+    });
     const m = await c4.newPage();
     // 'domcontentloaded', not 'load': 'load' also waits for Meta's own script, which sometimes answers the test machine
     // slowly (two 30 s timeouts on Nov 12, 2026); the loops below wait for the events themselves.
@@ -649,6 +727,23 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
       ok('Phone map: tap a home, then its photo', true, `${kind} map, ${photos}: opened ${new URL(m.url()).pathname.slice(0, 70)}`);
     } finally { await mc.close(); }
   });
+  // Phones: a "Map" button at the top of the list opens the map (Jason, Nov 27, 2026).
+  await step('Phone list: Map button at the top', async () => {
+    const mc = await b.newContext(PHONE);
+    await mc.addInitScript(() => { try { sessionStorage.setItem('idx-eula', '1'); } catch {} });
+    await mc.route('**/api/client-error', (r) => r.fulfill({ status: 202, body: '{}' }));
+    const m = await mc.newPage();
+    try {
+      await m.goto(BASE + '/home-search?place=lakeville', { waitUntil: 'domcontentloaded' });
+      if (await m.evaluate(() => document.querySelector('.hs')?.classList.contains('is-map'))) await m.locator('[data-sheet]').click();
+      const btn = m.locator('[data-map-inline]');
+      await btn.waitFor({ state: 'visible', timeout: 15000 });
+      if (await m.locator('[data-toggle]').isVisible()) throw new Error('the floating Map button is showing again (Jason asked to remove it, Nov 27)');
+      await btn.click();
+      await m.waitForFunction(() => document.querySelector('.hs')?.classList.contains('is-map'), null, { timeout: 5000 });
+      ok('Phone list: Map button at the top', true, 'no floating Map button; tapped "Map"; the map opened');
+    } finally { await mc.close(); }
+  });
   // What visitors' browsers hit in the last 7 days (netlify/functions/client-error.mjs).
   // Phone search, app-style (Nov 17, 2026): top bar with filters button, full-screen map, "homes for sale" sheet that
   // opens the list, floating Save search, tab bar; the site header is hidden on this page on phones.
@@ -717,13 +812,33 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
       ok('Phone: back where you left off', true, `returned to ${back.replace(BASE, '')}`);
     } finally { await pc.close(); }
   });
+  // Error reporter (Dec 1, 2026): a script file the browser couldn't load but the server has is a "blocked" note
+  // (a blocker or bot), not a site error; a missing file still reports "script failed".
+  await step('Error reporter: blocked script', async () => {
+    const bc = await b.newContext();
+    // Safari's engine in Playwright doesn't let tests intercept sendBeacon, so the report would slip past the check;
+    // without sendBeacon the page sends the same report with fetch, which can be intercepted (Dec 2, 2026).
+    await bc.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'sendBeacon', { value: undefined, configurable: true }); } catch {} });
+    const sent = [];
+    await bc.route('**/api/client-error', async (r) => { sent.push(r.request().postDataJSON?.() ?? JSON.parse(r.request().postData() || '{}')); await r.fulfill({ status: 202, body: '{}' }); });
+    let aborted = '';
+    await bc.route(/\/_astro\/.*\.js$/, async (r) => { if (!aborted && r.request().method() === 'GET') { aborted = r.request().url(); return r.abort(); } return r.continue(); });
+    const bp = await bc.newPage();
+    try {
+      await bp.goto(BASE + '/contact', { waitUntil: 'load' });
+      for (let i = 0; i < 20 && !sent.length; i++) await bp.waitForTimeout(250);
+      const kinds = sent.map((x) => x.kind);
+      if (!aborted) throw new Error('the page loaded no script files to block');
+      ok('Error reporter: blocked script', kinds.includes('blocked') && !kinds.includes('script'), `blocked ${aborted.split('/').pop()}; reported: ${kinds.join(', ') || 'nothing'}`);
+    } finally { await bc.close(); }
+  });
   await step('Visitor errors (7 days)', async () => {
     const r = await (await fetch('https://www.huerkamphomes.com/api/client-error')).json();
     // A page opened just as a new version deployed reports 'stale' plus 'script' (its old script files are gone): same cause.
     // "self.<random> is not a function" is code a crawler or extension injects (Nov 17, 2026: a crawler posing as Chrome
     // opened ~30 pages seconds apart right after two deploys); the site has no such names.
     const stalePages = new Set((r.errors ?? []).filter((g) => g.kind === 'stale').map((g) => g.page));
-    r.total = (r.errors ?? []).filter((g) => !['map-flat', 'stale'].includes(g.kind) && !(g.kind === 'script' && stalePages.has(g.page)) && !/^Uncaught TypeError: self\.[a-z0-9]{8,} is not a function/.test(g.msg) && !/MetaMask|ethereum|web3|_AutofillCallbackHandler/i.test(g.msg)).reduce((n, g) => n + g.count, 0); // the backup map working as designed isn't an error; MetaMask (a wallet extension) and _AutofillCallbackHandler (Facebook/Instagram's in-app browser on iPhone, Nov 12, 2026) are other people's scripts
+    r.total = (r.errors ?? []).filter((g) => !['map-flat', 'stale', 'blocked'].includes(g.kind) && !(g.kind === 'script' && stalePages.has(g.page)) && !/^Uncaught TypeError: self\.[a-z0-9]{8,} is not a function/.test(g.msg) && !/MetaMask|ethereum|web3|_AutofillCallbackHandler|__firefox__|DarkReader/i.test(g.msg)).reduce((n, g) => n + g.count, 0); // the backup map working as designed isn't an error; MetaMask (a wallet extension) and _AutofillCallbackHandler (Facebook/Instagram's in-app browser on iPhone, Nov 12, 2026) are other people's scripts
     const top = (r.errors ?? []).slice(0, 5).map((g) => `${g.count}× ${g.kind} "${g.msg.slice(0, 70)}" on ${g.page}`).join(' | ');
     ok('Visitor errors (7 days)', (r.total ?? 0) <= 20, `${r.total ?? 0} reported${top ? `: ${top}` : ''}`);
   });

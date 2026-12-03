@@ -34,6 +34,11 @@ broken change reaches buyers right away. Jason (the owner) is not a developer: e
 - Reviews verbatim only. Never invent statistics; every figure names its source.
 - Fair housing: no school rankings, demographics or "best for families"; never describe a neighborhood by who lives
   there; avoid "safe" and "family-friendly"; no income, education, age, ancestry or household make-up.
+  **Jason's standing fair housing review (Dec 2, 2026) applies to everything that goes out: `docs/fair-housing-review.md`.**
+  No "walking distance/walk to/steps from/down the street" (verified distance or just name the amenity); no "perfect for
+  families/kids/young professionals/empty nesters" (describe features); accessibility only as verified concrete
+  features; "adults only/no children/no vouchers/55+" claims go to broker review. When something trips the check:
+  clean copy first, internal note below it, or "Hold for review".
 - NorthstarMLS rules for sold and listing data: `src/lib/sold.mjs`, `src/data/mls.ts`. Test lead forms only with
   `/api/lead` intercepted (the site check does this); never create test leads in Follow Up Boss.
 - TCPA (call/text consent): every form that asks for a phone number gets the unchecked, optional consent box with the

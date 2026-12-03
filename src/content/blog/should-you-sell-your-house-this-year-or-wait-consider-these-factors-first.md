@@ -22,7 +22,7 @@ In general, the spring home-buying season (April to June) is considered the best
 
 However, that’s not always the case. The reality is that every market has a peak selling season—the time of year when most buyers are looking for houses. This depends on many factors, including buyer demographics, weather, local events, etc. 
 
-Summer typically brings out families who are looking to move while their kids are out of school. But in areas near ski resorts, for example, the winter season tends to bring out a bigger pool of buyers than during warmer weather. The same can be said in warmer areas, where the fall is often a hotter market for buyers. Winter, on the other hand, is also a popular time for people relocating for jobs, typically during January and February.
+Summer typically brings out buyers who want to move before the school year starts. But in areas near ski resorts, for example, the winter season tends to bring out a bigger pool of buyers than during warmer weather. The same can be said in warmer areas, where the fall is often a hotter market for buyers. Winter, on the other hand, is also a popular time for people relocating for jobs, typically during January and February.
 
   
 When you list in spring and summer, you have to be ready to compete with several other homes. Pricing your home aggressively and marketing your home properly during these times is critical to attract buyers. On the contrary, selling during the slower seasons where there’s less inventory means there’s less competition on the market.

@@ -6,6 +6,7 @@
 // homestead page (src/data/counties.ts, checked Nov 10, 2026).
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import GuidePromo from '../../components/GuidePromo.astro';
 import HomeValueBox from '../../components/HomeValueBox.astro';
 import { COUNTIES, countyHref } from '../../data/counties';
 import { marketFor, REGION, latest, monthLabel } from '../../data/market';
@@ -78,6 +79,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
       <p class="small">We're real estate agents, not tax advisers. For your own situation, ask your county assessor or the Department of Revenue.</p>
     </div>
   </section>
+  <GuidePromo slugs={['minnesota-property-taxes-and-homestead']} title="Free guide" />
 </Base>
 
 <style>

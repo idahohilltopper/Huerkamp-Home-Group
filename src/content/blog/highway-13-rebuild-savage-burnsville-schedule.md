@@ -70,4 +70,4 @@ MnDOT is holding two [virtual informational business meetings](https://www.dot.s
 
 MnDOT updates the schedule as the project moves along, so check the [project page](https://www.dot.state.mn.us/metro/projects/hwy13savageburnsville/index.html) before you count on a date.
 
-More on both cities: our [Savage community guide](/communities/savage) and [Burnsville community guide](/communities/burnsville), with home prices, commute times and homes for sale.
+More on both cities: our [Savage community guide](/communities/savage) and [Burnsville community guide](/communities/burnsville), with home prices and commute times, plus current [Savage, MN homes for sale](/homes-for-sale/savage) and [Burnsville, MN homes for sale](/homes-for-sale/burnsville).

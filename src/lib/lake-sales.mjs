@@ -68,7 +68,9 @@ async function soldIn(key, map, since) {
 /** The 12-month windows: { now: [from, to), before: [from, to), label } with "to" the first day of this month. */
 export function windows(at = new Date()) {
   const d = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
-  const y = at.getUTCFullYear(), m = at.getUTCMonth();
+  // Until the 15th, the month just ended is still filling in (closings reach the MLS late), so it isn't counted yet
+  // (same rule as src/lib/luxury-sales.mjs, Dec 1, 2026).
+  const y = at.getUTCFullYear(), m = at.getUTCMonth() - (at.getUTCDate() < 15 ? 1 : 0);
   return { now: [d(y - 1, m), d(y, m)], before: [d(y - 2, m), d(y - 1, m)],
     label: new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     fromLabel: new Date(Date.UTC(y - 1, m, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) };

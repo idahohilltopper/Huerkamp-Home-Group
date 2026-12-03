@@ -2,6 +2,7 @@
 // Used by netlify/functions/lead.mjs; kept separate so it can be tested without sending anything.
 
 import team from '../data/team.json' with { type: 'json' };
+import { guideFor } from './guide-email.mjs';
 import sites from '../data/agent-sites.json' with { type: 'json' };
 import { CONSENT_VERSION, consentText } from './consent.mjs';
 
@@ -14,6 +15,15 @@ export const PAST_SOURCES = ['huerkamphomegroup.com'];
 // Agents who can be assigned leads from their agent site (licensed agents only, matched by page slug).
 export const AGENTS = Object.fromEntries(team.members.filter((m) => /realtor|broker/i.test(m.title ?? ''))
   .map((m) => [m.profileUrl.split('/').pop(), { name: m.name, fubName: sites.agents[m.profileUrl.split('/').pop()]?.fubName ?? m.name }]));
+
+/** Luxury leads (Jason, Nov 30, 2026: "Luxury leads go to Colin and Brooke"): their agent-site slugs. */
+export const LUXURY_AGENTS = ['colin-manson', 'brooke-huerkamp'];
+/** The luxury agent for this email: the same one every time for the same person, about half each. */
+export function luxuryAgent(email) {
+  let h = 0;
+  for (const ch of String(email ?? '').toLowerCase().trim()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return AGENTS[LUXURY_AGENTS[h % LUXURY_AGENTS.length]] ?? null;
+}
 
 // One entry per form (the form's data-lead attribute). `type` is the Follow Up Boss event type;
 // `tags` are added to the person. Seller forms carry "Seller lead" so Fello can pick them up.
@@ -33,9 +43,11 @@ export const FORMS = {
   'north-lake':        { type: 'General Inquiry', label: 'Up-north lake home question', tags: ['Lake homes', 'Up north'] },
   'investing':         { type: 'General Inquiry', label: 'Investment form',        tags: ['Investor'] },
   'ramsey':            { type: 'General Inquiry', label: 'Ramsey ELP form',        tags: ['Ramsey ELP'] },
-  'lender':            { type: 'General Inquiry', label: 'Lender request (Ken Rife)', tags: ['Buyer lead', 'Lender referral'] },
+  'lender':            { type: 'General Inquiry', label: 'Lender intro request (agent connects them with Ken Rife)', tags: ['Buyer lead', 'Lender referral'] },
   'agent':             { type: 'General Inquiry', label: 'Agent page form',        tags: ['Agent page'] },
   'guide':             { type: 'General Inquiry', label: 'Area guide form',       tags: ['Area guide'] },
+  // Free guides (/free-guides): the guide's own tag is added from its "guide" field (src/data/free-guides.ts).
+  'free-guide':        { type: 'General Inquiry', label: 'Free guide download',   tags: ['Free guide'], freeGuide: true },
   'downsizing':        { type: 'Seller Inquiry',  label: 'Downsizing plan request', tags: ['Downsizing', 'Seller lead'] },
   'fsbo':              { type: 'Seller Inquiry',  label: 'FSBO second opinion',    tags: ['FSBO', 'Seller lead'] },
   'foreclosure':       { type: 'Seller Inquiry',  label: 'Short sale / foreclosure help', tags: ['Pre-foreclosure', 'Seller lead'] },
@@ -44,6 +56,11 @@ export const FORMS = {
   'compare':           { type: 'General Inquiry', label: 'Comparison page form',  tags: ['Comparing places'] },
   'listing':           { type: 'Property Inquiry', label: 'Listing page form',    tags: ['Buyer lead', 'Listing inquiry'] },
   'showing':           { type: 'Property Inquiry', label: 'Showing request',       tags: ['Buyer lead', 'Showing request'] },
+  // Luxury ($1M+) forms on /luxury pages (Jason, Nov 30, 2026): tagged "Luxury lead" and assigned to Colin Manson or
+  // Brooke Huerkamp (LUXURY_AGENTS), alternating by the person's email so a returning visitor keeps the same agent.
+  'luxury-valuation':  { type: 'Seller Inquiry',  label: 'Luxury home private valuation', tags: ['Seller lead', 'Luxury lead', 'Home valuation'], luxury: true },
+  'luxury-buyer':      { type: 'Property Search', label: 'Luxury home search request',    tags: ['Buyer lead', 'Luxury lead'], luxury: true },
+  'luxury-report':     { type: 'General Inquiry', label: 'Monthly luxury market report sign-up', tags: ['Luxury lead', 'Luxury market report'], luxury: true },
   'favorite':          { type: 'Saved Property',   label: 'Hot buyer: saved a home (heart)', tags: ['Buyer lead', 'Saved home', 'Hot buyer', 'Hot: saved a home'] },
   // Hot-buyer signals from known visitors (src/scripts/hot.ts). `hot`: sent by email address only, so they never change
   // the person's name, phone, tags about consent or assigned agent in Follow Up Boss; no copy to the team inbox.
@@ -160,8 +177,13 @@ export function buildEvent(input, meta = {}) {
   if (consented) { tags.add('Call/text consent'); tags.add('SMS consent'); }
   else if (f.phone) tags.add('No call/text consent');
   if (f.lake) tags.add(f.lake);
+  if (cfg.freeGuide && f.guide) tags.add(`Guide: ${clean(f.guide, 60)}`);
   // Open house: the host gets the lead (unless it came through an agent's site), and the agent sees what to ask about.
-  const host = cfg.openHouse ? AGENTS[String(f.host ?? '').toLowerCase()] : null;
+  // Luxury forms: Colin or Brooke (an agent's own site still wins).
+  // A luxury free guide (src/data/free-guides.json "luxury") counts as a luxury lead too.
+  const luxury = !!cfg.luxury || (!!cfg.freeGuide && !!guideFor(f.guide)?.luxury);
+  if (luxury) tags.add('Luxury lead');
+  const host = cfg.openHouse ? AGENTS[String(f.host ?? '').toLowerCase()] : luxury ? luxuryAgent(f.email) : null;
   if (cfg.openHouse) {
     if (f.propStreet) tags.add(`Open house: ${f.propStreet}`);
     if (host) tags.add(`Open house host: ${host.name}`);
@@ -179,7 +201,8 @@ export function buildEvent(input, meta = {}) {
     .concat(consented ? [`Call/text consent: checked the box on ${at} for ${f.phone} (wording version ${CONSENT_VERSION}${meta.ip ? `, IP ${meta.ip}` : ''}): "${consentText()}"`] : [])
     .concat(!consented && f.phone ? ['No call/text consent: did not check the box. Personal replies only; no automated calls or texts.'] : [])
     .concat(agentSite ? [`Came through ${agentSite.name}'s agent site: assigned to ${agentSite.fubName}, team lead`] : [])
-    .concat(host ? [`Open house hosted by ${host.name}${agentSite ? '' : `: assigned to ${host.fubName}`}`] : []);
+    .concat(host && cfg.openHouse ? [`Open house hosted by ${host.name}${agentSite ? '' : `: assigned to ${host.fubName}`}`] : [])
+    .concat(host && luxury && !agentSite ? [`Luxury lead: assigned to ${host.fubName} (luxury leads go to Colin Manson and Brooke Huerkamp)`] : []);
   const pageUrl = page ? `https://www.huerkamphomes.com${clean(page, 300)}` : undefined;
   const message = [`${cfg.label}${title ? ` on "${clean(title, 200)}"` : ''}`, ...details].join('\n');
 

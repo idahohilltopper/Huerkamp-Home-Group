@@ -53,7 +53,7 @@ An ADU is a versatile feature that can serve many purposes. Here are some uses t
 **Guest quarters** - Suitable accommodation for out-of-town guests or relatives, so you both can have a little privacy even while staying within your property.
 
   
-**Residence for adult children or aging parents** - Multigenerational living is on the rise due to the rising costs of homeownership. Since ADUs are flexible living spaces, it’s a great way for families to function together as a whole unit while maintaining each other’s independence and privacy. Adult children who are still establishing themselves financially can use it as a tiny home. Likewise, it can also be a permanent and practical dwelling for aging parents or relatives, especially for young families who want a home-share situation.
+**Residence for adult children or aging parents** - Multigenerational living is on the rise due to the rising costs of homeownership. Since ADUs are flexible living spaces, it’s a great way for families to function together as a whole unit while maintaining each other’s independence and privacy. Adult children who are still establishing themselves financially can use it as a tiny home. Likewise, it can also be a permanent and practical dwelling for aging parents or relatives who want a home-share situation.
 
   
 **Rental unit** - Since many ADUs can be considered as fully equipped apartments, they make ideal rentals. Renting it out for an extended period, or even for shorter terms through apps like Airbnb or VRBO, can help you recover the expense of building the unit and could potentially help you pay your mortgage. 

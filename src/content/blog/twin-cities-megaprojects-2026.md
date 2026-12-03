@@ -60,7 +60,7 @@ Nearly **28% of downtown Minneapolis office space is empty**, almost three of ev
 - **The Grain Exchange**, kitty-corner from City Hall: **232 apartments**, a $120 million project, starting construction this fall.
 - It's been done before: the old **Northstar Center** is now **216 apartments**.
 
-More residents means more people walking to dinner and more shops open on Sunday. Downtown has always been the region's biggest job center. Now it's slowly becoming a place people live, not just commute to. Outside of downtown, Minneapolis home prices sit in the mid to high $300,000s. [Explore Minneapolis](/communities/minneapolis).
+More residents means more people out at dinner and more shops open on Sunday. Downtown has always been the region's biggest job center. Now it's slowly becoming a place people live, not just commute to. Outside of downtown, Minneapolis home prices sit in the mid to high $300,000s. [Explore Minneapolis](/communities/minneapolis).
 
 ## 7. Meta's Rosemount data center
 

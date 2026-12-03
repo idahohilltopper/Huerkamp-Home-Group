@@ -26,7 +26,7 @@ Meanwhile, 37 percent of investment property buyers purchased the home to genera
 
 **Greatly consider your vacation home's location**
 
-Even if you're lucky enough to have found your "magical place," you still need to take into consideration all the pros and cons in the area. It is best to visit the community many times over — both peak season and offseason — and check out other important factors such as the condition of roads in any time of the year, neighborhood safety, access to nearby shops and public transportation, and others. Spend more than a few weekends there and talk to the locals about any day-to-day hassles they may be encountering.
+Even if you're lucky enough to have found your "magical place," you still need to take into consideration all the pros and cons in the area. It is best to visit the community many times over — both peak season and offseason — and check out other important factors such as the condition of roads in any time of the year, access to nearby shops and public transportation, and others. Spend more than a few weekends there and talk to the locals about any day-to-day hassles they may be encountering.
 
 **Calculate all the costs**
 

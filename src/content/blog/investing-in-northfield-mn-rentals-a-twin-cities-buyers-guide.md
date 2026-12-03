@@ -70,13 +70,13 @@ These properties sit at the higher end of the local rent range. They can command
 
 If you are considering a newer asset, make sure the premium is supported by real features and real rent comparables. In Northfield, newer product often includes better in-unit features and shared amenities, which supports higher pricing. Even so, your return depends on whether the numbers still work after financing, vacancy assumptions, and operating costs.
 
-### Affordable or voucher-oriented rentals
+### Rents at the affordable end
 
 Northfield also has a meaningful affordability component. The city report estimated average rents of roughly $830 to $876 for affordable or subsidized units.
 
 The same analysis said about 80% of existing renter households could afford an existing one-bedroom at roughly $900 per month, while only 66% could afford a new one-bedroom at about $1,400 per month. That gap matters because it highlights where broader renter affordability may support demand.
 
-If you are considering voucher-backed leasing, the city report said Rice County HRA managed 385 Housing Choice Vouchers and had 277 in use at the time of the study. That suggests a real voucher ecosystem, but also limited program capacity as rents rise. This can be a viable strategy, but it requires careful understanding of compliance and local program realities.
+The city report also said Rice County HRA managed 385 Housing Choice Vouchers and had 277 in use at the time of the study. Every Minnesota landlord should know the law here: it's illegal to refuse to rent, set different terms, or advertise a limitation because of a person's status with regard to public assistance ([Minn. Stat. 363A.09](https://www.revisor.mn.gov/statutes/cite/363A.09)), and that status includes tenants receiving rental assistance or rent supplements ([Minn. Stat. 363A.03, subd. 47](https://www.revisor.mn.gov/statutes/cite/363A.03)). Screen every applicant by the same written criteria, and talk to a Minnesota landlord-tenant attorney before you set your rental policies.
 
 ## Know Northfield’s rental license rules
 

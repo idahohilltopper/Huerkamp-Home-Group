@@ -44,7 +44,7 @@ Schools also promote a sense of community, often providing social activities for
 
 **Pro: Buyer interest when you sell**
 
-Homes within walking distance of a school can draw more buyer interest, which can show up in the price when you buy and when you sell.
+Homes near a school can draw more buyer interest, which can show up in the price when you buy and when you sell.
 
 ## **CONS**
 

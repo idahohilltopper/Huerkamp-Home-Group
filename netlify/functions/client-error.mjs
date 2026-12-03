@@ -38,8 +38,13 @@ export default async (req) => {
   for (let d = 0; d < (hours ? Math.ceil(hours / 24) + 1 : DAYS); d++) {
     const day = new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
     const { blobs } = await store.list({ prefix: `${day}/` });
-    for (const { key } of blobs.slice(0, 500)) {
-      const e = await store.get(key, { type: 'json' }).catch(() => null);
+    // Keys start with the report's time, so a last-N-hours read can skip older ones without opening them. Reports are
+    // read 50 at a time: one by one, a week of reports (up to 3,500) took over 30 s and Netlify answered 504 with an
+    // HTML page, which failed the daily and hourly checks (Dec 2, 2026).
+    const keys = blobs.map((x) => x.key).filter((k) => !since || k.slice(day.length + 1) >= since.slice(0, 19)).slice(0, 500);
+    const rows = [];
+    for (let i = 0; i < keys.length; i += 50) rows.push(...await Promise.all(keys.slice(i, i + 50).map((k) => store.get(k, { type: 'json' }).catch(() => null))));
+    for (const e of rows) {
       if (!e || (since && e.at < since)) continue;
       const k = `${e.kind}|${e.msg}|${e.page}`;
       const g = groups.get(k) ?? { kind: e.kind, msg: e.msg, page: e.page, src: e.src, line: e.line, count: 0, last: e.at, browsers: {} };

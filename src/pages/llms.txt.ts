@@ -13,9 +13,11 @@ import reviews from '../data/reviews.json';
 import { getPosts, postUrl } from '../data/blog';
 import { watchable, channel } from '../data/youtube';
 import { guides, guideHref } from '../data/guides';
+import { publishedGuides } from '../data/free-guides';
 import { pairs, compareHref } from '../data/compare';
 import { dguides, dguideHref } from '../data/downsizing';
 import { fguides, fguideHref } from '../data/foreclosure';
+import { SHERIFF_COUNTIES, sheriffHref } from '../data/sheriff-counties';
 import { fsboGuides, fsboHref } from '../data/fsbo';
 import { DESTS, commuteHref } from '../data/commute';
 import { listingsData, homesHref, stats, money as lMoney } from '../data/listings';
@@ -71,7 +73,9 @@ Facts (with sources on ${url('/')}):
 - [Commute times](${url('/commute')}): every community by light-traffic drive time with home prices, to ${DESTS.map((d) => `[${d.name}](${url(commuteHref(d))})`).join(', ')}; one page per city and destination (e.g. ${url('/commute/downtown-minneapolis/lakeville')})
 - [Downsizing & 55+](${url('/downsizing')}): guides for selling a longtime home and moving to one-level, 55+ or co-op living: ${dguides.map((g) => `[${g.title}](${url(dguideHref(g))})`).join('; ')}; plus a [printable checklist](${url('/downsizing/checklist')})
 - [Sell by owner (FSBO)](${url('/for-sale-by-owner')}): selling your own home in Minnesota, with official sources: ${fsboGuides.map((g) => `[${g.title}](${url(fsboHref(g))})`).join('; ')}
-- [Short sales & foreclosure](${url('/foreclosure')}): Minnesota foreclosure law in plain English, with statute citations: ${fguides.map((g) => `[${g.title}](${url(fguideHref(g))})`).join('; ')}
+- [Short sales](${url('/short-sales')}): how Huerkamp Home Group handles short sales (hundreds closed, with a Minnesota law firm's short sale team); [short sales for sale](${url('/short-sales-for-sale-mn')}) and [foreclosures for sale](${url('/foreclosures-for-sale-mn')}) in NorthstarMLS, updated with every build.
+- [Foreclosure help & short sales](${url('/foreclosure')}): Minnesota foreclosure law in plain English, with statute citations: ${fguides.map((g) => `[${g.title}](${url(fguideHref(g))})`).join('; ')}
+- Sheriff’s foreclosure sales by county (when, where, how to pay, from each sheriff’s own site): ${SHERIFF_COUNTIES.map((c) => `[${c.name} County](${url(sheriffHref(c))})`).join('; ')}
 - [Minneapolis suburbs compared](${url('/minneapolis-suburbs')}): every suburb within 40 minutes of downtown Minneapolis by drive time, median sale price, property tax rate and walkability, sortable
 - [Our home sales by city](${url('/real-estate-agents')}): how many homes Huerkamp Home Group closed for buyers and sellers in each city in the last 3 years, from the team's closing records, with the median price (e.g. ${url('/real-estate-agents/burnsville-mn')})
 - [Calculators](${url('/calculators')}): [Minnesota mortgage calculator](${url('/calculators/mortgage')}) with this week's rates, each city's property tax rate and the mortgage registry tax, [seller net proceeds](${url('/calculators/seller-net-proceeds')}) with Minnesota deed tax, [how much house can I afford](${url('/calculators/affordability')}) with each city's property tax rate and the Ramsey 25% guideline, and [rent vs. buy](${url('/calculators/rent-vs-buy')})
@@ -85,6 +89,8 @@ Facts (with sources on ${url('/')}):
 - [Cabins for sale in Minnesota](${url('/cabins-for-sale-mn')}): cabins, log homes and cottages listed in NorthstarMLS up north, by area and price (we refer these to local agents)
 - City-by-city sale rules: ${saleRules.map((r) => `[${communities.find((c) => c.slug === r.slug)?.name ?? r.slug}](${url(`/selling-in-minnesota/${r.slug}`)})`).join(', ')}
 - [Area guides](${url('/guides')}): Twin Cities places ranked by price, speed of sale, drive time, lakes and age of homes
+- [Free guides](${url('/free-guides')}): ${publishedGuides.length} free PDF guides for Minnesota buyers and sellers (a short form unlocks each download): ${publishedGuides.map((g) => `[${g.title}](${url(`/free-guides/${g.slug}`)})`).join('; ')}
+- [Luxury real estate](${url('/luxury')}): selling and buying $1M+ homes in the Twin Cities (the team has sold 40+ homes over $1 million since 2020), with a [luxury market report](${url('/luxury/market-report')}) of $1M+ sales by month, price range and town from NorthstarMLS, luxury guides to the towns with the most $1M+ sales (e.g. ${url('/luxury/edina')}), [luxury lakefront](${url('/luxury/lakefront')}) with $1M+ lakefront homes and lakefront prices by lake, and [jumbo loans in Minnesota](${url('/jumbo-loans-minnesota')}) with FHFA's current conforming loan limit
 - [Team](${url('/team')}): every agent and staff member
 - [Reviews](${url('/reviews')}): verbatim Google and Zillow reviews
 - [Ramsey ELP](${url('/ramsey')}): working with a Ramsey Endorsed Local Provider

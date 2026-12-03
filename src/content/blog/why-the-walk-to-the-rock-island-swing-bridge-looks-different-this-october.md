@@ -1,5 +1,5 @@
 ---
-title: "Why the Walk to the Rock Island Swing Bridge Looks Different This October"
+title: "Why the Route to the Rock Island Swing Bridge Looks Different This October"
 description: "Since Labor Day, the Swing Bridge light show has run 5 to 10 p.m. Here's what is open at Heritage Village Park, which Concord Boulevard crossings are being rebuilt, and where the river trail is closed in October."
 path: "why-the-walk-to-the-rock-island-swing-bridge-looks-different-this-october"
 date: 2026-10-15
@@ -10,7 +10,7 @@ tags: []
 cover: { src: "/blog/why-the-walk-to-the-rock-island-swing-bridge-looks-different-this-october/cover.webp", width: 1200, height: 675, thumb: "/blog/why-the-walk-to-the-rock-island-swing-bridge-looks-different-this-october/cover-640.webp" }
 importedFrom: luxurypresence
 ---
-Since Labor Day, the LED show on the Rock Island Swing Bridge has started at 5 p.m. instead of 7. That puts the first show of the evening close to dinnertime. A five-minute show runs every 15 minutes until 10 p.m., with steady colors in between, and it runs year-round. Shorter days also mean more people walking to the bridge in the dark. This month, the walk from the neighborhoods west of Concord Boulevard crosses an active Dakota County work zone.
+Since Labor Day, the LED show on the Rock Island Swing Bridge has started at 5 p.m. instead of 7. That puts the first show of the evening close to dinnertime. A five-minute show runs every 15 minutes until 10 p.m., with steady colors in between, and it runs year-round. Shorter days also mean more people heading to the bridge in the dark. This month, the route from the neighborhoods west of Concord Boulevard crosses an active Dakota County work zone.
 
 That order reflects how the riverfront has come together. The pieces at the water came first: the bridge lights, then the playground beside it. The route across Concord is being built now, and the rules for the lights are still being written.
 

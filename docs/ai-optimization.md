@@ -95,3 +95,23 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Checked:** /communities/woodbury has sourced data for price, days on market, property tax, county, commute. ZIPs are 55125 and 55129 (Census ZCTA data; post office town Saint Paul for both, GeoNames). Woodbury isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
 - **Changed (shared template, every city):** the ZIP question now sits right after the price, days-on-market, tax and county answers, worded "What are the ZIP codes for <City>, MN?" (singular for one-ZIP cities) with the answer opening "<City>, MN is covered by ZIP codes ...". Visible FAQ and FAQPage markup come from the same list. Targets "zip code for Woodbury MN" (4,400 searches a month, #58) and the same query for every city. Page: src/pages/communities/[slug].astro.
 - **Sources:** none new; same Census and GeoNames data as before.
+
+## 2026-11-25: city priority: Lakeville (checked; homes-for-sale description fixed in the shared template); next city: every other city in communities.json, core markets first (Burnsville next)
+- **Checked:** /communities/lakeville already has the "Living in Lakeville, MN" title, and an FAQ (matching FAQPage markup) that opens with median sale price ($511,955, 1,141 sales, 12 months through October 2026, NorthstarMLS), days on market (58), property tax ($4,498 median, Census ACS), county, ZIP 55044, commute and rent, all from the site's sourced data. Lakeville isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
+- **Changed (shared template, every city):** the /homes-for-sale/<city> meta description was cut off by the layout at about 157 characters, before the price range ("...NorthstarMLS listings, from…"). City pages with several listings now use a compact description: "<City>, MN homes for sale: N listings from $X to $Y, median list price $Z, as of <date> (NorthstarMLS)." plus "Market report and local guide from Huerkamp Home Group." when it fits in 160 characters. Code: src/pages/homes-for-sale/[...path].astro.
+- **Why it helps:** the description is what search engines and AI assistants quote; it now keeps the live count and the price figures in full.
+- **Sources:** the page's own live NorthstarMLS counts; no new facts.
+- **Checked:** preflight passed.
+
+## 2026-11-30: city priority: Burnsville (links fixed); next city: apple-valley
+- **Checked:** /communities/burnsville uses the shared "Living in Burnsville, MN" title and FAQ templates (same sourced data as the other cities). Burnsville isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
+- **Changed:** the Highway 13 rebuild post (/blog/highway-13-rebuild-savage-burnsville-schedule) said the community guides had "homes for sale" but only linked the guides. It now also links "Savage, MN homes for sale" (/homes-for-sale/savage) and "Burnsville, MN homes for sale" (/homes-for-sale/burnsville), so "homes for sale" links go to the pages that own those searches.
+- **Why it helps:** one job per page: "<City> homes for sale" signals point to the homes-for-sale page, the guide keeps the fact searches.
+- **Sources:** none needed; no new facts.
+- **Checked:** preflight passed (the first run had one flaky live-data check, the second passed).
+
+## 2026-12-02: city priority: Apple Valley (link fixed); next city: savage
+- **Checked:** /communities/apple-valley uses the shared "Living in Apple Valley, MN" title and FAQ templates, with sourced data (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update, October 2026; property tax $3,657 median on a $370,400 median value, Census ACS). Apple Valley isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
+- **Changed:** the 2022 post /blog/living-in-apple-valley-mn now also links "Apple Valley, MN homes for sale" (/homes-for-sale/apple-valley) next to its guide link, so "homes for sale" wording points to the page that owns that search.
+- **Why it helps:** one job per page; no new facts.
+- **Checked:** preflight passed.

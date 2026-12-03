@@ -269,7 +269,8 @@
       "photo": "/team/amanda-johnson-white.jpg",
       "profileUrl": "https://www.huerkamphomegroup.com/team/amanda-johnson-white",
       "license": "40919531",
-      "photoSource": "https://images.squarespace-cdn.com/content/v1/635ad72fd597e63875f3c724/1736472917787-WH36M3CC4F79T105BBZX/83230156_172430981_quicyamandakatjavier_headshot.png"
+      "photoSource": "https://images.squarespace-cdn.com/content/v1/635ad72fd597e63875f3c724/1736472917787-WH36M3CC4F79T105BBZX/83230156_172430981_quicyamandakatjavier_headshot.png",
+      "hidden": true
     },
     {
       "name": "Freddy Juarez",
@@ -362,7 +363,7 @@
     {
       "name": "Christie Whitfield",
       "title": "REALTOR",
-      "bio": "I bought my first home over 25 years ago, and that experience sparked my passion for real estate. I started my career by buying investment properties for myself, which gave me firsthand experience in navigating the market and making smart real estate decisions. Over time, I expanded my focus to helping first-time homebuyers, growing families in need of more space, and empty nesters looking to downsize—along with everything in between. As a Lakeville resident, I understand the importance of finding not just a house, but a home that truly fits your lifestyle. I live here with my husband, our three kids, and our two rescue dogs, so I know firsthand what makes the southern metro special. Whether you’re buying, selling, or investing, I’m committed to making the process smooth and stress-free, offering expert guidance, market knowledge, and a personalized approach. Let’s find the perfect home for your next chapter!",
+      "bio": "I bought my first home over 25 years ago, and that experience sparked my passion for real estate. I started my career by buying investment properties for myself, which gave me firsthand experience in navigating the market and making smart real estate decisions. Over time, I expanded my focus to helping first-time homebuyers, buyers who need more space, and homeowners looking to downsize—along with everything in between. As a Lakeville resident, I understand the importance of finding not just a house, but a home that truly fits your lifestyle. I live here with my husband, our three kids, and our two rescue dogs, so I know firsthand what makes the southern metro special. Whether you’re buying, selling, or investing, I’m committed to making the process smooth and stress-free, offering expert guidance, market knowledge, and a personalized approach. Let’s find the perfect home for your next chapter!",
       "phone": "(952) 451-8162",
       "email": "christie@hhgus.com",
       "photo": "/team/christie-whitfield.jpg",
@@ -423,7 +424,8 @@
       "photo": "/team/ella-bovee.png",
       "profileUrl": "https://www.huerkamphomegroup.com/team/ella-bovee",
       "license": null,
-      "photoSource": "https://images.squarespace-cdn.com/content/v1/635ad72fd597e63875f3c724/1785261159097-KV23UAVW68VB7OKWZVR0/172430981_aa1d96bc-91ae-4586-86e1-17181b0f5f80__ella.png"
+      "photoSource": "https://images.squarespace-cdn.com/content/v1/635ad72fd597e63875f3c724/1785261159097-KV23UAVW68VB7OKWZVR0/172430981_aa1d96bc-91ae-4586-86e1-17181b0f5f80__ella.png",
+      "hidden": true
     },
     {
       "name": "Heidi Locklear",

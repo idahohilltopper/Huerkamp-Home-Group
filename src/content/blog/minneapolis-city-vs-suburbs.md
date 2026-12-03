@@ -50,7 +50,7 @@ Relocating buyers assume the city wins on outdoor life. That's only half right. 
 - **Maple Grove:** 55+ miles of trails, seven recreational lakes and **Elm Creek Park Reserve** (about 4,900 acres, the largest in the Three Rivers system).
 - **[Minnetonka](/communities/minnetonka):** next to **Lake Minnetonka**, over 14,000 acres of water with dozens of bays.
 
-The city still wins on walking to a park; in Linden Hills, Lake Harriet is a few minutes away. For acreage, trails and lake access, the suburbs have the edge.
+The city still wins on parks close to home; in Linden Hills, Lake Harriet is a few minutes away. For acreage, trails and lake access, the suburbs have the edge.
 
 ## New construction
 

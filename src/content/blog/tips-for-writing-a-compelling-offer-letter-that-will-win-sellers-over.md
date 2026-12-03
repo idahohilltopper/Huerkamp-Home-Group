@@ -56,7 +56,7 @@ Since it’s up to the sellers to make a decision on whose offer to choose, stay
 
 Remember this golden rule when outlining everything you want to say in your offer letter. You may want to establish a connection or any common interest to the seller, but don’t lie if you can’t find anything that will relate you to them. The same goes for other details you include. Don’t say that your dog will like that big backyard if you don’t have any, or if you don’t really like dogs and don’t plan to get one anytime soon. Be honest and expressive in anything you say in your letter.
 
-Similarly, if your offer is considerably low compared to others, be honest and explain why you’ve given that offer. If you have a young family who’s just starting out, you can say that your budget is still limited. Then make a powerful but sincere statement sharing what it would mean for you to have this house despite your limited budget.
+Similarly, if your offer is considerably low compared to others, be honest and explain why you’ve given that offer. Keep the letter about the offer itself (price, terms and timing) and leave out personal details such as family, religion or background, which fair housing law bars sellers from considering.
 
 ***10. Be creative but make it concise***
 

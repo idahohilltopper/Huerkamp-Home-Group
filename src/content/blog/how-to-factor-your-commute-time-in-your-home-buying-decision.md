@@ -50,6 +50,6 @@ Some people won’t mind the long commute because it gives them time to do thing
 
 **Effects on over-all work-life balance**
 
-Longer commute time may also have an impact on family and marriage and can cause marital problems. Especially for those with a young family or are single parents, you need to carefully consider the proximity of your job to your home so you can maximize your time with your children. A longer commute may also add financial burdens to the family, especially if more members are also commuting.
+A longer commute also takes time away from everything else in your day, so weigh the drive or ride to work carefully. It can add costs too, especially if more than one person in the household commutes.
 
 Prospective homeowners may want to carefully consider their commute time in their home buying decision. Because not only does commuting costs money, but it also sacrifices a lot of time that would be better spent with family or friends, or be used to improve one’s self that contributes to greater work-life balance.

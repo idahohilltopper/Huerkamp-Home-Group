@@ -12,7 +12,7 @@ youtube: "9VmYSlo9Dac"
 ---
 **I filmed this one at Alimagnet Park, on the line between Burnsville and Apple Valley, where it feels like you're in a forest. That's how close to nature you can get in Apple Valley. Here's what the city has to offer.**
 
-Figures are from when I made the video above (October 2022). See our [Apple Valley community guide](/communities/apple-valley) for current numbers.
+Figures are from when I made the video above (October 2022). See our [Apple Valley community guide](/communities/apple-valley) for current numbers, or browse [Apple Valley, MN homes for sale](/homes-for-sale/apple-valley).
 
 ## Quick facts
 

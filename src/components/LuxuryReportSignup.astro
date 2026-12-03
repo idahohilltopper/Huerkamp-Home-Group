@@ -1,0 +1,30 @@
+---
+// Monthly luxury market report sign-up (Dec 1, 2026): a "luxury-report" lead, tagged "Luxury lead" and "Luxury market
+// report" and assigned to Colin Manson or Brooke Huerkamp (src/lib/lead.mjs). The team sends the report each month
+// from Follow Up Boss to everyone with the "Luxury market report" tag, with the numbers from /luxury/market-report.
+interface Props { town?: string; id?: string }
+const { town = '', id = 'lxr' } = Astro.props;
+---
+<section class="section section--dark" aria-labelledby={`${id}-title`}>
+  <div class="wrap lx-split">
+    <div class="prose">
+      <p class="eyebrow">Monthly, by email</p>
+      <h2 id={`${id}-title`}>Get the luxury market report{town ? <> for <em>{town}.</em></> : <em>.</em>}</h2>
+      <p>Each month: how many $1 million-plus homes sold{town ? ` in ${town}` : ''} and across the Twin Cities, what they sold for, and what's new on the market. Plain numbers from the MLS, no sales pitch, and you can unsubscribe anytime.</p>
+    </div>
+    <form class="form" data-lead="luxury-report">
+      {town && <input type="hidden" name="community" value={town} />}
+      <div class="form__row">
+        <div class="field"><label for={`${id}-first`}>First name</label><input id={`${id}-first`} name="firstName" autocomplete="given-name" required /></div>
+        <div class="field"><label for={`${id}-last`}>Last name</label><input id={`${id}-last`} name="lastName" autocomplete="family-name" required /></div>
+      </div>
+      <div class="field"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+      <div class="field">
+        <label for={`${id}-own`}>I'm</label>
+        <select id={`${id}-own`} name="interest"><option value="">Choose one</option><option value="Own a $1M+ home (may sell)">Own a $1M+ home</option><option value="Looking to buy a $1M+ home">Looking to buy</option><option value="Just following the market">Just following the market</option></select>
+      </div>
+      <button class="btn" type="submit">Send me the report</button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
