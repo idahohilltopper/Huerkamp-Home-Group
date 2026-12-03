@@ -631,6 +631,10 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
       pt = await find();
       if (!pt) continue;
       await p.mouse.move(pt.x - 30, pt.y - 30); await p.mouse.move(pt.x, pt.y, { steps: 5 });
+      // The backup map (Leaflet) skips mouse moves that come within ~32 ms of the last one it handled, so the last of
+      // five quick test moves, the one onto the dot, was sometimes dropped (Firefox, Dec 1-3, 2026; 3 in 12 by hand).
+      // A real pointer keeps moving; one more small move after a pause does the same.
+      await p.waitForTimeout(80); await p.mouse.move(pt.x + 1, pt.y);
       await p.waitForTimeout(400);
       big = await bigger();
     }
