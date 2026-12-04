@@ -2,9 +2,9 @@
  "source": "Freddie Mac Primary Mortgage Market Survey (PMMS), weekly national averages",
  "url": "https://www.freddiemac.com/pmms",
  "latest": {
-  "date": "2026-11-25",
+  "date": "2026-12-03",
   "rate30": 7.21,
-  "rate15": 6.54
+  "rate15": 6.5
  },
  "monthly": [
   {
@@ -1621,6 +1621,11 @@
    "date": "2026-11-25",
    "rate30": 7.21,
    "rate15": 6.54
+  },
+  {
+   "date": "2026-12-03",
+   "rate30": 7.21,
+   "rate15": 6.5
   }
  ]
 }
