@@ -5,6 +5,8 @@ import { MN } from './calculators';
 import { CONTINGENCIES } from './mls';
 import type { Section } from './downsizing';
 import { marketFor, REGION, latest, monthLabel } from './market';
+import { sellMore } from './sguides-sell';
+import { buyMore } from './sguides-buy';
 
 const metroDays = (marketFor(REGION) as any)?.daysOnMarket?.r12?.[1] as number | undefined;
 
@@ -14,13 +16,20 @@ export interface SGuide {
   lead: 'seller-guide' | 'buyer-guide'; topic: string; eyebrow: string;
   /** Side card text, when the default for the guide's lead form doesn't fit. */
   card?: { h: string; p: string };
+  /** Hub section (SELL_CATS / BUY_CATS); guides without one go under the first section. */
+  cat?: string;
+  /** Date the facts were last checked, e.g. '2026-12-04' (default: the first batch's Nov 8, 2026). */
+  checked?: string;
 }
+// Hub sections for /selling and /buying, in display order (added Dec 4, 2026 with 100+ more guides).
+export const SELL_CATS = ['Agents, commission & listing agreements', 'Ways to sell', 'Pricing & getting ready', 'Disclosures & required inspections', 'Special situations', 'Offers, contingencies & closing', 'Costs, taxes & money'];
+export const BUY_CATS = ['Listing statuses & making offers', 'Contracts & contingencies', 'Closing, title & deeds', 'Loans & down payment', 'Home types', 'Lots, land & property lines', 'Inspections & the house itself', 'Investing & other ways to buy', 'Planning a move'];
 const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
 const DEED = pct(MN.deedTax), ERF = pct(MN.erf), DEED_ERF = pct(MN.deedTax + MN.erf);
 
-export const sguides: SGuide[] = [
+const baseGuides: SGuide[] = [
   {
-    slug: 'cost-to-sell-a-house-in-minnesota',
+    slug: 'cost-to-sell-a-house-in-minnesota', cat: 'Costs, taxes & money',
     eyebrow: 'Selling in Minnesota',
     title: 'How much does it cost to sell a house in Minnesota?',
     seo: 'Cost to Sell a House in Minnesota: Deed Tax, Commission, Fees',
@@ -46,7 +55,7 @@ export const sguides: SGuide[] = [
     ],
   },
   {
-    slug: 'cash-offer-vs-listing',
+    slug: 'cash-offer-vs-listing', cat: 'Ways to sell',
     eyebrow: 'Selling in the Twin Cities',
     title: 'Cash offer or list your home? How to decide',
     seo: 'Cash Offer vs. Listing Your Home in the Twin Cities',
@@ -71,7 +80,7 @@ export const sguides: SGuide[] = [
     ],
   },
   {
-    slug: 'listing-status-meanings',
+    slug: 'listing-status-meanings', cat: 'Listing statuses & making offers',
     eyebrow: 'Buying in the Twin Cities',
     title: 'What does pending, contingent or coming soon mean?',
     seo: 'Pending vs. Contingent vs. Coming Soon: Listing Statuses Explained',
@@ -95,7 +104,7 @@ export const sguides: SGuide[] = [
     ],
   },
   {
-    slug: 'veterans-and-military-home-buyers-minnesota',
+    slug: 'veterans-and-military-home-buyers-minnesota', cat: 'Loans & down payment',
     eyebrow: 'Veterans and service members',
     title: 'Buying a home in Minnesota as a veteran or service member',
     seo: 'VA Realtor in Minnesota: Buying a Home as a Veteran or Service Member',
@@ -125,4 +134,5 @@ export const sguides: SGuide[] = [
     ],
   },
 ];
+export const sguides: SGuide[] = [...baseGuides, ...sellMore, ...buyMore];
 export const sguideHref = (g: SGuide) => `/${g.lead === 'seller-guide' ? 'selling' : 'buying'}/${g.slug}`;

@@ -17,6 +17,7 @@ import { publishedGuides } from '../data/free-guides';
 import { pairs, compareHref } from '../data/compare';
 import { dguides, dguideHref } from '../data/downsizing';
 import { fguides, fguideHref } from '../data/foreclosure';
+import { sguides, sguideHref } from '../data/sellguides';
 import { SHERIFF_COUNTIES, sheriffHref } from '../data/sheriff-counties';
 import { fsboGuides, fsboHref } from '../data/fsbo';
 import { DESTS, commuteHref } from '../data/commute';
@@ -73,6 +74,8 @@ Facts (with sources on ${url('/')}):
 - [Commute times](${url('/commute')}): every community by light-traffic drive time with home prices, to ${DESTS.map((d) => `[${d.name}](${url(commuteHref(d))})`).join(', ')}; one page per city and destination (e.g. ${url('/commute/downtown-minneapolis/lakeville')})
 - [Downsizing & 55+](${url('/downsizing')}): guides for selling a longtime home and moving to one-level, 55+ or co-op living: ${dguides.map((g) => `[${g.title}](${url(dguideHref(g))})`).join('; ')}; plus a [printable checklist](${url('/downsizing/checklist')})
 - [Sell by owner (FSBO)](${url('/for-sale-by-owner')}): selling your own home in Minnesota, with official sources: ${fsboGuides.map((g) => `[${g.title}](${url(fsboHref(g))})`).join('; ')}
+- [Selling guides](${url('/selling')}): plain answers for Minnesota sellers, each with sources: ${sguides.filter((g) => g.lead === 'seller-guide').map((g) => `[${g.title}](${url(sguideHref(g))})`).join('; ')}
+- [Buying guides](${url('/buying')}): plain answers for Minnesota buyers, each with sources: ${sguides.filter((g) => g.lead === 'buyer-guide').map((g) => `[${g.title}](${url(sguideHref(g))})`).join('; ')}
 - [Short sales](${url('/short-sales')}): how Huerkamp Home Group handles short sales (hundreds closed, with a Minnesota law firm's short sale team); [short sales for sale](${url('/short-sales-for-sale-mn')}) and [foreclosures for sale](${url('/foreclosures-for-sale-mn')}) in NorthstarMLS, updated with every build.
 - [Foreclosure help & short sales](${url('/foreclosure')}): Minnesota foreclosure law in plain English, with statute citations: ${fguides.map((g) => `[${g.title}](${url(fguideHref(g))})`).join('; ')}
 - Sheriff’s foreclosure sales by county (when, where, how to pay, from each sheriff’s own site): ${SHERIFF_COUNTIES.map((c) => `[${c.name} County](${url(sheriffHref(c))})`).join('; ')}

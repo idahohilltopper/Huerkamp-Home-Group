@@ -346,7 +346,9 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     // Lead forms added 2026-11-07/08: lake report, new construction (hub and a builder page), land, hobby farms, first-time buyer.
     ['/lake-homes/brainerd', 'lake-report'], ['/new-construction', 'new-construction'], ['/new-construction/builders/lennar', 'new-construction'],
     ['/land-for-sale', 'community-alert'], ['/hobby-farms-for-sale-mn', 'community-alert'], ['/zip-codes/woodbury-mn', 'community-alert'], ['/commute/downtown-minneapolis/maple-grove', 'community-alert'], ['/duplexes-for-sale-mn', 'community-alert'], ['/townhomes-for-sale-mn', 'community-alert'], ['/minnesota-homes-for-sale/duluth', 'mn-referral'], ['/barndominiums-for-sale-mn', 'community-alert'], ['/horse-property-for-sale-mn', 'community-alert'], ['/homes-with-in-law-suite-mn', 'community-alert'], ['/river-homes-for-sale-mn', 'community-alert'], ['/cheap-houses-for-sale-mn', 'community-alert'], ['/log-homes-for-sale-mn', 'community-alert'], ['/detached-townhomes-for-sale-mn', 'community-alert'], ['/down-payment-assistance-minnesota', 'first-time-buyer'], ['/real-estate-agents/burnsville-mn', 'community-contact'], ['/minneapolis-suburbs', 'compare'], ['/mid-century-modern-homes-for-sale', 'community-alert'], ['/historic-homes-for-sale', 'community-alert'], ['/golf-course-homes-for-sale-mn', 'community-alert'], ['/condo-buildings', 'community-alert'], ['/first-time-home-buyer-minnesota', 'first-time-buyer'],
-    ['/selling/cost-to-sell-a-house-in-minnesota', 'seller-guide'], ['/buying/listing-status-meanings', 'buyer-guide'], ['/buying/veterans-and-military-home-buyers-minnesota', 'buyer-guide'], ['/downsizing/selling-a-house-in-probate-minnesota', 'downsizing']]) {
+    ['/selling/cost-to-sell-a-house-in-minnesota', 'seller-guide'], ['/buying/listing-status-meanings', 'buyer-guide'], ['/buying/veterans-and-military-home-buyers-minnesota', 'buyer-guide'], ['/downsizing/selling-a-house-in-probate-minnesota', 'downsizing'],
+    // Guides and calculator added 2026-12-04.
+    ['/selling/real-estate-commission-minnesota', 'seller-guide'], ['/buying/earnest-money-minnesota', 'buyer-guide'], ['/calculators/closing-costs', 'calc-buyer']]) {
     await step(`Form ${path}`, async () => {
       await p.goto(BASE + path, { waitUntil: 'domcontentloaded' });
       const f = form ? p.locator(`form[data-lead="${form}"]`).first() : p.locator('form[data-lead]').first();
@@ -457,6 +459,22 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await p.goto(BASE + '/calculators/seller-net-proceeds', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500);
     const t = (await p.innerText('main')).match(/\$[\d,]{4,}/g) ?? [];
     ok('Net proceeds calculator', t.length > 2, `${t.length} dollar figures shown`);
+  });
+  await step('Closing cost calculator', async () => {
+    await p.goto(BASE + '/calculators/closing-costs', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500);
+    const before = (await p.textContent('#c-cash'))?.trim();
+    await p.fill('#c-down', '20'); await p.waitForTimeout(300);
+    const after = (await p.textContent('#c-cash'))?.trim();
+    const tax = /registry tax/.test((await p.textContent('#c-rows')) ?? '');
+    ok('Closing cost calculator', /^\$[\d,]{4,}$/.test(before ?? '') && after !== before && tax, `10% down: ${before}; 20% down: ${after}; registry tax row ${tax ? 'shown' : 'MISSING'}`);
+  });
+  await step('Selling and buying guide hubs', async () => {
+    const counts = [];
+    for (const path of ['/selling', '/buying']) {
+      await p.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+      counts.push(await p.locator('.cards a').count());
+    }
+    ok('Selling and buying guide hubs', counts[0] >= 40 && counts[1] >= 60, `${counts[0]} selling guides, ${counts[1]} buying guides listed`);
   });
   await step('Mortgage calculator', async () => {
     await p.goto(BASE + '/calculators/mortgage', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500);

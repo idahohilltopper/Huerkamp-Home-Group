@@ -496,6 +496,31 @@ export const moreGuides: MoreGuide[] = [
     ],
   },
   {
+    slug: 'risks-of-buying-a-foreclosure',
+    audience: 'buyer', checked: '2026-12-04',
+    title: 'What makes buying a foreclosed property risky?',
+    seo: 'What Makes Buying a Foreclosed Property Risky? (Minnesota)',
+    description: 'The real risks of buying a foreclosure in Minnesota (as-is condition, little seller knowledge, vacancy damage, title and redemption issues at sheriff’s sales, financing and bank addenda) and how to protect yourself.',
+    short: 'As-is condition, vacancy damage, title, redemption and financing: the risks and the fixes.',
+    answer: 'Foreclosures are risky mainly because they’re sold as-is by a seller who never lived there, so problems are harder to see and the seller won’t fix them, and because vacant homes can hide damage like frozen pipes. At a Minnesota sheriff’s sale the risks are bigger: you usually can’t inspect, you get a sheriff’s certificate rather than a deed, and the owner can redeem, usually within six months. Each risk has a fix: inspect, get title insurance, use the right financing and read the bank’s addendum.',
+    topic: 'Foreclosure risks',
+    sections: [
+      { h: '1. The main risks', html: `<ul><li><strong>As-is condition:</strong> bank and government sellers rarely repair or give credits (<a href="/foreclosure/hud-homes-and-bank-owned-homes">HUD and bank-owned homes</a>).</li><li><strong>Limited seller knowledge:</strong> the seller never lived there, so disclosures are thin. Minnesota’s radon disclosure law, for example, exempts foreclosure transfers (${'<a href="' + MN('144.496') + '" rel="noopener">Minn. Stat. 144.496</a>'}).</li><li><strong>Vacancy damage:</strong> winterized plumbing, frozen pipes, mold, missing appliances or copper, and deferred maintenance.</li><li><strong>Financing:</strong> a home with safety or major condition problems may not qualify for FHA, VA or some conventional loans without repairs.</li><li><strong>The bank’s paperwork:</strong> addendums that override parts of the standard purchase agreement, limit deadlines and remedies, and can mean slow responses.</li><li><strong>Competition:</strong> foreclosures draw investors and cash offers.</li></ul>` },
+      { h: '2. Extra risks at a sheriff’s sale', html: `<ul><li>Usually no interior inspection, and you pay at the sale.</li><li>You get a sheriff’s certificate, not the keys: in most Minnesota foreclosures the former owner has a redemption period, usually six months, to redeem or sell (${'<a href="' + MN('580.23') + '" rel="noopener">Minn. Stat. 580.23</a>'}).</li><li>Other liens may survive, depending on their priority; research title before bidding.</li><li>Occupants may still be living there until redemption ends.</li></ul><p>See <a href="/foreclosure/sheriff-sales">how Minnesota sheriff’s sales work</a>.</p>` },
+      { h: '3. How to protect yourself', html: `<ul><li>Get a full inspection; for a winterized home, ask the seller to allow utilities on and a plumbing pressure test.</li><li>Buy an owner’s title insurance policy (<a href="/buying/title-insurance-minnesota">title insurance</a>).</li><li>Budget for repairs, and consider a renovation loan (<a href="/buying/renovation-loans">renovation loans</a>).</li><li>Read the bank’s addendum with your agent before you sign.</li><li>Check special assessments, unpaid utilities and association dues (<a href="/buying/special-assessments-minnesota">assessments</a>).</li></ul><p>Start with <a href="/foreclosures-for-sale-mn">foreclosures for sale in Minnesota now</a> and our <a href="/foreclosure/buying-foreclosures">guide to buying foreclosures</a>.</p>${NOT_LEGAL}` },
+    ],
+    faq: [
+      { q: 'What makes buying a foreclosed property risky?', a: 'Mainly two things: it’s sold as-is by a seller who knows little about its condition, and vacant homes can hide damage. At a sheriff’s sale, add no inspection, a redemption period and possible surviving liens.' },
+      { q: 'Can you inspect a foreclosed home before buying?', a: 'For bank-owned (REO) and HUD homes, usually yes, during an inspection period; at a sheriff’s sale, usually not.' },
+      { q: 'Are foreclosures a good deal?', a: 'Sometimes, but the discount has to cover repairs, risk and holding costs. Compare with recent sales of similar homes in good condition.' },
+    ],
+    sources: [
+      { name: 'Minn. Stat. 580.23 (redemption)', url: MN('580.23') },
+      { name: 'Minn. Stat. 144.496 (radon disclosure; foreclosure exemption)', url: MN('144.496') },
+      { name: 'HUDHomeStore.gov FAQ', url: 'https://www.hudhomestore.gov/FAQ' },
+    ],
+  },
+  {
     slug: 'foreclosure-rescue-scams-minnesota',
     audience: 'owner', checked: D,
     title: 'Foreclosure rescue scams: how Minnesota law protects you',

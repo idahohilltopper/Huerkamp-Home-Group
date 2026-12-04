@@ -1,0 +1,66 @@
+---
+// Hub for the selling guides (/selling) or the buying guides (/buying): every guide in src/data/sellguides.ts for that
+// side, grouped by hub section (SELL_CATS / BUY_CATS) with a jump list, plus related sections elsewhere on the site.
+// Added Dec 4, 2026, when the guides grew past 100.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { sguides, sguideHref, SELL_CATS, BUY_CATS } from '../data/sellguides';
+import { origin } from '../data/schema';
+import { site } from '../data/site';
+
+interface Props { side: 'sell' | 'buy' }
+const { side } = Astro.props;
+const seller = side === 'sell';
+const lead = seller ? 'seller-guide' : 'buyer-guide';
+const cats = seller ? SELL_CATS : BUY_CATS;
+const mine = sguides.filter((g) => g.lead === lead);
+const groups = cats.map((c, i) => ({ c, id: `c${i + 1}`, items: mine.filter((g) => (g.cat ?? cats[0]) === c) })).filter((x) => x.items.length);
+const path = seller ? '/selling' : '/buying';
+const title = seller ? 'Selling a home in Minnesota: plain-English guides' : 'Buying a home in Minnesota: plain-English guides';
+const lede = seller
+  ? `${mine.length} short guides to the questions sellers ask most: what it costs, how commissions and listing agreements work, what Minnesota requires you to disclose, and how offers, contingencies and closing work. Each one names its sources.`
+  : `${mine.length} short guides to the questions buyers ask most: what listing statuses mean, how offers and contingencies work, loans and down payments, closing and title, home types and inspections. Each one names its sources.`;
+const more = seller
+  ? [['What’s required to sell in your city', '/selling-in-minnesota'], ['Seller net proceeds calculator', '/calculators/seller-net-proceeds'], ['Downsizing & 55+ guides', '/downsizing'], ['Selling it yourself (FSBO)', '/for-sale-by-owner'], ['Short sales & foreclosure help', '/foreclosure'], ['Sell now or wait for spring?', '/when-to-sell']]
+  : [['First-time buyer programs', '/first-time-home-buyer-minnesota'], ['Down payment assistance', '/down-payment-assistance-minnesota'], ['Affordability calculator', '/calculators/affordability'], ['Closing cost calculator', '/calculators/closing-costs'], ['Buying foreclosures & short sales', '/foreclosure/buying-foreclosures'], ['Market reports', '/market']];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: `${origin}${path}`,
+  hasPart: mine.map((g) => ({ '@type': 'Article', headline: g.title, url: `${origin}${sguideHref(g)}` })) });
+---
+<Base breadcrumbs={[{ name: seller ? 'Sell' : 'Buy', href: seller ? '/sell' : '/buy' }, { name: seller ? 'Selling guides' : 'Buying guides', href: path }]}
+  title={`${seller ? 'Home Selling Guides for Minnesota' : 'Home Buying Guides for Minnesota'} | ${site.name}`}
+  description={seller ? 'Plain-English guides for Minnesota home sellers: costs, commissions, listing agreements, disclosures, offers, contingencies, closing and taxes, each with its sources.' : 'Plain-English guides for Minnesota home buyers: listing statuses, offers, contingencies, loans, closing, title, deeds, home types and inspections, each with its sources.'}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero eyebrow={seller ? 'Selling guides' : 'Buying guides'} title={title} lede={lede} />
+
+  <section class="section">
+    <div class="wrap">
+      <nav class="jump" aria-label="Guide topics"><strong>Topics</strong><ul>{groups.map((g) => <li><a href={`#${g.id}`}>{g.c} <span>({g.items.length})</span></a></li>)}</ul></nav>
+      {groups.map((g) => (
+        <section class="grp" aria-labelledby={g.id}>
+          <h2 id={g.id}>{g.c}</h2>
+          <ul class="cards">{g.items.map((x) => <li><a href={sguideHref(x)}><strong>{x.title}</strong><span>{x.description.length > 150 ? `${x.description.slice(0, 147).replace(/\s+\S*$/, '')}…` : x.description}</span></a></li>)}</ul>
+        </section>
+      ))}
+      <section class="grp" aria-labelledby="more-title">
+        <h2 id="more-title">More help</h2>
+        <ul class="links">{more.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul>
+      </section>
+      <p class="note">General information, not legal or tax advice. Questions about your own sale or purchase? Call or text <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { margin-bottom: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--paper); }
+  .jump ul { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+  .jump span { color: var(--text-soft); font-size: .9em; }
+  .grp { margin-top: 2.5rem; }
+  .grp h2 { margin-bottom: 1rem; font: 500 clamp(1.5rem, 3vw, 1.9rem)/1.2 var(--serif); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .cards a { display: grid; gap: .4rem; height: 100%; padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: var(--paper); color: var(--text); text-decoration: none; }
+  .cards a:hover strong { color: var(--crimson); }
+  .cards strong { font: 600 1.08rem/1.3 var(--sans); }
+  .cards span { font-size: .95rem; color: var(--text-soft); }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; }
+  .note { margin-top: 2.5rem; color: var(--text-soft); }
+</style>

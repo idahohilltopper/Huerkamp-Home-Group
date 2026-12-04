@@ -1,0 +1,148 @@
+---
+// Buyer closing cost calculator (added Dec 4, 2026: "closing cost calculator" is 33,100 searches a month, OpenSEO).
+// Minnesota mortgage registry tax from the Department of Revenue (MN.mortgageTax, plus the ERF in Hennepin and
+// Ramsey); property tax estimate from Census medians per city; this week's 30-year average rate. Lender, title and
+// insurance amounts start blank: they're the buyer's own quotes from the Loan Estimate.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CalcLead from '../../components/CalcLead.astro';
+import { MN, calcCities, taxSource, stateTaxRate, rate, rateSource } from '../../data/calculators';
+import { site } from '../../data/site';
+
+const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
+const data = { cities: calcCities.map(({ slug, name, rate, erf }) => ({ slug, name, rate, erf })), mtax: MN.mortgageTax, erf: MN.erf, stateRate: stateTaxRate, rate30: rate.rate30 };
+const faq = [
+  { q: 'How much are closing costs for a buyer in Minnesota?', a: `They depend on the loan, lender, title company and timing. The fixed Minnesota piece is the mortgage registry tax, ${pct(MN.mortgageTax)} of the loan (plus ${pct(MN.erf)} in Hennepin and Ramsey counties). Lender fees, title charges and prepaid items come from your Loan Estimate.` },
+  { q: 'What is the Minnesota mortgage registry tax?', a: `A state tax of ${pct(MN.mortgageTax)} of the amount of the mortgage, paid when it’s recorded (Minn. Stat. 287.035), plus ${pct(MN.erf)} in Hennepin and Ramsey counties.` },
+  { q: 'What are prepaid items?', a: 'Costs you pay ahead at closing: interest from closing to the end of the month, the first year of homeowners insurance, and a starting balance in your escrow account for taxes and insurance.' },
+  { q: 'Can the seller pay my closing costs?', a: 'Yes, as a credit negotiated in your offer, within your loan program’s limits. For Fannie Mae conventional loans that’s 3% of the price or value with less than 10% down, 6% with 10–25% down, and 9% with more than 25% down.' },
+];
+const ld = JSON.stringify([
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Minnesota buyer closing cost calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: 'https://www.huerkamphomes.com/calculators/closing-costs', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@type': 'RealEstateAgent', name: site.name } },
+]);
+---
+<Base breadcrumbs={[{ name: 'Calculators', href: '/calculators' }, { name: 'Closing costs', href: '/calculators/closing-costs' }]}
+  title={`Closing Cost Calculator for Minnesota Buyers | ${site.name}`}
+  description="Estimate your cash to close on a Minnesota home: down payment, the state mortgage registry tax, lender and title fees, prepaid interest, insurance and escrow, minus seller credits and earnest money.">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <PageHero eyebrow="Calculator" title="How much cash will I need to close?"
+    lede="Estimate a Minnesota home buyer’s closing costs and cash to close, including the state mortgage registry tax. Enter your lender’s and title company’s numbers from your Loan Estimate for a closer figure." />
+
+  <section class="section">
+    <div class="wrap mcalc" id="calc-closing">
+      <form onsubmit="return false" aria-label="Closing cost inputs">
+        <fieldset>
+          <legend>The home and loan</legend>
+          <div class="field"><label for="c-price">Purchase price ($)</label><input id="c-price" inputmode="decimal" value="400,000" /></div>
+          <div class="two">
+            <div class="field"><label for="c-down">Down payment (%)</label><input id="c-down" inputmode="decimal" value="10" /></div>
+            <div class="field"><label for="c-rate">Interest rate (%)</label><input id="c-rate" inputmode="decimal" value={String(rate.rate30)} /><small>This week’s 30-year average.</small></div>
+          </div>
+          <div class="field"><label for="c-city">City</label>
+            <select id="c-city">{calcCities.map((c) => <option value={c.slug} selected={c.slug === 'minneapolis'}>{c.name}</option>)}</select>
+            <small>Sets the county tax add-on and the property tax estimate.</small></div>
+          <div class="field"><label for="c-date">Expected closing date</label><input id="c-date" type="date" /></div>
+        </fieldset>
+        <fieldset>
+          <legend>From your Loan Estimate</legend>
+          <div class="two">
+            <div class="field"><label for="c-lender">Lender fees ($)</label><input id="c-lender" inputmode="decimal" placeholder="origination, underwriting" /></div>
+            <div class="field"><label for="c-points">Discount points (%)</label><input id="c-points" inputmode="decimal" placeholder="0" /></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="c-third">Appraisal, credit report, other ($)</label><input id="c-third" inputmode="decimal" placeholder="from your lender" /></div>
+            <div class="field"><label for="c-title">Title, closing and recording fees ($)</label><input id="c-title" inputmode="decimal" placeholder="ask the title company" /></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="c-ins">Homeowners insurance, first year ($)</label><input id="c-ins" inputmode="decimal" placeholder="your quote" /></div>
+            <div class="field"><label for="c-esc">Months of property tax collected for escrow</label><input id="c-esc" inputmode="decimal" value="2" /><small>Your Loan Estimate shows the actual number.</small></div>
+          </div>
+          <div class="field"><label for="c-tax">Annual property tax ($)</label><input id="c-tax" inputmode="decimal" /><small>Estimated from the city’s typical tax rate; use the listing’s tax amount if you have it.</small></div>
+        </fieldset>
+        <fieldset>
+          <legend>Credits</legend>
+          <div class="two">
+            <div class="field"><label for="c-credit">Seller credit ($)</label><input id="c-credit" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="c-earnest">Earnest money already paid ($)</label><input id="c-earnest" inputmode="decimal" placeholder="0" /></div>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="mcalc__out" aria-live="polite">
+        <p class="eyebrow">Estimated cash to close</p>
+        <p class="mcalc__big" id="c-cash">$0</p>
+        <p id="c-costs" class="mcalc__note"></p>
+        <table><tbody id="c-rows"></tbody></table>
+        <p class="mcalc__note">An estimate, not a Loan Estimate or Closing Disclosure. Mortgage registry tax: Minnesota Department of Revenue. Rate: {rateSource.name}.</p>
+        <p><a class="btn" href="#numbers">Get my real numbers</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap prose">
+      <h2>How this calculator works</h2>
+      <ul>
+        <li><strong>Mortgage registry tax:</strong> {pct(MN.mortgageTax)} of the loan amount, plus {pct(MN.erf)} in Hennepin and Ramsey counties (<a href={MN.mortgageTaxUrl} rel="noopener">Minnesota Department of Revenue</a>).</li>
+        <li><strong>Prepaid interest:</strong> daily interest on the loan from the closing date through the end of that month.</li>
+        <li><strong>Escrow:</strong> the months of property tax you enter, at the annual amount shown. Property tax estimate: each city’s typical effective rate (statewide about {stateTaxRate}%). Source: {taxSource}</li>
+        <li><strong>Lender, title and insurance amounts</strong> start blank because they’re your quotes. Compare Loan Estimates from more than one lender.</li>
+      </ul>
+      <h2>Common questions</h2>
+      {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+      <p>More: <a href="/buying/closing-costs-for-buyers-minnesota">Buyer closing costs in Minnesota</a> · <a href="/buying/loan-estimate-and-closing-disclosure">Reading your Loan Estimate</a> · <a href="/down-payment-assistance-minnesota">Down payment assistance</a> · <a href="/calculators">All calculators</a></p>
+    </div>
+  </section>
+
+  <CalcLead form="calc-buyer" title="Get your real numbers" button="Help me get my numbers"
+    text="We’ll connect you with a lender for a Loan Estimate and show you which seller credits are realistic for the homes you’re looking at. No cost, no obligation." />
+
+  <script type="application/json" id="closing-data" set:html={JSON.stringify(data)} />
+  <script>
+    const D = JSON.parse(document.getElementById('closing-data')!.textContent!);
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const num = (id: string) => { const v = Number(($(id).value || '').replace(/[^0-9.\-]/g, '')); return Number.isFinite(v) ? v : 0; };
+    const usd = (v: number) => (v < 0 ? '−' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+    const city = () => D.cities.find((c: any) => c.slug === $('c-city').value) ?? { rate: D.stateRate, erf: false, name: '' };
+    let taxEdited = false;
+    const d = new Date(); d.setDate(d.getDate() + 45);
+    $('c-date').value = d.toISOString().slice(0, 10);
+    const setTax = () => { if (!taxEdited) $('c-tax').value = Math.round(num('c-price') * city().rate / 100).toLocaleString('en-US'); };
+    $('c-tax').addEventListener('input', () => { taxEdited = true; });
+
+    function calc() {
+      setTax();
+      const price = num('c-price'), c = city();
+      const downPct = Math.min(Math.max(num('c-down'), 0), 100);
+      const down = price * downPct / 100, loan = price - down;
+      const mrtRate = D.mtax + (c.erf ? D.erf : 0);
+      const mrt = loan * mrtRate;
+      const points = loan * num('c-points') / 100;
+      const close = new Date(($('c-date').value || new Date().toISOString().slice(0, 10)) + 'T12:00:00');
+      const dim = new Date(close.getFullYear(), close.getMonth() + 1, 0).getDate();
+      const days = dim - close.getDate() + 1;
+      const interest = loan * (num('c-rate') / 100) / 365 * days;
+      const escrow = num('c-tax') / 12 * num('c-esc');
+      const costs: [string, number][] = [
+        [`Minnesota mortgage registry tax (${(mrtRate * 100).toFixed(2)}%)`, mrt],
+        ['Lender fees', num('c-lender')], ...(points ? [[`Discount points (${num('c-points')}%)`, points]] as [string, number][] : []),
+        ['Appraisal, credit report, other', num('c-third')], ['Title, closing and recording', num('c-title')],
+        [`Prepaid interest (${days} days)`, interest], ['Homeowners insurance, first year', num('c-ins')],
+        [`Property tax escrow (${num('c-esc')} months)`, escrow],
+      ];
+      const total = costs.reduce((s, [, v]) => s + v, 0);
+      const cash = down + total - num('c-credit') - num('c-earnest');
+      $('c-cash').textContent = usd(cash);
+      document.getElementById('c-costs')!.textContent = `Closing costs ${usd(total)} on a ${usd(loan)} loan, plus a ${usd(down)} down payment.`;
+      const rows: [string, number][] = [['Down payment', down], ...costs.filter(([l, v]) => v !== 0 || /registry/.test(l)), ...(num('c-credit') ? [['Seller credit', -num('c-credit')]] as [string, number][] : []), ...(num('c-earnest') ? [['Earnest money already paid', -num('c-earnest')]] as [string, number][] : [])];
+      document.getElementById('c-rows')!.innerHTML = rows.map(([l, v]) => `<tr><td>${l}</td><td>${usd(v)}</td></tr>`).join('') + `<tr class="total"><td>Estimated cash to close</td><td>${usd(cash)}</td></tr>`;
+      const sum = document.querySelector<HTMLInputElement>('[data-calc-summary]');
+      if (sum) sum.value = `Closing cost estimate: cash to close ${usd(cash)} on a ${usd(price)} purchase in ${c.name}, ${downPct}% down, rate ${num('c-rate')}%, closing ${$('c-date').value}. Costs ${usd(total)} (registry tax ${usd(mrt)}), seller credit ${usd(num('c-credit'))}, earnest ${usd(num('c-earnest'))}.`;
+    }
+    document.getElementById('calc-closing')!.addEventListener('input', calc);
+    document.getElementById('calc-closing')!.addEventListener('change', calc);
+    $('c-city').addEventListener('change', () => { taxEdited = false; calc(); });
+    calc();
+  </script>
+</Base>

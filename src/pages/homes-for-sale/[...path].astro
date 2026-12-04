@@ -120,6 +120,11 @@ const faq = c ? [
   ...(st.count > 1 && st.median ? [{ q: `What is the median list price${c.facet ? ` for ${facetLower}` : ''} in ${place}?`, a: `${money(st.median)} across ${st.count} active listings as of ${updatedDay}${st.medianPpsf ? `, about ${money(Math.round(st.medianPpsf))} per finished square foot` : ''}.` }] : []),
   { q: `What is the least expensive ${c.facet ? facetLower.replace(/^under .*|^\$.*/, 'home') : 'home'} for sale in ${place}?`, a: `${st.cheapest.street}, ${st.cheapest.city}, listed at ${money(st.cheapest.price)}${st.cheapest.beds ? ` with ${st.cheapest.beds} bedrooms` : ''} (${st.cheapest.brokerage || 'listing brokerage'}), as of ${updatedDay}.` },
   ...(mk?.medianPrice?.r12[1] != null ? [{ q: `What are homes actually selling for in ${place}?`, a: `The median sale price was ${mMoney(mk.medianPrice.r12[1])} over the 12 months through ${monthLabel(latest)} (${signed(mk.medianPrice.r12[2])} from a year earlier), with ${count(mk.closedSales?.r12[1])} homes sold and ${count(mk.daysOnMarket?.r12[1])} days on market on average, according to the Minneapolis Area REALTORS® Local Market Update (NorthstarMLS data).` }] : []),
+  // Condo and townhome buying questions (Dec 4, 2026, with the new buying guides; "condos for sale minneapolis" ranked #33).
+  ...(attachedKind === 'condo' ? [
+    { q: `Can I use an FHA loan for a condo in ${place}?`, a: 'Only if the building is on HUD’s FHA-approved condo list or the unit qualifies for a single-unit approval; conventional loans also look at whether the project is “warrantable.” Ask your lender to check the building before you write an offer. Our guide to buying a condo in Minnesota explains both.' },
+    { q: 'What documents do I get when buying a condo in Minnesota?', a: 'The seller must provide the declaration, bylaws, rules, any reserve study from the past three years, and a resale disclosure certificate dated within 90 days (Minn. Stat. 515B.4-107). NorthstarMLS shows a review period for association documents as “subject to statutory rescission.”' },
+  ] : []),
   { q: `How do I get new ${place} listings first?`, a: `Use the form on this page and a ${site.name} agent will set up alerts so you see new listings as soon as they hit the market. There's no cost to buyers.` },
 ] : [];
 
@@ -224,6 +229,9 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() },
                 <h3 class="sub">Townhome communities with townhomes for sale</h3>
                 <ul class="chips">{thSubs.slice(0, 30).map(({ x, n }) => <li><a href={`/subdivisions/${x.path}`}>{x.name} <em>{n}</em></a></li>)}</ul>
               </>
+            )}
+            {attachedKind && (
+              <p class="parts">Buying {attachedKind === 'condo' ? 'a condo' : 'a townhome'}? Read <a href={attachedKind === 'condo' ? '/buying/buying-a-condo-minnesota' : '/buying/what-is-a-townhouse'}>{attachedKind === 'condo' ? 'buying a condo in Minnesota' : 'what a townhome is'}</a> · <a href="/buying/condo-vs-townhouse">condo vs. townhouse</a> · <a href="/buying/what-is-an-hoa">HOA fees</a> · <a href="/buying/special-assessments-minnesota">special assessments</a>{attachedKind === 'condo' && area!.key === 'minneapolis' && <> · <a href="/blog/minneapolis-condo-market-values-dues-lending">the Minneapolis condo market: values, dues and lending</a></>}</p>
             )}
             {condosHere.length > 0 && (
               <>

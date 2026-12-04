@@ -48,5 +48,6 @@ export const calculators = [
   { slug: 'mortgage', title: 'Minnesota mortgage calculator', short: 'Your monthly payment with this week’s rates, the real property tax rate of the city you’re buying in, and Minnesota’s mortgage registry tax.' },
   { slug: 'affordability', title: 'How much house can I afford?', short: 'Your price range from income, debts and down payment, with real Twin Cities property tax rates, plus the Ramsey 25% guideline.' },
   { slug: 'mortgage-payoff', title: 'Mortgage payoff calculator', short: 'How much sooner you’d own your home, and how much interest you’d save, by paying extra each month.' },
+  { slug: 'closing-costs', title: 'Closing cost calculator', short: 'Your cash to close on a Minnesota purchase: down payment, the state mortgage registry tax, lender and title fees, prepaids and escrow, minus credits.' },
   { slug: 'rent-vs-buy', title: 'Rent vs. buy calculator', short: 'Compare your wealth after renting or buying in the Twin Cities, year by year, using the metro home price index.' },
 ];

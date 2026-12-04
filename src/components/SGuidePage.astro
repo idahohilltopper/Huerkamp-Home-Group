@@ -11,17 +11,21 @@ import { site } from '../data/site';
 
 interface Props { g: SGuide }
 const { g } = Astro.props;
-const others = sguides.filter((x) => x !== g && x.lead === g.lead);
+// Up to 8 related guides: same hub section first, then the rest of the same side (100+ guides since Dec 4, 2026).
+const sameSide = sguides.filter((x) => x !== g && x.lead === g.lead);
+const others = [...sameSide.filter((x) => (x.cat ?? '') === (g.cat ?? '')), ...sameSide.filter((x) => (x.cat ?? '') !== (g.cat ?? ''))].slice(0, 8);
+const checked = g.checked ?? '2026-11-08';
+const checkedLabel = new Date(`${checked}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const url = `${origin}${sguideHref(g)}`;
 const seller = g.lead === 'seller-guide';
 const ld = JSON.stringify([
   { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: g.title, description: g.description, url,
-    author: { '@type': 'Person', name: 'Jason Huerkamp' }, publisher: { '@id': business['@id'] }, dateModified: '2026-11-08', citation: g.sources.map((s) => s.url) },
+    author: { '@type': 'Person', name: 'Jason Huerkamp' }, publisher: { '@id': business['@id'] }, dateModified: checked, citation: g.sources.map((s) => s.url) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ]);
 ---
-<Base breadcrumbs={[{ name: seller ? 'Sell' : 'Buy', href: seller ? '/sell' : '/buy' }, { name: g.title, href: sguideHref(g) }]}
-  title={`${g.seo} | ${site.name}`} description={g.description} article={{ published: new Date('2026-11-08') }}>
+<Base breadcrumbs={[{ name: seller ? 'Selling guides' : 'Buying guides', href: seller ? '/selling' : '/buying' }, { name: g.title, href: sguideHref(g) }]}
+  title={`${g.seo} | ${site.name}`} description={g.description} article={{ published: new Date(`${checked}T12:00:00Z`) }}>
   <script slot="head" type="application/ld+json" set:html={ld} />
   <PageHero eyebrow={g.eyebrow} title={g.title} lede={g.answer} />
 
@@ -31,7 +35,7 @@ const ld = JSON.stringify([
         <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>{g.sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.h}</a></li>)}</ol></nav>
         {g.sections.map((s, i) => (<><h2 id={`s${i + 1}`}>{s.h}</h2><Fragment set:html={s.html} /></>))}
         <div class="ssources"><h2>Sources</h2><ul>{g.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>
-          <p>General information, not legal or tax advice. Checked November 8, 2026.</p></div>
+          <p>General information, not legal or tax advice. Checked {checkedLabel}.</p></div>
       </article>
       <aside class="sside">
         <div class="scard">
@@ -43,8 +47,8 @@ const ld = JSON.stringify([
         <div class="scard">
           <h2>More guides</h2>
           <ul>{others.map((x) => <li><a href={sguideHref(x)}>{x.title}</a></li>)}{seller
-            ? <><li><a href="/downsizing/selling-a-house-in-probate-minnesota">Selling a house in probate in Minnesota</a></li><li><a href="/selling-in-minnesota">What’s required to sell in Minnesota</a></li></>
-            : <><li><a href="/first-time-home-buyer-minnesota">First-time home buyer programs in Minnesota</a></li><li><a href="/cost-of-living-minnesota">Cost of living in Minnesota</a></li><li><a href="/calculators/affordability">How much house can I afford?</a></li></>}</ul>
+            ? <><li><a href="/downsizing/selling-a-house-in-probate-minnesota">Selling a house in probate in Minnesota</a></li><li><a href="/selling-in-minnesota">What’s required to sell in Minnesota</a></li><li><a href="/selling"><strong>All selling guides</strong></a></li></>
+            : <><li><a href="/first-time-home-buyer-minnesota">First-time home buyer programs in Minnesota</a></li><li><a href="/cost-of-living-minnesota">Cost of living in Minnesota</a></li><li><a href="/calculators/affordability">How much house can I afford?</a></li><li><a href="/buying"><strong>All buying guides</strong></a></li></>}</ul>
         </div>
       </aside>
     </div>

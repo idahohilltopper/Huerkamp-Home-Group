@@ -1,0 +1,193 @@
+// Buying guides, part 6: investing and other ways to buy; planning a move. Added Dec 4, 2026.
+// Contract-for-deed facts: Minn. Stat. 559.21 and chapter 559A (investor sellers, 2024), read Dec 4, 2026.
+import { guides, rev, ATTY } from './sguides-lib';
+
+const V = 'Investing & other ways to buy';
+const Pl = 'Planning a move';
+const AG = { name: 'Minnesota Attorney General, consumer publications', url: 'https://www.ag.state.mn.us/Office/Publications.asp' };
+
+export const buy6 = guides([
+  {
+    slug: 'contract-for-deed-minnesota', cat: V,
+    eyebrow: 'Other ways to buy',
+    title: 'Contracts for deed in Minnesota: how they work and your protections',
+    seo: 'Contract for Deed in Minnesota: How It Works & Protections',
+    description: 'How a Minnesota contract for deed works, the 60-day cancellation notice and how to cure, the 2024 protections when the seller is an investor (disclosures, 10-day cancellation right, down payment refund), and what to check first.',
+    answer: 'With a contract for deed, the seller finances the purchase: you make payments to the seller and get the deed when the contract is paid off, often with a balloon payment after a few years. If you fall behind, Minnesota law lets the seller cancel after a written notice, usually 60 days (90 days for many investor sellers), during which you can cure. Since 2024, investor sellers must give detailed disclosures, and you can cancel within 10 days of receiving them.',
+    topic: 'Contract for deed', lead: 'buyer-guide',
+    sections: [
+      { h: 'How it works', html: `<ul><li>You and the seller agree on price, down payment, interest rate and payments.</li><li>You live in and maintain the home; the seller keeps legal title until you pay in full.</li><li>Many contracts have a <strong>balloon payment</strong> due in a few years, usually paid by getting a mortgage.</li><li>The contract must be recorded with the county.</li></ul>` },
+      { h: 'If you fall behind', html: `<p>Under Minn. Stat. 559.21, for contracts made since August 1, 1985, the seller serves a notice of cancellation and the contract ends 60 days after service (90 days for contracts by an investor seller) unless you cure: pay what’s due, the seller’s costs, 2% of the amount in default and, for contracts made since August 1, 2024, attorney fees of $1,000 in some cases. You can also ask a court to suspend the cancellation. Get help immediately if you receive a notice.</p>` },
+      { h: 'Protections when the seller is an investor (chapter 559A)', html: `<ul><li>Before signing, the investor seller must disclose balloon payments, what they paid for the property, the essential terms and an amortization schedule.</li><li>They can’t sign the contract for deed sooner than 10 calendar days after the purchase agreement and disclosures.</li><li>You can cancel the purchase agreement before the contract is signed or within 10 calendar days after getting the disclosures, whichever is earlier, with a full refund.</li><li>If the investor terminates within 48 months, you’re entitled to a refund of down payment over 10% of the price.</li><li>You have two years to sue for material violations; the Attorney General can enforce the law.</li></ul>` },
+      { h: 'Before you sign', html: `<p>Get an inspection and a title search, confirm the seller’s mortgage allows the sale, and have an attorney review the contract. ${ATTY} If you’ve received a notice, see <a href="/foreclosure/contract-for-deed-cancellation-minnesota">contract for deed cancellation</a>.</p>` },
+    ],
+    faq: [
+      { q: 'How long does a contract for deed cancellation take in Minnesota?', a: 'For contracts made since August 1, 1985, generally 60 days after the notice is served (90 days for many investor sellers), unless you cure or get a court order.' },
+      { q: 'What is a balloon payment?', a: 'A large lump sum due at the end of a short contract term, usually paid by refinancing with a mortgage.' },
+      { q: 'Can I cancel a contract for deed with an investor?', a: 'Under chapter 559A you can cancel the purchase agreement before the contract is signed or within 10 calendar days after receiving the required disclosures, whichever is earlier, with a full refund.' },
+    ],
+    sources: [rev('559.21', 'cancellation'), rev('559A.03', 'investor seller disclosures'), rev('559A.04', 'right to cancel; refunds'), rev('559A.05', 'remedies')],
+  },
+  {
+    slug: 'rent-to-own-minnesota', cat: V,
+    eyebrow: 'Other ways to buy',
+    title: 'Rent-to-own and lease-to-own homes in Minnesota',
+    seo: 'Rent to Own Homes in Minnesota: How Lease-to-Own Works',
+    description: 'How rent-to-own (lease with an option to buy) works in Minnesota, option fees and rent credits, the risks, Minnesota disclosure rules that still apply, red flags for scams, and alternatives.',
+    answer: 'In a rent-to-own deal you lease a home with an option (or obligation) to buy it later at a set price, usually paying an option fee and sometimes extra rent credited toward the purchase. If you can’t get a mortgage when the option comes due, you can lose those payments. Read the contract with an attorney and compare it with down payment assistance, which may get you into a home sooner.',
+    topic: 'Rent to own', lead: 'buyer-guide',
+    sections: [
+      { h: 'How it works', html: `<ul><li><strong>Lease:</strong> rent, term and who handles repairs.</li><li><strong>Option fee:</strong> paid up front for the right to buy; usually non-refundable.</li><li><strong>Rent credits:</strong> part of each month’s rent credited toward the price, if the contract says so.</li><li><strong>Purchase price:</strong> fixed now or set by appraisal later.</li></ul>` },
+      { h: 'Risks and red flags', html: `<ul><li>Losing the option fee and credits if you can’t buy in time.</li><li>A seller who isn’t the owner, or who has a mortgage in default: check the title.</li><li>Being responsible for major repairs on a home you don’t own.</li><li>Pressure to pay large sums quickly.</li></ul><p>Minnesota’s radon disclosure law covers leases with an option to purchase (<a href="/selling/radon-disclosure-minnesota">radon disclosure</a>), and investor-seller contracts for deed have their own protections (<a href="/buying/contract-for-deed-minnesota">contracts for deed</a>).</p>` },
+      { h: 'Alternatives', html: `<p>Look at <a href="/down-payment-assistance-minnesota">down payment assistance</a>, <a href="/first-time-home-buyer-minnesota">first-time buyer programs</a> and low-down-payment loans (<a href="/buying/how-much-down-payment">down payments</a>).</p>` },
+    ],
+    faq: [
+      { q: 'Is rent-to-own a good idea?', a: 'It can be if you’re confident you’ll qualify for a mortgage by the deadline and the terms are fair; otherwise you risk losing the option fee and credits.' },
+      { q: 'Do I get my option fee back?', a: 'Usually not, unless the contract says otherwise.' },
+      { q: 'Are rent-to-own homes regulated in Minnesota?', a: 'Several Minnesota laws can apply, including disclosure rules; investor-seller contracts for deed have specific protections. Have an attorney review the contract.' },
+    ],
+    sources: [rev('144.496', 'radon disclosure includes lease with option'), AG],
+  },
+  {
+    slug: 'seller-financing', cat: V,
+    eyebrow: 'Other ways to buy',
+    title: 'Seller financing: how owner-financed home sales work',
+    seo: 'Seller Financing: How Owner Financing Works in Minnesota',
+    description: 'How seller (owner) financing works for buyers and sellers in Minnesota: contract for deed vs. note and mortgage, terms to negotiate, balloon payments, risks, and why both sides need an attorney.',
+    answer: 'With seller financing, the seller acts as the lender: you pay the seller over time instead of a bank. In Minnesota it’s usually done with a contract for deed (the seller keeps title until paid) or with a promissory note and mortgage (you get the deed and the seller holds a mortgage). Terms are negotiable, and federal and state lending rules can apply, so both sides should use an attorney.',
+    topic: 'Seller financing', lead: 'buyer-guide',
+    sections: [
+      { h: 'Two structures', html: `<ul><li><strong>Contract for deed:</strong> title transfers when paid; cancellation under Minn. Stat. 559.21 (<a href="/buying/contract-for-deed-minnesota">contracts for deed</a>).</li><li><strong>Note and mortgage:</strong> you own the home; default leads to foreclosure.</li></ul>` },
+      { h: 'Terms to negotiate', html: `<ul><li>Price, down payment, rate and term</li><li>Balloon payment date and your plan to refinance</li><li>Who pays taxes and insurance, and proof of both</li><li>Whether the seller has a mortgage that must be paid off or consents</li></ul>` },
+      { h: 'Cautions', html: `<p>Get an inspection, title insurance and a recorded document. Sellers who finance several homes may be subject to lending laws. ${ATTY}</p>` },
+    ],
+    faq: [
+      { q: 'Is seller financing legal in Minnesota?', a: 'Yes, through contracts for deed or a note and mortgage, subject to Minnesota and federal rules.' },
+      { q: 'What interest rate is typical for seller financing?', a: 'It’s negotiated; compare with bank rates and the total cost including any balloon.' },
+      { q: 'Can a seller with a mortgage offer financing?', a: 'Many mortgages require payoff on sale; the seller should check with their lender and an attorney.' },
+    ],
+    sources: [rev('559.21', 'contract for deed cancellation'), rev('559A.03', 'investor seller disclosures')],
+  },
+  {
+    slug: 'house-hacking-minnesota', cat: V,
+    eyebrow: 'Investing',
+    title: 'House hacking in the Twin Cities: buy a duplex, live in one unit',
+    seo: 'House Hacking in the Twin Cities: Duplexes & Owner-Occupied',
+    description: 'How house hacking works in the Twin Cities: buying a two- to four-unit home or a home with an accessory unit, living in one part and renting the rest, owner-occupant financing, and city rental licenses.',
+    answer: 'House hacking means buying a home with more than one unit (or a separate rentable space), living in one part and renting the rest to help cover the mortgage. Because you live there, you can use owner-occupant loans for two to four units, which typically require less down than investment loans. Plan for your city’s rental license and landlord rules.',
+    topic: 'House hacking', lead: 'buyer-guide',
+    sections: [
+      { h: 'What to buy', html: `<ul><li><a href="/duplexes-for-sale-mn">Duplexes, triplexes and fourplexes</a></li><li>Homes with an in-law suite or accessory unit (<a href="/homes-with-in-law-suite-mn">in-law suites</a>)</li></ul>` },
+      { h: 'Financing', html: `<p>Owner-occupant FHA and conventional loans are available for two to four units; lenders may count part of the expected rent toward qualifying. Down payment and reserve rules differ by program and unit count, so ask a lender early (<a href="/buying/fha-loan-minnesota">FHA</a>, <a href="/buying/conventional-loan">conventional</a>).</p>` },
+      { h: 'Being a landlord', html: `<ul><li>Get the city rental license and inspections where required.</li><li>Follow Minnesota landlord-tenant law (chapter 504B) and fair housing law in advertising and screening.</li><li>Budget for vacancy, repairs and separate utilities.</li></ul><p>See <a href="/blog/house-hacking-and-duplex-options-in-saint-paul">house hacking in St. Paul</a>.</p>` },
+    ],
+    faq: [
+      { q: 'Can I use an FHA loan for a duplex?', a: 'Yes, FHA allows one to four units if you live in one of them.' },
+      { q: 'Does rental income help me qualify?', a: 'Lenders may count part of the expected rent; ask yours how it’s calculated.' },
+      { q: 'Do I need a rental license?', a: 'Many Twin Cities cities require one for rented units; check with the city.' },
+    ],
+    sources: [{ name: 'HUD Single Family Housing Policy Handbook 4000.1', url: 'https://www.hud.gov/hud-partners/single-family-handbook-4000-1' }, rev('504B.211', 'landlord entry and notice')],
+  },
+  {
+    slug: 'buying-rental-property-minnesota', cat: V,
+    eyebrow: 'Investing',
+    title: 'Buying a rental property in Minnesota',
+    seo: 'Buying a Rental Property in Minnesota: Loans & Licensing',
+    description: 'What to know before buying a rental property in Minnesota: investment loans and down payments, running the numbers, city rental licensing, landlord-tenant law, fair housing and taxes.',
+    answer: 'Run the numbers first: rent minus mortgage, taxes, insurance, repairs, vacancy, management and licensing. Investment property loans typically need a larger down payment and carry higher rates than loans for a home you live in. Many Twin Cities cities require a rental license, and Minnesota landlord-tenant law and fair housing law apply from your first ad.',
+    topic: 'Rental property', lead: 'buyer-guide',
+    sections: [
+      { h: 'Run the numbers', html: `<ul><li>Market rent for the unit, from comparable rentals</li><li>Principal, interest, taxes and insurance</li><li>Repairs and capital reserves (roof, furnace, water heater)</li><li>Vacancy and turnover costs; management if you hire it</li><li>City license and inspection fees</li></ul>` },
+      { h: 'Financing', html: `<p>Conventional investment loans generally require a larger down payment and higher credit scores than owner-occupied loans; some lenders offer loans qualified on the property’s rent. Seller contributions are more limited on investment loans (<a href="/selling/seller-concessions">limits</a>).</p>` },
+      { h: 'Rules', html: `<ul><li>Rental licensing in many cities, with inspections</li><li>Minnesota landlord-tenant law (Minn. Stat. chapter 504B)</li><li>Fair housing: advertise and screen applicants the same way for everyone</li></ul><p>See <a href="/invest">investment property</a> and <a href="/selling/1031-exchange-minnesota">1031 exchanges</a>.</p>` },
+    ],
+    faq: [
+      { q: 'How much do I need down for an investment property?', a: 'Typically more than for a home you live in; ask lenders for their current requirements.' },
+      { q: 'Do I need a rental license in Minneapolis?', a: 'Yes, Minneapolis and many other Twin Cities cities require rental licenses.' },
+      { q: 'Should I form an LLC?', a: 'It depends on your goals and financing; ask an attorney and CPA.' },
+    ],
+    sources: [rev('504B.211', 'landlord-tenant law'), { name: 'City of Minneapolis, rental licensing', url: 'https://www.minneapolismn.gov/' }],
+  },
+  {
+    slug: 'buying-a-house-with-a-friend', cat: V,
+    eyebrow: 'Owning with someone',
+    title: 'Buying a house with a friend or relative',
+    seo: 'Buying a House with a Friend: Title, Loans & Agreements',
+    description: 'How co-buying a home with a friend, partner or relative works in Minnesota: qualifying together, how to hold title, a written co-ownership agreement, and what happens if someone wants out.',
+    answer: 'Co-buyers usually apply for the mortgage together, so both incomes and credit histories count, and both are responsible for the whole loan. Decide how to hold title (tenants in common with set shares, or joint tenants), and sign a written co-ownership agreement covering contributions, expenses, and what happens if one of you wants to sell.',
+    topic: 'Co-buying', lead: 'buyer-guide',
+    sections: [
+      { h: 'The loan', html: `<p>Each borrower is liable for the full loan, not just their half. Lenders look at both credit reports and combined income and debts.</p>` },
+      { h: 'How to hold title', html: `<p>In Minnesota a deed to two or more people creates a tenancy in common unless it expressly says joint tenancy (<a href="/buying/joint-tenancy-vs-tenants-in-common">joint tenancy vs. tenants in common</a>).</p>` },
+      { h: 'Put it in writing', html: `<ul><li>Who paid what for the down payment</li><li>How the mortgage, taxes, insurance and repairs are split</li><li>What happens if someone can’t pay, wants out, marries or dies</li><li>How you’ll value and buy out a share</li></ul><p>${ATTY}</p>` },
+    ],
+    faq: [
+      { q: 'Can two friends buy a house together?', a: 'Yes; they usually apply for the loan together and both are responsible for it.' },
+      { q: 'What if one co-owner wants to sell?', a: 'Your co-ownership agreement should say; without one, disputes may require a court.' },
+      { q: 'Can we own unequal shares?', a: 'Yes, as tenants in common, with the shares stated in the deed or agreement.' },
+    ],
+    sources: [rev('500.19', 'tenancy in common and joint tenancy')],
+  },
+  {
+    slug: 'moving-to-minnesota', cat: Pl,
+    eyebrow: 'Relocating',
+    title: 'Moving to Minnesota: a home buyer’s checklist',
+    seo: 'Moving to Minnesota: A Home Buyer’s Relocation Guide',
+    description: 'Practical steps for buying a home when you’re relocating to Minnesota or the Twin Cities: comparing suburbs by commute and costs, property taxes and homestead, winter-ready home features, and buying from out of state.',
+    answer: 'Start with your commute and budget, then compare suburbs on price, property taxes and the features you want. Minnesota homes are built for winter, so check heating, insulation, the roof and the basement. Once you buy, file for homestead with your county to lower your property taxes. We can tour homes by video and handle much of the process while you’re still out of state.',
+    topic: 'Relocating', lead: 'buyer-guide',
+    card: { h: 'Moving to the Twin Cities?', p: 'Tell us where you’ll work and what you want in a home. We’ll show you the suburbs, prices and commutes that fit.' },
+    sections: [
+      { h: 'Narrow the area', html: `<ul><li><a href="/commute">Commute times</a> to your workplace</li><li><a href="/minneapolis-suburbs">Minneapolis suburbs compared</a> by price and housing</li><li><a href="/market">Market reports</a> by city</li><li><a href="/cost-of-living-minnesota">Cost of living in Minnesota</a></li></ul>` },
+      { h: 'Minnesota-specific costs', html: `<ul><li>Property taxes vary by city (<a href="/property-taxes">by county</a>); file for <a href="/property-taxes/minnesota-homestead">homestead</a> after you move in.</li><li>Heating costs, snow removal and lawn care, or association dues that cover them.</li><li>City point-of-sale rules if you later sell (<a href="/selling-in-minnesota">by city</a>).</li></ul>` },
+      { h: 'Winter-ready features', html: `<p>Furnace age and type, attic insulation (<a href="/buying/ice-dams">ice dams</a>), an attached garage, basement water management and a radon test (<a href="/buying/radon-testing-minnesota">radon</a>).</p>` },
+      { h: 'Buying from afar', html: `<p>See <a href="/buying/buying-a-house-sight-unseen">buying a house sight unseen</a>.</p>` },
+    ],
+    faq: [
+      { q: 'What should I know before buying a house in Minnesota?', a: 'Compare property taxes and commutes, check winter systems (heat, insulation, roof, basement), test for radon, and file for homestead after you move in.' },
+      { q: 'When is the best time to buy in Minnesota?', a: 'Spring brings the most listings; late fall and winter can bring less competition.' },
+      { q: 'Can I buy a Minnesota home before I move?', a: 'Yes, with video tours, a local agent and inspector, and remote closing options.' },
+    ],
+    sources: [{ name: 'Minnesota Department of Revenue, homestead classification', url: 'https://www.revenue.state.mn.us/homestead-classification' }],
+  },
+  {
+    slug: 'homeowners-insurance-minnesota', cat: Pl,
+    eyebrow: 'Owning a home',
+    title: 'Homeowners insurance in Minnesota: what buyers should know',
+    seo: 'Homeowners Insurance in Minnesota: A Buyer’s Guide',
+    description: 'Buying homeowners insurance in Minnesota: what a policy covers, wind and hail deductibles, roof age, water backup coverage, the Minnesota FAIR Plan, and when to shop during a purchase.',
+    answer: 'Your lender requires homeowners insurance before closing, so start shopping as soon as your offer is accepted. In Minnesota, look closely at the wind and hail deductible, how the roof is covered (especially an older roof), and add sewer and water backup coverage, which many basic policies exclude. If you can’t find coverage, the Minnesota FAIR Plan is an option.',
+    topic: 'Homeowners insurance', lead: 'buyer-guide',
+    sections: [
+      { h: 'What to compare', html: `<ul><li>Dwelling coverage: enough to rebuild</li><li>Deductibles, including any separate wind and hail deductible</li><li>Roof: replacement cost vs. actual cash value</li><li>Water or sewer backup endorsement</li><li>Liability and personal property limits</li><li>Flood isn’t covered; buy it separately if needed (<a href="/buying/flood-zones">flood zones</a>)</li></ul>` },
+      { h: 'During the purchase', html: `<p>Ask the seller for the roof’s age and any past claims, and get quotes during your inspection period: an old roof or past water claims can change price and availability. The first year’s premium is often paid at closing (<a href="/buying/closing-costs-for-buyers-minnesota">closing costs</a>).</p>` },
+      { h: 'Help', html: `<p>The Minnesota Department of Commerce has consumer guides and takes insurance complaints; the Minnesota FAIR Plan offers coverage for homes that can’t get it in the regular market.</p>` },
+    ],
+    faq: [
+      { q: 'When should I get homeowners insurance when buying?', a: 'Start right after your offer is accepted; your lender needs proof before closing.' },
+      { q: 'Does homeowners insurance cover a sewer backup?', a: 'Often only with a separate water or sewer backup endorsement.' },
+      { q: 'What is the Minnesota FAIR Plan?', a: 'A Minnesota program that provides property insurance to owners who can’t get it in the regular market.' },
+    ],
+    sources: [{ name: 'Minnesota Department of Commerce, insurance consumer resources', url: 'https://mn.gov/commerce/consumers/your-insurance/' }, rev('65A.31', 'Minnesota FAIR Plan Act')],
+  },
+  {
+    slug: 'buying-a-house-sight-unseen', cat: Pl,
+    eyebrow: 'Relocating',
+    title: 'Buying a house sight unseen (or from out of state)',
+    seo: 'Buying a House Sight Unseen: How to Do It Safely',
+    description: 'How to buy a Twin Cities home without seeing it in person: live video tours, neighborhood research, inspections you attend by video, protective contingencies, remote closing and wire fraud safety.',
+    answer: 'Buying sight unseen works when you replace your eyes with good process: live video tours where you direct the camera, a thorough inspection you join by video, contingencies that let you walk away, and a remote or mail-away closing. Ask about anything you can’t see on camera, from smells to street noise, and verify every wire by phone.',
+    topic: 'Buying sight unseen', lead: 'buyer-guide',
+    sections: [
+      { h: 'Seeing the home', html: `<ul><li>Live video tours: open closets, run water, look at ceilings, the furnace and basement.</li><li>Ask your agent about smells, noise, light, and the condition of neighboring homes and streets.</li><li>Check the commute and nearby amenities on a map (<a href="/commute">commute times</a>).</li></ul>` },
+      { h: 'Protect yourself', html: `<ul><li>Keep an <a href="/buying/inspection-contingency">inspection contingency</a> and join the inspection by video.</li><li>Read every disclosure (<a href="/selling/seller-disclosure-minnesota">seller disclosures</a>).</li><li>Plan a visit before closing if you can.</li></ul>` },
+      { h: 'Closing remotely', html: `<p>Title companies can arrange a mail-away or remote closing. Verify wiring instructions by phone (<a href="/buying/wire-fraud-real-estate">wire fraud</a>). See also <a href="/buying/moving-to-minnesota">moving to Minnesota</a>.</p>` },
+    ],
+    faq: [
+      { q: 'Is it safe to buy a house sight unseen?', a: 'It can be, with live video tours, a full inspection, protective contingencies and a trusted local agent.' },
+      { q: 'Can I close on a house remotely in Minnesota?', a: 'Yes, title companies commonly arrange mail-away or remote closings.' },
+      { q: 'What should I ask on a video tour?', a: 'Anything a camera misses: smells, noise, water stains, how doors and windows work, and the street.' },
+    ],
+    sources: [{ name: 'FBI Internet Crime Complaint Center (IC3)', url: 'https://www.ic3.gov/' }],
+  },
+]);
