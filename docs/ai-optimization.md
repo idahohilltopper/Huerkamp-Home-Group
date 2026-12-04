@@ -115,3 +115,8 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Changed:** the 2022 post /blog/living-in-apple-valley-mn now also links "Apple Valley, MN homes for sale" (/homes-for-sale/apple-valley) next to its guide link, so "homes for sale" wording points to the page that owns that search.
 - **Why it helps:** one job per page; no new facts.
 - **Checked:** preflight passed.
+
+## 2026-12-04: city priority: Savage (checked, no site change); next city: prior-lake
+- **Checked:** /communities/savage uses the shared "Living in Savage, MN" title and FAQ templates, with sourced data (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update, October 2026: 12-month median sale price $420,500; property tax $4,458 median on a $432,300 median value, Census ACS; ZIP 55378). No blog, video or other page uses "Savage homes for sale" wording pointing at the guide (the Highway 13 post was fixed Nov 30), so no links needed changing.
+- **Point-of-sale rule:** Savage is not in src/data/sale-rules.ts. A web search found no city time-of-sale inspection (the city says it inspects active permits only, and a local inspector says Savage has no such ordinance), but those are commercial sources, and septic (Scott County) is unsettled. The "we haven't confirmed a city inspection requirement" wording stays. Worth a call to Savage Building Inspections (952-882-2650) before adding a rule.
+- **Changed:** nothing on the site. No deploy (log-only commit).
