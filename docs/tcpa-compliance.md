@@ -61,5 +61,15 @@ If the wording ever changes, update `CONSENT_VERSION` so older records keep the 
    - Keep the internal do-not-call list in Follow Up Boss.
 5. **Calling hours.** 8 AM to 9 PM in the person's local time, including automated texts.
 6. **Old leads.** Leads from before October 27, 2026 have no consent record from this website. Treat them as **no consent** for automated calls and texts unless another record proves otherwise.
-7. **Text registration.** Confirm the team's texting numbers in Follow Up Boss and Ylopo are A2P 10DLC registered. Give the registration `https://www.huerkamphomegroup.com/privacy` and `/sms-terms` once the site is live.
+7. **Text registration.** Confirm the team's texting numbers in Follow Up Boss and Ylopo are A2P 10DLC registered. Give the registration `https://www.huerkamphomes.com/privacy` and `https://www.huerkamphomes.com/sms-terms`. (Corrected Dec 4, 2026: this line used to say huerkamphomegroup.com, which is still the old Squarespace site, where /privacy and /sms-terms answer "not found". If a 10DLC registration was filed with those addresses, update it.)
 8. **Records.** Keep consent and opt-out records at least 5 years (the TCPA allows lawsuits for 4). The website keeps its copy indefinitely.
+
+## Review log
+
+- **Dec 4, 2026 (monthly review).**
+  - `scripts/site-check/tcpa.cjs` on the live site: 139 phone forms on 68 pages. One page (/communities/minneapolis/armatage) timed out once; rechecked in a browser and both of its phone forms have the unchecked, optional box with the SMS Terms and Privacy links. All other checks passed. The Dec 3 GitHub "TCPA check" run passed.
+  - **FCC rule change in force since Nov 25, 2026** (Federal Register, Oct 26, 2026). It narrows the 2024 "revoke all" rule: a revocation can be limited to the category of *informational* calls it was aimed at (telemarketing stays under revoke-all), and callers may designate an exclusive opt-out method. Both options are optional.
+    - Our SMS Terms already accept any reasonable opt-out, honor it within 10 business days and stop all texts, which is stricter than required, so nothing on the site changed.
+    - A follow-up FCC proposal is open (reply comments due Dec 28, 2026), including whether to shorten the 10-business-day deadline.
+    - For the attorney: does Ylopo's "STOP only" policy (item 2 above) now fit the exclusive-method option, and under what conditions?
+  - No Minnesota telemarketing or texting law change found in 2026. No new CTIA or carrier 10DLC requirement found for late 2026; carriers now treat CTIA's Messaging Principles as mandatory.
