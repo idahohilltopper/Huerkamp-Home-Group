@@ -115,3 +115,8 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Changed:** the 2022 post /blog/living-in-apple-valley-mn now also links "Apple Valley, MN homes for sale" (/homes-for-sale/apple-valley) next to its guide link, so "homes for sale" wording points to the page that owns that search.
 - **Why it helps:** one job per page; no new facts.
 - **Checked:** preflight passed.
+
+## 2026-12-05: city priority: Savage (link added); next city: prior-lake
+- **Checked:** /communities/savage uses the shared "Living in Savage, MN" title and sourced FAQ templates (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update; Census ACS property tax). Savage isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
+- **Changed:** /blog/savage-big-sky-estates-key-land (a new-construction tour) now links "Savage, MN homes for sale" (/homes-for-sale/savage) next to its guide link, so "homes for sale" wording points to the page that owns that search.
+- **Why it helps:** one job per page; no new facts.

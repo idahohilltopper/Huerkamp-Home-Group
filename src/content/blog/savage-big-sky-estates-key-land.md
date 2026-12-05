@@ -16,7 +16,7 @@ Details and pricing are as of my video above (December 2024). Builder plans and 
 
 ## The location
 
-[Savage](/communities/savage) is in the south metro with good access to both **Highway 169** and **I-35W**. The airport and either downtown are typically under 30 minutes away. The neighborhood was less than five years old when I filmed. More on Savage's parks and trails in [5 suburbs nobody talks about](/blog/overlooked-twin-cities-suburbs).
+[Savage](/communities/savage) is in the south metro with good access to both **Highway 169** and **I-35W**. The airport and either downtown are typically under 30 minutes away. The neighborhood was less than five years old when I filmed. More on Savage's parks and trails in [5 suburbs nobody talks about](/blog/overlooked-twin-cities-suburbs). For what is on the market now, see [Savage, MN homes for sale](/homes-for-sale/savage).
 
 ## The main floor
 
