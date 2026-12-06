@@ -113,6 +113,25 @@ const alertPlace = area?.kind === 'community' ? area.key : area?.kind === 'hood'
 const hood = area?.kind === 'hood' ? hoods.find((h) => hoodKey(h) === area.key) : undefined;
 const fullSearch = !area ? homeSearchHref : area.kind === 'community' ? communitySearch(area.key, filters) : area.kind === 'hood' && hood ? hoodSearchUrl(hood) : searchUrl({ zips: [area.key] }, filters);
 
+// What each budget buys here (Dec 6, 2026): the city pages that outrank ours are the portals' plain listing grids;
+// this is the part a buyer can't get from them at a glance. City pages (no facet) with 12+ homes, homes only (no land).
+const BUDGETS: [number, number, string][] = [[0, 300000, 'Under $300,000'], [300000, 400000, '$300,000 to $400,000'], [400000, 500000, '$400,000 to $500,000'], [500000, 700000, '$500,000 to $700,000'], [700000, 1000000, '$700,000 to $1 million'], [1000000, Infinity, '$1 million and up']];
+const homesOnly = c && !c.facet && area?.kind === 'community' ? c.listings.filter((l) => l.type !== 'land') : [];
+const budgets = homesOnly.length >= 12 ? BUDGETS.map(([lo, hi, label]) => {
+  const l = homesOnly.filter((x) => x.price > lo && x.price <= hi);
+  const t = new Map<string, number>(); l.forEach((x) => t.set(x.type, (t.get(x.type) ?? 0) + 1));
+  const top = [...t].sort((a, b) => b[1] - a[1])[0];
+  const band = hi === Infinity ? 'luxury-homes' : `under-${hi}`;
+  const k = data.collections.find((x) => x.path === `${area!.path}/${band}` && x.index);
+  return { label, n: l.length, beds: median(l.filter((x) => x.beds).map((x) => x.beds!)), sqft: median(l.filter((x) => x.sqft).map((x) => x.sqft!)),
+    built: median(l.filter((x) => x.yearBuilt).map((x) => x.yearBuilt!)), type: top ? (TYPE_LABEL[top[0]] ?? top[0]).replace(/s$/, '') : '', href: k ? homesHref(k.path) : null };
+}).filter((b) => b.n > 0) : [];
+// Freshness: homes listed in the 7 days before this update, and homes whose price has come down.
+const weekAgo = updated.getTime() - 7 * 864e5;
+const newWeek = c && !c.facet ? c.listings.filter((l) => l.listed && Date.parse(l.listed) >= weekAgo).length : 0;
+const cuts = c && !c.facet ? c.listings.filter((l) => (l.priceCut ?? 0) > 0).length : 0;
+const budget400 = budgets.find((b) => b.label === '$300,000 to $400,000');
+
 const faq = c ? [
   { q: `How many ${attachedKind ? `${attachedKind}s` : 'homes'} are for sale in ${place}${c.facet && !attachedKind ? ` (${facetLower})` : ''}?`, a: `${answer}${attachedMore} Listings update through the day from NorthstarMLS.` },
   ...(hoaMedian && st.count >= 3 ? [{ q: `What are HOA fees for ${attachedKind}s in ${place}?`, a: `The median association fee among the ${st.count} ${attachedKind}s for sale in ${place} is ${money(hoaMedian)}, as listed in NorthstarMLS on ${updatedDay} (usually a monthly amount). Fees vary by association and usually cover some mix of exterior maintenance, lawn care, snow removal, insurance on the building and amenities; the listing and the association's documents say exactly what's included.` }] : []),
@@ -125,6 +144,8 @@ const faq = c ? [
     { q: `Can I use an FHA loan for a condo in ${place}?`, a: 'Only if the building is on HUD’s FHA-approved condo list or the unit qualifies for a single-unit approval; conventional loans also look at whether the project is “warrantable.” Ask your lender to check the building before you write an offer. Our guide to buying a condo in Minnesota explains both.' },
     { q: 'What documents do I get when buying a condo in Minnesota?', a: 'The seller must provide the declaration, bylaws, rules, any reserve study from the past three years, and a resale disclosure certificate dated within 90 days (Minn. Stat. 515B.4-107). NorthstarMLS shows a review period for association documents as “subject to statutory rescission.”' },
   ] : []),
+  ...(budget400 && budget400.n >= 3 && budget400.beds ? [{ q: `What can I buy for $300,000 to $400,000 in ${place}?`, a: `${budget400.n} homes in that range are for sale in ${place} as of ${updatedDay}. The typical one is a ${budget400.type} with ${budget400.beds} bedrooms${budget400.sqft ? ` and about ${budget400.sqft.toLocaleString('en-US')} finished square feet` : ''}${budget400.built ? `, built around ${budget400.built}` : ''} (medians of the listings, NorthstarMLS). See the table on this page for every price range.` }] : []),
+  ...(c.facet ? [] : [{ q: `How many new listings came on the market in ${place} this week?`, a: `${newWeek} ${newWeek === 1 ? 'home was' : 'homes were'} listed in the 7 days before ${updatedDay}, and ${cuts} of the ${st.count} homes for sale ${cuts === 1 ? 'has' : 'have'} had a price reduction since listing (NorthstarMLS). This page updates through the day.` }]),
   { q: `How do I get new ${place} listings first?`, a: `Use the form on this page and a ${site.name} agent will set up alerts so you see new listings as soon as they hit the market. There's no cost to buyers.` },
 ] : [];
 
@@ -174,6 +195,8 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() },
             {st.count > 1 && <div><dt>Price range</dt><dd>{money(st.min)}–{money(st.max)}</dd></div>}
             {st.medianPpsf && <div><dt>Median per sq ft</dt><dd>{money(Math.round(st.medianPpsf))}</dd></div>}
             {mk?.medianPrice?.r12[1] != null && <div><dt>Median sold (12 mo.)</dt><dd>{mMoney(mk.medianPrice.r12[1])}</dd></div>}
+            {!c.facet && newWeek > 0 && <div><dt>New in the last 7 days</dt><dd>{newWeek}</dd></div>}
+            {!c.facet && cuts > 0 && <div><dt>Price reduced</dt><dd>{cuts}</dd></div>}
           </dl>
 
           {facetLinks.length > 0 && (
@@ -199,6 +222,21 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() },
           {data.fixture && <p class="notice"><strong>Sample data for layout testing: not real homes.</strong></p>}
         </div>
       </section>
+
+      {budgets.length > 1 && (
+        <section class="section section--tight" aria-labelledby="budget-title" data-budget>
+          <div class="wrap">
+            <div class="head"><p class="eyebrow">By price</p><h2 id="budget-title">What your budget buys in {area!.name}</h2></div>
+            <div class="table-scroll">
+              <table class="data budget">
+                <thead><tr><th scope="col">Price</th><th scope="col" class="num">For sale</th><th scope="col">Most common</th><th scope="col" class="num">Typical bedrooms</th><th scope="col" class="num">Typical sq ft</th><th scope="col" class="num">Typical year built</th></tr></thead>
+                <tbody>{budgets.map((b) => <tr><th scope="row">{b.href ? <a href={b.href}>{b.label}</a> : b.label}</th><td class="num">{b.n}</td><td>{b.type}</td><td class="num">{b.beds ?? ''}</td><td class="num">{b.sqft ? b.sqft.toLocaleString('en-US') : ''}</td><td class="num">{b.built ?? ''}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <p class="source">Homes for sale in {area!.name} on {updatedDay}, lots and land left out; "typical" is the median of the listings in each range (NorthstarMLS). The price links open homes up to the top of that range.</p>
+          </div>
+        </section>
+      )}
 
       {(community || cityHoods.length > 0 || areaLakes.length > 0) && (
         <section class="section section--paper" aria-labelledby="local-title">
@@ -303,6 +341,9 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() },
 <style>
   .devs { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; }
   .section--tight { padding-top: 2rem; }
+  [data-budget] .table-scroll { overflow-x: auto; }
+  .budget td:nth-child(3) { text-transform: capitalize; }
+  [data-budget] .source { margin-top: .75rem; font-size: .9rem; color: var(--text-soft); }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1px; margin: 0 0 1.5rem; background: var(--line); border: 1px solid var(--line); }
   .facts div { padding: .85rem 1rem; background: var(--paper); }
   .facts dt { font: 700 .66rem/1.25 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--crimson); }

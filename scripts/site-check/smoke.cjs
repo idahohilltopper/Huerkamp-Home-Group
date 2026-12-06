@@ -468,6 +468,15 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const tax = /registry tax/.test((await p.textContent('#c-rows')) ?? '');
     ok('Closing cost calculator', /^\$[\d,]{4,}$/.test(before ?? '') && after !== before && tax, `10% down: ${before}; 20% down: ${after}; registry tax row ${tax ? 'shown' : 'MISSING'}`);
   });
+  await step('City page: budget table', async () => {
+    // "What your budget buys" on city homes-for-sale pages (src/pages/homes-for-sale/[...path].astro, Dec 6, 2026).
+    const r = await p.goto(BASE + '/homes-for-sale/minneapolis', { waitUntil: 'domcontentloaded' });
+    const rows = await p.locator('[data-budget] tbody tr').count();
+    const links = await p.locator('[data-budget] tbody a[href^="/homes-for-sale/minneapolis/"]').count();
+    const count = Number(((await p.textContent('.facts dd').catch(() => '')) ?? '').replace(/\D/g, '')) || 0;
+    if (count < 12) return ok('City page: budget table', r?.status() === 200, `only ${count} homes (sample data): table not expected`);
+    ok('City page: budget table', r?.status() === 200 && rows >= 3 && links >= 2, `${count} homes, ${rows} price ranges, ${links} linked`);
+  });
   await step('Old listing link', async () => {
     // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
     const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });
