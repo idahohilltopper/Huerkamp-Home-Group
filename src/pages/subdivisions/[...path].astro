@@ -11,17 +11,17 @@ import { communities } from '../../data/areas';
 import { site } from '../../data/site';
 
 export async function getStaticPaths() {
-  const { list, mode } = await subdivisionsData;
+  const { list, dormant, mode } = await subdivisionsData;
   if (mode === 'off') return [];
-  const cities = [...new Set(list.map((s) => s.community))];
+  const cities = [...new Set([...list, ...dormant].map((s) => s.community))];
   return [
     { params: { path: undefined }, props: { s: null, city: null } },
     ...cities.map((c) => ({ params: { path: c }, props: { s: null, city: c } })),
-    ...list.map((s) => ({ params: { path: s.path }, props: { s, city: s.community } })),
+    ...[...list, ...dormant].map((s) => ({ params: { path: s.path }, props: { s, city: s.community } })),
   ];
 }
 const { s, city } = Astro.props as { s: Subdivision | null; city: string | null };
-const { list, at, preview, devs } = await subdivisionsData;
+const { list, dormant, at, preview, devs } = await subdivisionsData;
 const feed = await listingsData;
 const day = at ? new Date(at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
 const cityName = (slug: string) => communities.find((c) => c.slug === slug)?.name ?? slug;
@@ -53,8 +53,37 @@ const faq = s ? [
   { q: `How do I get new ${s.name} listings first?`, a: `Tell us below and we'll email you the moment a home in ${s.name} hits the MLS, including ones our agents hear about before they're listed. Or call or text ${site.phone}.` },
   { q: `What city and county is ${s.name} in?`, a: `${s.city}, Minnesota. See all ${s.city} homes for sale and the ${s.city} market report for prices and sales across the city.` },
 ] : [];
+
+// A page we published before that has fewer than MIN_HOMES for sale now (src/lib/page-registry.mjs): kept, so the
+// address Google knows still answers, with what's for sale there now, the last count we published and the city's homes.
+const was = s?.was;
+const fmtDay = (d: string | null) => (d ? new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '');
+const dAnswer = s && was ? (s.listings.length
+  ? `${n(s.listings.length)} ${s.listings.length === 1 ? 'is' : 'are'} for sale in ${s.name}, ${s.city}, MN as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings${s.listings.length > 1 ? `, from ${money(s.min)} to ${money(s.max)}` : `, listed at ${money(s.min)}`}.`
+  : `No homes are for sale in ${s.name}, ${s.city}, MN right now, by Huerkamp Home Group's count of NorthstarMLS listings on ${day}.`)
+  + (was.n && was.at ? ` When we last counted on ${fmtDay(was.at)}, ${n(was.n)} ${was.n === 1 ? 'was' : 'were'} for sale${was.median ? `, with a median list price of ${money(was.median)}` : ''}.` : '') : '';
+const near = s && was ? list.filter((x) => x.community === s.community).slice(0, 12) : [];
+const dFaq = s && was ? [
+  { q: `Are any homes for sale in ${s.name}?`, a: dAnswer },
+  { q: `How do I hear when a home in ${s.name} is listed?`, a: `Tell us below and we'll email you the moment a home in ${s.name} hits the MLS, including ones our agents hear about before they're listed. Or call or text ${site.phone}.` },
+  { q: `Thinking of selling in ${s.name}?`, a: `Ask us for a free home value for your ${s.name} home, based on recent sales nearby and the homes for sale around it now.` },
+  { q: `What city is ${s.name} in?`, a: `${s.city}, Minnesota. See all ${s.city} homes for sale and the ${s.city} market report for prices and sales across the city.` },
+] : [];
+const cityDormant = city && !s ? dormant.filter((x) => x.community === city) : [];
 ---
-{s ? (
+{s && was ? (
+  <FeedTopicPage path={`/subdivisions/${s.path}`} crumb={`${s.name}, ${s.city}`} at={at} noindex={!!preview}
+    title={`${s.name} Homes for Sale in ${s.city}, MN | ${site.name}`}
+    description={dAnswer}
+    eyebrow={`${s.city} subdivision`} h1={`${s.name} homes for sale`} answer={dAnswer}
+    lede={`Homes for sale in the ${esc(s.name)} subdivision in ${s.city} come up now and then, and this page lists them as soon as our next MLS update sees them. Until then, see <a href="${cityPage(s.community)}">all ${s.city} homes for sale</a>${near.length ? ' or the subdivisions below' : ''}.`}
+    tables={[{ h: `${s.city} subdivisions with homes for sale`, col: 'Subdivision', rows: near.map((o) => ({ label: o.name, n: o.listings.length, med: o.median, href: `/subdivisions/${o.path}` })) }]}
+    note={`Subdivision names as entered in the MLS, with plat phases ("2nd Addition") combined. Updated ${day}.`}
+    shown={s.listings} shownH={`Homes for sale in ${s.name}`}
+    ask={{ eyebrow: `Watching ${s.name}?`, h2: `Be first to hear about <em>${esc(s.name)}.</em>`, p: `We'll email you the moment a home in ${esc(s.name)} is listed, and tell you about the ones we hear of before they hit the websites.`, interest: `${s.name}, ${s.city}`, msg: 'Price range, bedrooms, timing (optional)' }}
+    faq={dFaq} faqH={`${s.name}, ${s.city}`}
+    links={[[`${s.city} homes for sale`, cityPage(s.community)], [`${s.city} market report`, `/market/${s.community}`], [`All ${s.city} subdivisions`, `/subdivisions/${s.community}`], ['What is my home worth?', '/home-estimate']]} />
+) : s ? (
   <FeedTopicPage path={`/subdivisions/${s.path}`} crumb={`${s.name}, ${s.city}`} at={at} noindex={!!preview}
     title={th ? `${thName.replace(/^./, (c) => c.toUpperCase()).replace(/ townhomes$/, ' Townhomes')} for Sale in ${s.city}, MN (${s.listings.length}) | ${site.name}` : `${s.name} Homes for Sale (${s.listings.length}) in ${s.city}, MN | ${site.name}`}
     description={answer}
@@ -86,6 +115,13 @@ const faq = s ? [
             </table></div>
           </>
         ))}
+        {cityDormant.length > 0 && (
+          <>
+            <h2 class="grp">More {cityName(city!)} subdivisions we follow</h2>
+            <p>Fewer than {MIN_HOMES} homes for sale in each right now. Open one to see what's listed and get an email when a home comes up.</p>
+            <ul class="dorm">{cityDormant.map((x) => <li><a href={`/subdivisions/${x.path}`}>{x.name}</a></li>)}</ul>
+          </>
+        )}
       </div>
     </section>
   </Base>
@@ -93,4 +129,6 @@ const faq = s ? [
 
 <style>
   .grp { margin: 2rem 0 .6rem; font: 500 1.35rem/1.2 var(--serif); }
+  .dorm { columns: 16rem; column-gap: 2rem; padding-left: 1.1rem; }
+  .dorm li { margin: 0 0 .3rem; break-inside: avoid; }
 </style>

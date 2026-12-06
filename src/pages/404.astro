@@ -24,6 +24,14 @@ const popular = [['Minneapolis', 'minneapolis'], ['Saint Paul', 'saint-paul'], [
     </div>
   </section>
 </Base>
+<script>
+  // An old listing link (/homes/<address>-<MLS #>): the home sold or left the market and its page was removed at the next
+  // rebuild. Open it on /listings/property, which shows the sale when NorthstarMLS rules allow it (after I AGREE), the home's
+  // new page if it's back on the market, or "no longer for sale" with homes for sale in its city. The 404 status stays, so
+  // Google drops the old address.
+  const m = location.pathname.match(/^\/homes\/([a-z0-9-]+-mn-\d{5}-([a-z0-9]+))\/?$/i);
+  if (m) location.replace(`/listings/property?mlsNumber=${encodeURIComponent(m[2])}&gone=${encodeURIComponent(m[1].toLowerCase())}`);
+</script>
 
 <style>
   .lost { display: grid; gap: 2rem; }

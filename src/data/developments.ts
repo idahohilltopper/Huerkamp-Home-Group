@@ -4,6 +4,7 @@
 // phases ("3rd Addition", "Phase 2") are folded into one development name, so a builder's whole neighborhood is one page.
 import { listingsData, median, type Listing } from './listings';
 import { communities } from './areas';
+import { loadRegistry, saveRegistry } from '../lib/page-registry.mjs';
 
 export const MIN_HOMES = 3;
 
@@ -33,6 +34,8 @@ export interface Development {
   name: string; slug: string; community: string; city: string; path: string;
   listings: Listing[]; newCount: number; median: number | null; min: number; max: number;
   types: [string, number][]; beds: [number, number] | null; sqft: [number, number] | null; brokerages: string[];
+  /** Dormant page (sold out or below MIN_HOMES; src/lib/page-registry.mjs): the last count we published. */
+  was?: { n: number | null; median: number | null; at: string | null };
 }
 
 export const developmentsData = (async () => {
@@ -66,5 +69,22 @@ export const developmentsData = (async () => {
   const seen = new Map<string, Development>();
   for (const d of out.sort((a, b) => b.listings.length - a.listings.length)) if (!seen.has(d.path)) seen.set(d.path, d);
   const list = [...seen.values()].sort((a, b) => a.city.localeCompare(b.city) || b.listings.length - a.listings.length);
-  return { at: data.at, preview: data.preview, mode: data.mode, list };
+  // Every development page ever published stays up (src/lib/page-registry.mjs), with whatever is for sale there now.
+  const reg = loadRegistry('developments');
+  saveRegistry('developments', reg, list, { at: data.at, write: data.mode === 'live' && !data.fixture && process.env.NETLIFY === 'true' });
+  const now = new Map<string, Listing[]>();
+  for (const g of groups.values()) now.set(`${g.community}/${slugify(g.name)}`, g.list);
+  const dormant: Development[] = [];
+  for (const e of reg.values()) {
+    if (seen.has(e.path) || !communities.some((c) => c.slug === e.community)) continue;
+    const l = (now.get(e.path) ?? []).slice().sort((a, b) => a.price - b.price);
+    const prices = l.map((x) => x.price);
+    dormant.push({
+      name: e.name, slug: e.path.split('/')[1], community: e.community, city: e.city, path: e.path, listings: l,
+      newCount: l.filter((x) => x.newConstruction).length, median: median(prices), min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0,
+      types: [], beds: null, sqft: null, brokerages: [], was: { n: e.n, median: e.median, at: e.at },
+    });
+  }
+  dormant.sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name));
+  return { at: data.at, preview: data.preview, mode: data.mode, list, dormant };
 })();

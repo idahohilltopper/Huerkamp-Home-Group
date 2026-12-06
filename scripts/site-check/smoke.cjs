@@ -468,6 +468,27 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const tax = /registry tax/.test((await p.textContent('#c-rows')) ?? '');
     ok('Closing cost calculator', /^\$[\d,]{4,}$/.test(before ?? '') && after !== before && tax, `10% down: ${before}; 20% down: ${after}; registry tax row ${tax ? 'shown' : 'MISSING'}`);
   });
+  await step('Old listing link', async () => {
+    // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
+    const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });
+    await p.waitForURL(/\/listings\/property\?/, { timeout: 15000 }).catch(() => {});
+    await p.waitForFunction(() => /no longer for sale|Sold:/.test(document.querySelector('main')?.textContent ?? ''), null, { timeout: 15000 }).catch(() => {});
+    const t = (await p.textContent('main')) ?? '';
+    const city = await p.locator('main a[href="/homes-for-sale/burnsville"]').count();
+    ok('Old listing link', r?.status() === 404 && /no longer for sale/.test(t) && city > 0, `status ${r?.status()}, ${p.url().replace(BASE, '')}, message ${/no longer for sale/.test(t) ? 'shown' : 'MISSING'}, Burnsville link ${city ? 'shown' : 'MISSING'}`);
+  });
+  await step('Pages kept after homes sell', async () => {
+    // Subdivision and new-construction pages stay up when their homes sell (src/lib/page-registry.mjs).
+    await p.goto(BASE + '/new-construction', { waitUntil: 'domcontentloaded' });
+    const quiet = p.locator('.city:has(h2:text("Sold-out")) a');
+    const n = await quiet.count();
+    if (!n) return ok('Pages kept after homes sell', true, 'no sold-out developments right now');
+    const href = await quiet.first().getAttribute('href');
+    const r = await p.goto(BASE + href, { waitUntil: 'domcontentloaded' });
+    const h1 = (await p.textContent('h1')) ?? '';
+    const form = await p.locator('form[data-lead="new-construction"]').count();
+    ok('Pages kept after homes sell', r?.status() === 200 && /homes for sale/.test(h1) && form === 1, `${n} kept development pages; ${href}: status ${r?.status()}, "${h1.trim()}", form ${form ? 'shown' : 'MISSING'}`);
+  });
   await step('Selling and buying guide hubs', async () => {
     const counts = [];
     for (const path of ['/selling', '/buying']) {

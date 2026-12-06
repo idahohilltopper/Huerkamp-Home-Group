@@ -8,15 +8,24 @@ import { SEARCH_PATH } from '../../data/search';
 import { site } from '../../data/site';
 import { BR_THUMB } from '../../data/mls-logos';
 import { SOLD_DISCLAIMER } from '../../lib/sold.mjs';
+import { communities } from '../../data/areas';
+// Also opened by the "page not found" page for an old /homes/<address>-<MLS #> link (src/pages/404.astro, ?gone=<that
+// address>): a home that sold or left the market since Google or a visitor saved its link. Kept noindex either way.
+const cities = communities.map((c) => [c.slug, c.name]);
 ---
 <Base title={`Home from your alert | ${site.name}`} description="Opening the home from your alert email." noindex>
   <section class="section"><div class="wrap prose" data-msg data-idx><p>Opening the home…</p></div></section>
 </Base>
-<script define:vars={{ SEARCH_PATH, phone: site.phone, phoneHref: site.phoneHref, brThumb: BR_THUMB ?? '', disclaimer: SOLD_DISCLAIMER }}>window.__alert = { SEARCH_PATH, phone, phoneHref, brThumb, disclaimer };</script>
+<script define:vars={{ SEARCH_PATH, phone: site.phone, phoneHref: site.phoneHref, brThumb: BR_THUMB ?? '', disclaimer: SOLD_DISCLAIMER, cities }}>window.__alert = { SEARCH_PATH, phone, phoneHref, brThumb, disclaimer, cities };</script>
 <script>
   import { params, token, api, say } from '../../scripts/alert-links';
   import { soldOn, soldHeaders, type Sold } from '../../scripts/sold-card';
-  const { SEARCH_PATH, phone, phoneHref, brThumb, disclaimer } = (window as any).__alert;
+  const { SEARCH_PATH, phone, phoneHref, brThumb, disclaimer, cities } = (window as any).__alert;
+  // From an old listing link (?gone=<address slug>): its city and ZIP, read from the address ("…-burnsville-mn-55337-6543210").
+  const goneSlug = (params.get('gone') ?? '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const place = goneSlug.match(/^(.*)-mn-(\d{5})-[a-z0-9]+$/);
+  const city = place ? (cities as [string, string][]).filter(([c]) => place[1].endsWith(`-${c}`)).sort((a, b) => b[0].length - a[0].length)[0] : undefined;
+  const goneStreet = place && city ? place[1].slice(0, -city[0].length - 1).replace(/-/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase()) : '';
   const mls = (params.get('mlsNumber') ?? '').replace(/[^A-Za-z0-9-]/g, '');
   const id = params.get('searchId');
   const box = document.querySelector('[data-msg]');
@@ -24,10 +33,14 @@ import { SOLD_DISCLAIMER } from '../../lib/sold.mjs';
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
   // From an alert email (searchId): back to the saved search. From the site's own map or list: back to that search.
   const fromSite = !id && document.referrer.startsWith(location.origin + '/home-search');
-  const buttons = (id ? `<p><a class="btn" href="${back}">See my saved search</a> <a class="btn btn--ghost" href="${SEARCH_PATH}">Search all homes</a></p>`
+  const cityLinks = city ? `<p><a class="btn" href="/homes-for-sale/${city[0]}">${esc(city[1])} homes for sale</a> <a class="btn btn--ghost" href="/market/${city[0]}">${esc(city[1])} market report</a></p>` : '';
+  const buttons = cityLinks + (id ? `<p><a class="btn" href="${back}">See my saved search</a> <a class="btn btn--ghost" href="${SEARCH_PATH}">Search all homes</a></p>`
     : `<p>${fromSite ? `<a class="btn" href="${esc(document.referrer)}">Back to the search</a> ` : ''}<a class="btn${fromSite ? ' btn--ghost' : ''}" href="/home-estimate">What's my home worth?</a> <a class="btn btn--ghost" href="${SEARCH_PATH}">Search homes for sale</a></p>`)
     + `<p>Questions about this home, or what yours might sell for? Call or text <a href="${phoneHref}">${phone}</a>.</p>`;
-  const gone = () => say(box, `<h1>This home is no longer for sale</h1><p>MLS #${mls || '?'} has gone under contract, sold or left the market since your alert went out. Homes move fast, so here are the latest matches.</p>${buttons}`);
+  const gone = () => say(box, goneSlug
+    ? `<h1>This home is no longer for sale</h1><p>${goneStreet ? `${esc(goneStreet)}, ${esc(city![1])}, MN ${place![2]} (MLS #${esc(mls)})` : `MLS #${esc(mls)}`} has gone under contract, sold or left the market. Here are the homes for sale near it now, or ask us about this one.</p>${buttons}`
+      + `<p>Want to hear the moment a similar home comes up? <a href="/contact">Tell us what you're looking for</a>.</p>`
+    : `<h1>This home is no longer for sale</h1><p>MLS #${mls || '?'} has gone under contract, sold or left the market since your alert went out. Homes move fast, so here are the latest matches.</p>${buttons}`);
 
   // Sold homes: only after I AGREE (like every listing display), and only what /api/sold allows for that home.
   const sold = async () => {
@@ -52,11 +65,15 @@ import { SOLD_DISCLAIMER } from '../../lib/sold.mjs';
     return !!(a?.ok && a.active && a.listing?.mls === mls);
   };
   api(`listing?mls=${encodeURIComponent(mls)}`).then(async (a) => {
-    if (a.ok && a.slug) return location.replace(`/homes/${encodeURIComponent(a.slug)}`);
+    if (a.ok && a.slug && a.slug !== goneSlug) return location.replace(`/homes/${encodeURIComponent(a.slug)}`);
     if (!mls) return gone();
     if (await live()) return location.replace(`/homes/listing?mls=${encodeURIComponent(mls)}`);
     if (document.documentElement.classList.contains('idx-ok')) sold();
-    else window.addEventListener('idx-agreed', sold, { once: true });
+    else {
+      // An old listing link: say so right away; the sale (when the rules allow it) replaces this after I AGREE.
+      if (goneSlug) gone();
+      window.addEventListener('idx-agreed', sold, { once: true });
+    }
   });
 </script>
 

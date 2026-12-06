@@ -7,6 +7,7 @@
 import { listingsData, median, type Listing } from './listings';
 import { developmentsData, devName } from './developments';
 import { communities } from './areas';
+import { loadRegistry, saveRegistry } from '../lib/page-registry.mjs';
 
 export const MIN_HOMES = 3;
 // MLS shorthand in subdivision names, spelled out for readers ("Itokah Valley Twnhms" → "Itokah Valley Townhomes").
@@ -50,5 +51,22 @@ export const subdivisionsData = (async () => {
     });
   }
   const list = [...seen.values()].sort((a, b) => a.city.localeCompare(b.city) || b.listings.length - a.listings.length);
-  return { at: data.at, preview: data.preview, mode: data.mode, list, devs: devs.list };
+  // Every subdivision page ever published stays up (src/lib/page-registry.mjs), with whatever is for sale there now.
+  const reg = loadRegistry('subdivisions');
+  saveRegistry('subdivisions', reg, list, { at: data.at, write: data.mode === 'live' && !data.fixture && process.env.NETLIFY === 'true' });
+  const now = new Map<string, Listing[]>();
+  for (const g of groups.values()) now.set(`${g.community}/${slugify(g.name)}`, g.list);
+  const dormant: Subdivision[] = [];
+  for (const e of reg.values()) {
+    if (seen.has(e.path) || devPaths.has(e.path) || !communities.some((c) => c.slug === e.community)) continue;
+    const l = (now.get(e.path) ?? []).slice().sort((a, b) => a.price - b.price);
+    const prices = l.map((x) => x.price);
+    dormant.push({
+      name: e.name, slug: e.path.split('/')[1], community: e.community, city: e.city, path: e.path, listings: l,
+      median: median(prices), min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0, types: [],
+      beds: null, sqft: null, built: null, hoa: null, was: { n: e.n, median: e.median, at: e.at },
+    });
+  }
+  dormant.sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name));
+  return { at: data.at, preview: data.preview, mode: data.mode, list, dormant, devs: devs.list };
 })();

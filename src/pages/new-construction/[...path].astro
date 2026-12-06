@@ -13,12 +13,12 @@ import { site } from '../../data/site';
 import { buildersData } from '../../data/builders';
 
 export async function getStaticPaths() {
-  const { list, mode } = await developmentsData;
+  const { list, dormant, mode } = await developmentsData;
   if (mode === 'off') return [];
-  return [{ params: { path: undefined }, props: { d: null } }, ...list.map((d) => ({ params: { path: d.path }, props: { d } }))];
+  return [{ params: { path: undefined }, props: { d: null } }, ...[...list, ...dormant].map((d) => ({ params: { path: d.path }, props: { d } }))];
 }
 const { d } = Astro.props as { d: Development | null };
-const { list, at, preview } = await developmentsData;
+const { list, dormant, at, preview } = await developmentsData;
 const feed = await listingsData;
 const builders = (await buildersData).list;
 const year = new Date().getFullYear();
@@ -28,15 +28,27 @@ const kinds = (x: Development) => x.types.map(([t, n]) => `${n} ${TYPE_LABEL[t] 
 const span = (r: [number, number] | null, unit: string, fmt = (n: number) => n.toLocaleString('en-US')) => (r ? (r[0] === r[1] ? `${fmt(r[0])} ${unit}` : `${fmt(r[0])} to ${fmt(r[1])} ${unit}`) : '');
 const cityNew = (slug: string) => (feed.collections.some((k) => k.path === `${slug}/new-construction`) ? homesHref(`${slug}/new-construction`) : homesHref(slug));
 
-// One development
-const answer = d ? [
+// One development. A development we published before that has sold out or dropped below 3 homes for sale
+// (src/lib/page-registry.mjs, d.was) keeps its page: what's for sale there now, the last count we published, and the
+// city's other new construction.
+const was = d?.was;
+const fmtDay = (x: string | null) => (x ? new Date(x).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '');
+const answer = d && was ? (d.listings.length
+  ? `${plural(d.listings.length, 'home')} ${d.listings.length === 1 ? 'is' : 'are'} for sale in ${d.name}, ${d.city}, as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings${d.min === d.max ? `, at ${money(d.min)}.` : `, from ${money(d.min)} to ${money(d.max)}.`}`
+  : `No homes are for sale in ${d.name}, ${d.city}, right now, by Huerkamp Home Group's count of NorthstarMLS listings on ${day}.`)
+  + (was.n && was.at ? ` When we last counted on ${fmtDay(was.at)}, ${plural(was.n, 'home')} ${was.n === 1 ? 'was' : 'were'} for sale${was.median ? `, with a median list price of ${money(was.median)}` : ''}.` : '')
+  : d ? [
   `${plural(d.listings.length, 'home')} ${d.listings.length === 1 ? 'is' : 'are'} for sale in ${d.name}, ${d.city}, as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings`,
   d.min === d.max ? `, at ${money(d.min)}.` : `, from ${money(d.min)} to ${money(d.max)} (median ${money(d.median!)}).`,
   ` ${d.newCount === d.listings.length ? 'All are' : `${d.newCount} are`} new construction, built ${year - 1} or later.`,
   d.beds ? ` They have ${span(d.beds, 'bedrooms')}` : '', d.beds && d.sqft ? ` and ${span(d.sqft, 'finished square feet')}.` : d.beds ? '.' : '',
 ].join('') : '';
 const others = d ? list.filter((x) => x.community === d.community && x.path !== d.path) : [];
-const faq = d ? [
+const faq = d && was ? [
+  { q: `Are any homes for sale in ${d.name}?`, a: answer },
+  { q: `How do I hear when a home in ${d.name} is listed?`, a: `Tell us below and we'll let you know when a home in ${d.name} is listed, new or resale. Builders sometimes release more lots or homes in a later phase; we can ask the builder for you. Or call or text ${site.phone}.` },
+  { q: `Where else are new homes for sale in ${d.city}?`, a: others.length ? `${others.map((o) => o.name).join(', ')}, as of ${day}. See all new construction in ${d.city} for every listing.` : `See all new construction in ${d.city}, or every development with homes for sale across the Twin Cities.` },
+] : d ? [
   { q: `How much are new homes in ${d.name}?`, a: answer },
   { q: `What kinds of homes are for sale in ${d.name}?`, a: `${kinds(d).replace(/^./, (c) => c.toUpperCase())}, listed in NorthstarMLS as of ${day}.` },
   ...(d.brokerages.length ? [{ q: `Who is selling the homes in ${d.name}?`, a: `The homes for sale are listed by ${d.brokerages.length === 1 ? d.brokerages[0] : `${d.brokerages.slice(0, -1).join(', ')} and ${d.brokerages.at(-1)}`}. Builders often sell through their own sales office; you can still have your own agent represent you.` }] : []),
@@ -46,7 +58,7 @@ const faq = d ? [
   { q: 'Should I bring my own agent to a builder\'s model home?', a: 'Yes, if you want representation. Many builders ask that your agent come with you, or register you, on your first visit, so line that up before you go.' },
 ];
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-const title = d ? `${d.name} New Homes for Sale in ${d.city}, MN (${d.listings.length})` : 'New Construction Homes for Sale in the Twin Cities by Development';
+const title = d && was ? `${d.name} Homes for Sale in ${d.city}, MN` : d ? `${d.name} New Homes for Sale in ${d.city}, MN (${d.listings.length})` : 'New Construction Homes for Sale in the Twin Cities by Development';
 const description = d ? answer : `New-construction developments with homes for sale now across the Twin Cities, by city: prices, kinds of homes and every listing, updated from NorthstarMLS.`;
 const crumbs = [{ name: 'New construction', href: '/new-construction' }, ...(d ? [{ name: `${d.name}, ${d.city}`, href: `/new-construction/${d.path}` }] : [])];
 const byCity = [...new Set(list.map((x) => x.community))].map((slug) => ({ slug, city: list.find((x) => x.community === slug)!.city, devs: list.filter((x) => x.community === slug) }));
@@ -57,7 +69,7 @@ const byCity = [...new Set(list.map((x) => x.community))].map((slug) => ({ slug,
   <section class="nhead">
     <div class="wrap">
       <p class="eyebrow">New construction{d ? ` · ${d.city}, MN` : ''}</p>
-      <h1>{d ? `${d.name} new homes for sale` : 'New construction homes by development'}</h1>
+      <h1>{d && was ? `${d.name} homes for sale` : d ? `${d.name} new homes for sale` : 'New construction homes by development'}</h1>
       <p class="answer">{d ? answer : `${plural(list.length, 'development')} with new-construction homes for sale now, from NorthstarMLS, updated ${day}.`}</p>
       <p class="hero-btns"><a class="btn" href="#ask">{d ? `Ask about ${d.name}` : 'Talk to us before you visit a model'}</a> <a class="btn btn--ghost" href={site.phoneHref}>Call or text {site.phone}</a></p>
     </div>
@@ -67,9 +79,9 @@ const byCity = [...new Set(list.map((x) => x.community))].map((slug) => ({ slug,
     <>
       <section class="section">
         <div class="wrap">
-          <div class="head"><p class="eyebrow">For sale now</p><h2>Homes for sale in {d.name}</h2><p>{kinds(d).replace(/^./, (c) => c.toUpperCase())}, lowest price first.</p></div>
-          <div data-idx><ul class="lcards">{d.listings.map((l, i) => <ListingCard l={l} eager={i < 3} />)}</ul></div>
-          <IdxDisclosure at={at} />
+          <div class="head"><p class="eyebrow">For sale now</p><h2>Homes for sale in {d.name}</h2>{was ? <p>{d.listings.length ? 'Lowest price first.' : <>Nothing is listed here right now. See <a href={cityNew(d.community)}>new construction across {d.city}</a>, or ask us to tell you when a home comes up.</>}</p> : <p>{kinds(d).replace(/^./, (c) => c.toUpperCase())}, lowest price first.</p>}</div>
+          {d.listings.length > 0 && <div data-idx><ul class="lcards">{d.listings.map((l, i) => <ListingCard l={l} eager={i < 3} />)}</ul></div>}
+          {d.listings.length > 0 && <IdxDisclosure at={at} />}
         </div>
       </section>
       <section class="section section--paper">
@@ -103,6 +115,13 @@ const byCity = [...new Set(list.map((x) => x.community))].map((slug) => ({ slug,
             </div>
           </div>
         ))}
+        {dormant.length > 0 && (
+          <div class="city">
+            <h2>Sold-out and quiet developments we follow</h2>
+            <p>Fewer than 3 homes for sale in each right now. Open one to see what's listed and ask us to tell you when a home comes up.</p>
+            <p class="chains">{dormant.map((x) => <a class="link-arrow" href={`/new-construction/${x.path}`}>{x.name}, {x.city}</a>)}</p>
+          </div>
+        )}
         <p class="source">Developments are MLS subdivisions with at least 3 homes for sale, at least half of them built {year - 1} or later. Plat phases are grouped under one name.</p>
       </div>
     </section>
