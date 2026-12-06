@@ -12,7 +12,7 @@ youtube: "aTPdtz2xs8k"
 ---
 **Prior Lake is near and dear to my heart. I lived there for almost 10 years, and my father has owned businesses there for almost 30. I filmed this at Sand Point Beach on Lower Prior Lake (in a raincoat) to share what living in Prior Lake is like.**
 
-Figures are from when I made the video above (October 2022). See our [Prior Lake community guide](/communities/prior-lake) for current numbers, and [6 small towns near Minneapolis](/blog/small-towns-near-minneapolis) for a newer look.
+Figures are from when I made the video above (October 2022). See our [Prior Lake community guide](/communities/prior-lake) for current numbers, [Prior Lake, MN homes for sale](/homes-for-sale/prior-lake) for what is on the market now, and [6 small towns near Minneapolis](/blog/small-towns-near-minneapolis) for a newer look.
 
 ## Quick facts
 
