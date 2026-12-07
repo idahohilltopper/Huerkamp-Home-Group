@@ -9,6 +9,7 @@ import { subdivisionsData, MIN_HOMES, type Subdivision } from '../../data/subdiv
 import { homesHref, money, median, TYPE_LABEL, listingsData } from '../../data/listings';
 import { communities } from '../../data/areas';
 import { site } from '../../data/site';
+import teamClosings from '../../data/team-closings.json';
 
 export async function getStaticPaths() {
   const { list, dormant, mode } = await subdivisionsData;
@@ -29,6 +30,8 @@ const cityPage = (slug: string, facet = '') => (feed.collections.some((k) => k.p
 const span = (r: [number, number] | null, unit: string, fmt = (n: number) => n.toLocaleString('en-US')) => (r ? (r[0] === r[1] ? `${fmt(r[0])} ${unit}` : `${fmt(r[0])} to ${fmt(r[1])} ${unit}`) : '');
 const kinds = (x: Subdivision) => x.types.map(([t, k]) => { const l = TYPE_LABEL[t] ?? t; return `${k} ${k === 1 ? l.replace(/s$/, '') : l}`; }).join(', ');
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// The city's agent page (our closings there), linked from every subdivision page in that city (Dec 7, 2026).
+const agentLink = (slug: string, city: string): [string, string][] => (((teamClosings.cities as Record<string, { n: number }>)[slug]?.n ?? 0) >= 5 ? [[`${city} real estate agents`, `/real-estate-agents/${slug}-mn`]] : []);
 const n = (k: number) => `${k} ${k === 1 ? 'home' : 'homes'}`;
 
 // One subdivision. Mostly townhomes (60%+ of the homes for sale) → worded as a townhome community (Nov 24, 2026): the
@@ -82,7 +85,7 @@ const cityDormant = city && !s ? dormant.filter((x) => x.community === city) : [
     shown={s.listings} shownH={`Homes for sale in ${s.name}`}
     ask={{ eyebrow: `Watching ${s.name}?`, h2: `Be first to hear about <em>${esc(s.name)}.</em>`, p: `We'll email you the moment a home in ${esc(s.name)} is listed, and tell you about the ones we hear of before they hit the websites.`, interest: `${s.name}, ${s.city}`, msg: 'Price range, bedrooms, timing (optional)' }}
     faq={dFaq} faqH={`${s.name}, ${s.city}`}
-    links={[[`${s.city} homes for sale`, cityPage(s.community)], [`${s.city} market report`, `/market/${s.community}`], [`All ${s.city} subdivisions`, `/subdivisions/${s.community}`], ['What is my home worth?', '/home-estimate']]} />
+    links={[[`${s.city} homes for sale`, cityPage(s.community)], [`${s.city} market report`, `/market/${s.community}`], [`All ${s.city} subdivisions`, `/subdivisions/${s.community}`], ...agentLink(s.community, s.city), ['What is my home worth?', '/home-estimate']]} />
 ) : s ? (
   <FeedTopicPage path={`/subdivisions/${s.path}`} crumb={`${s.name}, ${s.city}`} at={at} noindex={!!preview}
     title={th ? `${thName.replace(/^./, (c) => c.toUpperCase()).replace(/ townhomes$/, ' Townhomes')} for Sale in ${s.city}, MN (${s.listings.length}) | ${site.name}` : `${s.name} Homes for Sale (${s.listings.length}) in ${s.city}, MN | ${site.name}`}
@@ -94,7 +97,7 @@ const cityDormant = city && !s ? dormant.filter((x) => x.community === city) : [
     shown={s.listings.slice(0, 48)} shownH={`Homes for sale in ${s.name}`}
     ask={{ eyebrow: `Watching ${s.name}?`, h2: `Get ${esc(s.name)} listings <em>first.</em>`, p: `We'll email you new ${esc(s.name)} homes the moment they're listed, and tell you about the ones we hear of before they hit the websites.`, interest: `${s.name}, ${s.city}`, msg: 'Price range, bedrooms, timing (optional)' }}
     faq={faq} faqH={`${s.name} homes for sale`}
-    links={[[`${s.city} homes for sale`, cityPage(s.community)], [`${s.city} townhomes`, cityPage(s.community, '/townhomes')], [`${s.city} market report`, `/market/${s.community}`], [`All ${s.city} subdivisions`, `/subdivisions/${s.community}`], ['What is my home worth?', '/home-estimate']]} />
+    links={[[`${s.city} homes for sale`, cityPage(s.community)], [`${s.city} townhomes`, cityPage(s.community, '/townhomes')], [`${s.city} market report`, `/market/${s.community}`], [`All ${s.city} subdivisions`, `/subdivisions/${s.community}`], ...agentLink(s.community, s.city), ['What is my home worth?', '/home-estimate']]} />
 ) : (
   <Base breadcrumbs={[{ name: 'Homes for sale', href: '/homes-for-sale' }, { name: 'Subdivisions', href: '/subdivisions' }, ...(city ? [{ name: cityName(city), href: `/subdivisions/${city}` }] : [])]}
     title={city ? `${cityName(city)}, MN Subdivisions With Homes for Sale | ${site.name}` : `Twin Cities Subdivisions With Homes for Sale | ${site.name}`}

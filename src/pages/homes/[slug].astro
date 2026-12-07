@@ -25,6 +25,7 @@ import { site } from '../../data/site';
 import { developmentsData } from '../../data/developments';
 import NearbyPlaces from '../../components/NearbyPlaces.astro';
 import rates from '../../data/rates.json';
+import teamClosings from '../../data/team-closings.json';
 
 export async function getStaticPaths() {
   const data = await listingsData;
@@ -359,6 +360,8 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() }, { name: community
               <ul class="home__local">
                 <li><a href={`/communities/${community.slug}`}><strong>{community.name} community guide</strong><span>Commutes, parks, taxes, home values and local stories.</span></a></li>
                 {dev && <li><a href={`/new-construction/${dev.path}`}><strong>{dev.name}, {community.name}</strong><span>{dev.listings.length} new-construction {dev.listings.length === 1 ? 'home' : 'homes'} for sale in this development, from {money(dev.min)}.</span></a></li>}
+                {/* Our record in this city (Dec 7, 2026): links every listing to the city's agent page, which answers "best realtor in <city>". */}
+                {((teamClosings.cities as Record<string, { n: number }>)[community.slug]?.n ?? 0) >= 5 && <li><a href={`/real-estate-agents/${community.slug}-mn`}><strong>{community.name} real estate agents</strong><span>Our team closed {(teamClosings.cities as Record<string, { n: number }>)[community.slug].n} home sales in {community.name} in the last 3 years, for buyers and sellers.</span></a></li>}
                 {hood && <li><a href={hoodHref(hood)}><strong>{hood.name}, {CITY_NAME[hood.city]}</strong><span>The neighborhood guide: homes, history, parks and market numbers.</span></a></li>}
                 {lakes.filter((x) => x.href).map((x) => <li><a href={x.href!}><strong>{x.name}</strong><span>Lake facts from the Minnesota DNR, access and every lakefront home for sale.</span></a></li>)}
               </ul>

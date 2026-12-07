@@ -1,8 +1,9 @@
 ---
-title: "Burnsville Center Food Hall & Enson Market: Opening Date Status"
-description: "Ate Ate Ate and Enson Market, the Asian supermarket at Burnsville Center: every opening date promised since 2023, where things stood in the latest reporting, and what's already open at the mall."
+title: "Enson Market & Ate Ate Ate Opening Date: Dec. 31 Soft Opening"
+description: "Enson Market and the Ate Ate Ate food hall at Burnsville Center are set for a Dec. 31, 2026 soft opening, per the developer. Every date promised since 2023 and what's open now."
 path: "burnsville-center-is-coming-back-its-most-hyped-tenant-still-isnt-open"
 date: 2026-09-17
+updated: 2026-12-07
 author: "Huerkamp Home Group"
 categories: ["Neighborhoods"]
 communities: ["burnsville"]
@@ -10,6 +11,8 @@ tags: []
 cover: { src: "/blog/burnsville-center-is-coming-back-its-most-hyped-tenant-still-isnt-open/cover.webp", width: 1200, height: 670, thumb: "/blog/burnsville-center-is-coming-back-its-most-hyped-tenant-still-isnt-open/cover-640.webp" }
 importedFrom: luxurypresence
 ---
+**Update, Dec. 7, 2026:** Enson Market and Ate Ate Ate are now set for a **Dec. 31, 2026 soft opening**, with a grand opening in the first quarter of 2027, Marshall Nguyen of the Wyn Group told the Burnsville City Council, [Sun Thisweek reported on Dec. 3](https://www.hometownsource.com/sun_thisweek/community/burnsville/asian-themed-grocery-food-hall-are-a-go-in-burnsville/article_646f8339-ebdf-4377-82a0-5f950c24c8c8.html). The developer received a certificate of occupancy on Oct. 8, meeting the city grant's Oct. 15 deadline for substantial completion, and the council approved a third grant amendment on Nov. 24. Asked about the delays, Nguyen cited tariffs and rising costs, COVID and time spent with a consultant. Given the history below, treat Dec. 31 as a target; we'll update this page when the doors open.
+
 The words "We're almost to the finish line." were reported by [Bring Me The News](https://bringmethenews.com/minnesota-lifestyle/developer-asian-market-food-hall-at-burnsville-center-nearing-finish-line) as remarks Christina Le made to the city council.
 
 Christina Le, one of the developers behind Burnsville Center's international food hall, made those remarks to the city council in the summer of 2025. She has said some version of it, or the city has heard some version of it, more than once. The food hall is called Ate Ate Ate. It was first supposed to open around Lunar New Year in January 2023. As of the most recent restaurant roundup from the Star Tribune, published in the first week of September 2026, it is still listed among restaurants "slated to open," not among the ones that have.

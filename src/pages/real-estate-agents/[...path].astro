@@ -17,7 +17,8 @@ import { buildingsData } from '../../data/condo-buildings';
 import { subdivisionsData } from '../../data/subdivisions';
 import { lakesTouching, lakeHref } from '../../data/lakes';
 import { listingsData, homesHref } from '../../data/listings';
-import { hasMarket } from '../../data/market';
+import { hasMarket, marketFor, latest, monthLabel, money as mMoney, count } from '../../data/market';
+import { ruleFor } from '../../data/sale-rules';
 
 type City = { n: number; buyer: number; seller: number; median: number; years: Record<string, number> };
 const MIN = 5;
@@ -45,6 +46,7 @@ const feedNow = await listingsData;
 const knowLinks: [string, string][] = c ? [
   ...(feedNow.collections.some((k) => k.path === c.slug && k.index) ? [[`${c.name} homes for sale`, homesHref(c.slug)] as [string, string]] : []),
   ...(hasMarket(c.slug) ? [[`${c.name} housing market`, `/market/${c.slug}`] as [string, string]] : []),
+  [ruleFor(c.slug) ? `What ${c.name} requires before you sell` : 'Selling a home in Minnesota', ruleFor(c.slug) ? `/selling-in-minnesota/${c.slug}` : '/selling-in-minnesota'] as [string, string],
   ...(await golfData).list.filter((g) => g.community === c.slug).slice(0, 4).map((g) => [`Homes near ${g.name}`, `/golf-course-homes-for-sale-mn/${g.slug}`] as [string, string]),
   ...lakesTouching(c.slug).sort((a, b) => b.acres - a.acres).slice(0, 3).map((l) => [`${l.name} homes`, lakeHref(l)] as [string, string]),
   ...((await subdivisionsData).list.some((x) => x.community === c.slug) ? [[`${c.name} subdivisions with homes for sale`, `/subdivisions/${c.slug}`] as [string, string]] : []),
@@ -60,6 +62,15 @@ const shownReviews = (local.length ? local : reviews.filter((r) => r.text.length
 const faq = c && d ? [
   { q: `Who are the top real estate agents in ${c.name}, MN?`, a: answer },
   { q: `How many homes has Huerkamp Home Group sold in ${c.name}?`, a: `${d.n} closed sales in the last 3 years (since ${sinceText}, through ${through}): ${d.buyer} where the team represented the buyer and ${d.seller} where it represented the seller. By year: ${yearRows(d.years).map(([y, n]) => `${y}${y === thisYear ? ' so far' : ''}, ${n}`).join('; ')}. Source: the team's closing records.` },
+  // Seller questions (Dec 7, 2026: AI answers to "who should I hire to sell my house in Lakeville" didn't mention us).
+  // Facts only: our seller-side closings, the Google rating, the city's market report and its selling rules.
+  { q: `Who should I hire to sell my house in ${c.name}?`, a: `Hire an agent who sells homes in ${c.name} regularly and can show it. Huerkamp Home Group represented the seller in ${d.seller} ${c.name} sales in the last 3 years (since ${sinceText}), per the team's closing records, and has a ${google.rating.toFixed(1)}-star Google rating across ${google.count.toLocaleString('en-US')} reviews (${fmtDay(google.asOf)}). Ask any agent you interview for their ${c.name} seller sales, their pricing plan with recent nearby sales, and their marketing plan. Call ${site.phone} for a free home value.` },
+  { q: `How do I sell my house in ${c.name}?`, a: [
+    `Start with a price based on recent ${c.name} sales, not online estimates; we'll prepare one free.`,
+    (() => { const mk = marketFor(c.slug); return mk?.daysOnMarket?.r12[1] != null ? ` Homes that sold in ${c.name} in the 12 months through ${monthLabel(latest)} spent ${count(mk.daysOnMarket.r12[1])} days on the market and got ${mk.pctOfList?.r12[1] ?? '—'}% of their original list price, at a median ${mMoney(mk.medianPrice?.r12[1])} (Minneapolis Area REALTORS®, NorthstarMLS data).` : ''; })(),
+    (() => { const r = ruleFor(c.slug); return r && r.kind !== 'repealed' ? ` ${c.name} has a ${r.kind === 'sewer' ? 'sewer (inflow and infiltration)' : 'time-of-sale housing'} inspection rule for sellers; see what it requires on our ${c.name} selling page.` : ''; })(),
+    ` Minnesota's seller disclosure rules apply statewide (our selling-in-Minnesota guide covers them).`,
+  ].join('') },
   { q: `How do I choose a real estate agent in ${c.name}?`, a: `Ask how many homes the agent has sold in ${c.name} and at what prices, how they'll market your home or find you one before it hits the websites, and read their reviews. Interview two or three. Call ${site.phone} to talk to one of our agents.` },
 ] : [];
 const ld = c ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', url: `${origin}${href(c.slug)}`, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) : '';
