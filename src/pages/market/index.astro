@@ -8,7 +8,8 @@ import { communities, regions } from '../../data/areas';
 import { business, origin } from '../../data/schema';
 import { site } from '../../data/site';
 import { hoodsIn, hoodHref, hoodKey } from '../../data/neighborhoods';
-import { pastMonths, source, latest, asOf, REGION, marketFor, hasMarket, history, monthLabel, money, moneyK, count, change, signed } from '../../data/market';
+import { pastMonths, source, latest, asOf, REGION, marketFor, hasMarket, history, monthLabel, money, moneyK, count, change, signed, ranked, rankable, RANK_MIN } from '../../data/market';
+import { listingsData } from '../../data/listings';
 
 const r = marketFor(REGION)!;
 const month = monthLabel(latest);
@@ -21,6 +22,28 @@ const hoodTables = [
   { city: 'minneapolis', title: 'Minneapolis neighborhoods', list: hoodsIn('minneapolis') },
   { city: 'saint-paul', title: 'Saint Paul planning districts', list: hoodsIn('saint-paul') },
 ].map((t) => ({ ...t, list: t.list.filter((h) => hasMarket(hoodKey(h))) })).filter((t) => t.list.length);
+
+// Twin Cities rankings (Dec 7, 2026): top 10 cities on each measure, cities with RANK_MIN+ sales over 12 months only.
+const slugs = communities.map((c) => c.slug).filter(hasMarket);
+const nameOf = (slug: string) => communities.find((c) => c.slug === slug)?.name ?? slug;
+const boards = [
+  { h: 'Biggest price gains', sub: 'Median sale price vs. the 12 months before', list: ranked(slugs, 'priceChange', 'desc'), f: signed },
+  { h: 'Biggest price drops', sub: 'Median sale price vs. the 12 months before', list: ranked(slugs, 'priceChange', 'asc').filter((r) => r.v < 0), f: signed },
+  { h: 'Fastest-selling', sub: 'Fewest days on market', list: ranked(slugs, 'daysOnMarket', 'asc'), f: (n: number) => `${count(n)} days` },
+  { h: 'Sellers get closest to asking', sub: '% of original list price received', list: ranked(slugs, 'pctOfList', 'desc'), f: (n: number) => `${n}%` },
+  { h: 'Tightest supply (favors sellers)', sub: `Months of supply, end of ${month}`, list: ranked(slugs, 'monthsSupply', 'asc'), f: (n: number) => `${n} mo.` },
+  { h: 'Most supply (favors buyers)', sub: `Months of supply, end of ${month}`, list: ranked(slugs, 'monthsSupply', 'desc'), f: (n: number) => `${n} mo.` },
+  { h: 'Most affordable', sub: 'Lowest median sale price', list: ranked(slugs, 'medianPrice', 'asc'), f: money },
+  { h: 'Highest prices', sub: 'Highest median sale price', list: ranked(slugs, 'medianPrice', 'desc'), f: money },
+].map((b) => ({ ...b, list: b.list.slice(0, 10) })).filter((b) => b.list.length >= 3);
+const nRanked = rankable(slugs).length;
+// Right now across the region, from the site's own count of NorthstarMLS listings.
+const feed = await listingsData;
+const live = feed.mode === 'off' ? [] : feed.listings;
+const feedMs = feed.at ? Date.parse(feed.at) : Date.now();
+const liveCuts = live.filter((l) => (l.priceCut ?? 0) > 0).length;
+const liveNew7 = live.filter((l) => l.listed && feedMs - Date.parse(l.listed) <= 7 * 864e5).length;
+const liveDay = feed.at ? new Date(feed.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
 
 const ld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Dataset', '@id': `${origin}/market#data`,
@@ -54,7 +77,30 @@ const ld = JSON.stringify({
     </div>
   </section>
 
-  <section class="section section--paper" aria-labelledby="cities-title">
+  {boards.length > 0 && (
+    <section class="section section--paper" id="rankings" aria-labelledby="rank-title" data-rankings>
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Rankings · 12 months through {month}</p>
+          <h2 id="rank-title">Twin Cities housing market rankings</h2>
+          <p>{nRanked} cities with at least {RANK_MIN} home sales over the 12 months through {month}, ranked on each measure. Pick a city for its full report.</p>
+          {live.length > 100 && <p class="now"><strong>Right now ({liveDay}):</strong> {live.length.toLocaleString('en-US')} homes for sale across our {groups.reduce((n, g) => n + g.list.length, 0)}-city coverage area; {Math.round((liveCuts / live.length) * 100)}% have had a price reduction and {liveNew7.toLocaleString('en-US')} were listed in the last 7 days (Huerkamp Home Group's count of NorthstarMLS listings).</p>}
+        </div>
+        <div class="boards">
+          {boards.map((b) => (
+            <div class="board">
+              <h3>{b.h}</h3>
+              <p class="board__sub">{b.sub}</p>
+              <ol>{b.list.map((r, i) => <li value={1 + b.list.findIndex((x) => x.v === r.v)}><a href={`/market/${r.slug}`}>{nameOf(r.slug)}</a><span>{b.f(r.v)}</span></li>)}</ol>
+            </div>
+          ))}
+        </div>
+        <p class="source">Source: {source.name} for each city, {month}. Data from {source.data}; produced by {source.producer}; current as of {asOfText}. {source.note} Free to cite with a link to this page.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="cities-title">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">{covered} cities</p>
@@ -83,7 +129,7 @@ const ld = JSON.stringify({
   </section>
 
   {hoodTables.length > 0 && (
-    <section class="section" aria-labelledby="hoods-title">
+    <section class="section section--paper" aria-labelledby="hoods-title">
       <div class="wrap">
         <div class="head">
           <p class="eyebrow">Inside the two cities</p>
@@ -140,5 +186,14 @@ const ld = JSON.stringify({
   .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
   .cta__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .past { font-size: .92rem; line-height: 1.8; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .board { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--crimson); padding: 1rem 1.2rem; }
+  .board h3 { font: 600 1.2rem/1.25 var(--serif); margin: 0; }
+  .board__sub { margin: .2rem 0 .6rem; font-size: .85rem; color: var(--text-soft); }
+  .board ol { margin: 0; padding-left: 1.4rem; display: grid; gap: .25rem; }
+  .board li a { color: var(--text); font-weight: 600; }
+  .board li a:hover { color: var(--crimson); }
+  .board li span { float: right; font-variant-numeric: tabular-nums; color: var(--text-soft); }
+  .now { max-width: 52rem; }
   .past a { color: var(--crimson); font-weight: 600; }
 </style>

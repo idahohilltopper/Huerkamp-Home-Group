@@ -477,6 +477,25 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     if (count < 12) return ok('City page: budget table', r?.status() === 200, `only ${count} homes (sample data): table not expected`);
     ok('City page: budget table', r?.status() === 200 && rows >= 3 && links >= 2, `${count} homes, ${rows} price ranges, ${links} linked`);
   });
+  await step('Market rankings', async () => {
+    // Twin Cities rankings board (/market#rankings) and a city report's nearby-cities table and ranks (Dec 7, 2026).
+    await p.goto(BASE + '/market', { waitUntil: 'domcontentloaded' });
+    const boards = await p.locator('[data-rankings] .board').count();
+    const items = await p.locator('[data-rankings] .board li a').count();
+    await p.goto(BASE + '/market/plymouth', { waitUntil: 'domcontentloaded' });
+    const near = await p.locator('[data-neighbors] tbody tr').count();
+    const ranks = await p.locator('.ranks li').count();
+    ok('Market rankings', boards >= 6 && items >= 40 && near >= 4 && ranks >= 4, `${boards} ranking lists (${items} cities listed); Plymouth: ${near} cities compared, ${ranks} ranks`);
+  });
+  await step('Review card', async () => {
+    // Printable Google review card (src/pages/review-card.astro): four cards, each with a QR code to /review.
+    const r = await p.goto(BASE + '/review-card', { waitUntil: 'domcontentloaded' });
+    const qr = await p.locator('.rc__qr svg').count();
+    // The short link itself is a Netlify redirect, so it only exists on the live site.
+    let to = 'not checked (local build)';
+    if (/huerkamphomes\.com/.test(BASE)) { const x = await fetch(BASE + '/review', { redirect: 'manual' }).catch(() => null); to = x?.headers.get('location') ?? `no redirect (${x?.status})`; }
+    ok('Review card', r?.status() === 200 && qr === 4 && (/not checked/.test(to) || /writereview\?placeid=/.test(to)), `status ${r?.status()}, ${qr} QR codes; /review → ${to}`);
+  });
   await step('Old listing link', async () => {
     // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
     const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });

@@ -117,6 +117,9 @@ https://www.huerkamphomegroup.com/*                                    https://w
 /team/:slug/buy                                                        /team/:slug#buy 301
 /team/:slug/sell                                                       /team/:slug#sell 301
 
+# Short link for asking clients for a Google review (Dec 7, 2026): opens the review box on our Google Business Profile
+/review                                                                https://search.google.com/local/writereview?placeid=ChIJkWcyTtEw9ocRJCplrHorE5s 302
+
 # Old huerkamphomes.com (Luxury Presence) addresses -> new pages (only where no new page has that address)
 /careers                                                               /team#careers 301
 /financing                                                             /buy 301

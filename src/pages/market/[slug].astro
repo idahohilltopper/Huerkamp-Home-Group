@@ -13,8 +13,9 @@ import { ruleFor } from '../../data/sale-rules';
 import { listingsData, homesHref, median as lmedian, FACETS } from '../../data/listings';
 import {
   source, latest, asOf, REGION, marketFor, hasMarket, history, monthLabel, money, moneyK, count, change, signed, SMALL_SAMPLE,
-  pastMonths, areaIn, type AreaMarket, type Metric,
+  pastMonths, areaIn, type AreaMarket, type Metric, rankOf, ordinal, RANK_MIN,
 } from '../../data/market';
+import { nearby as nearestTo } from '../../data/areas';
 
 export function getStaticPaths() {
   return communities.filter((c) => hasMarket(c.slug)).map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -56,6 +57,22 @@ const compare = [
   { label: c.name, m },
   { label: '16-county Twin Cities region', m: region },
 ];
+// Where this city ranks among the cities with a report (12 months, RANK_MIN+ sales), and its nearest neighbors side
+// by side (Dec 7, 2026): the comparisons Redfin and Homes.com show on their market pages, from the same MAAR numbers.
+const allSlugs = communities.map((x) => x.slug).filter(hasMarket);
+const rk = rankOf(c.slug, allSlugs);
+const rankLines = [
+  rk.price && `${ordinal(rk.price.n)} highest median sale price`,
+  rk.gain && `${ordinal(rk.gain.n)} biggest price change from a year earlier`,
+  rk.speed && `${ordinal(rk.speed.n)} fastest-selling (fewest days on market)`,
+  rk.pctList && `${ordinal(rk.pctList.n)} highest share of original list price received`,
+  rk.supply && `${ordinal(rk.supply.n)} tightest supply (fewest months of homes for sale)`,
+].filter(Boolean) as string[];
+const rankOfN = rk.price?.of ?? rk.speed?.of ?? 0;
+const neighbors = [{ slug: c.slug, name: c.name, x: m }, ...nearestTo(c, 12).filter((o) => hasMarket(o.slug)).slice(0, 6).map((o) => ({ slug: o.slug, name: o.name, x: marketFor(o.slug)! }))];
+// Pace right now, from the site's own count of NorthstarMLS listings: price cuts and how long today's listings have been up.
+const feedAt = (await listingsData).at;
+const nowMs = feedAt ? Date.parse(feedAt) : Date.now();
 const past = pastMonths.filter((x) => (areaIn(x, c.slug)?.closedSales?.month[1] ?? 0) > 0).reverse();
 const nearby = communities.filter((x) => x.slug !== c.slug && x.region === c.region && hasMarket(x.slug)).slice(0, 12);
 
@@ -77,6 +94,10 @@ const nowBands = BANDS_NOW.map(([label, lo, hi, slug]) => ({ label, list: live.f
 const zipsNow = [...new Set(live.map((l) => l.zip).filter((z) => /^5[56]\d{3}$/.test(z)))].sort();
 const nowZips = zipsNow.map((z) => ({ ...rowsOf([[z, live.filter((l) => l.zip === z)]])[0], href: page(`zip/${z}`) })).filter((r) => r.n >= 3).sort((a, b) => b.n - a.n);
 const nowMedian = lmedian(live.map((l) => l.price));
+const cutsNow = live.filter((l) => (l.priceCut ?? 0) > 0).length;
+const new30 = live.filter((l) => l.listed && nowMs - Date.parse(l.listed) <= 30 * 864e5).length;
+const daysUp = lmedian(live.filter((l) => l.listed).map((l) => Math.max(0, Math.round((nowMs - Date.parse(l.listed!)) / 864e5))));
+const paceLead = live.length >= 10 ? `${Math.round((cutsNow / live.length) * 100)}% of the ${live.length} homes for sale (${cutsNow}) have had a price reduction since they were listed, ${new30} came on the market in the last 30 days${daysUp != null ? `, and the typical listing has been up ${daysUp} days` : ''}.` : '';
 const nowDay = feed.at ? new Date(feed.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : null;
 const nowLead = live.length >= 5 && nowMedian ? `As of ${nowDay}, ${live.length} homes are for sale in ${c.name} at a median list price of ${money(nowMedian)}${v('medianPrice') != null ? `, compared with a median sale price of ${money(v('medianPrice'))} over the 12 months through ${month}` : ''}.` : '';
 
@@ -86,6 +107,8 @@ const faq = [
   v('medianPrice') != null && { q: `What is the median home price in ${c.name}, MN?`, a: `${money(v('medianPrice'))} over the 12 months through ${month}, ${change(v('medianPrice', 'r12', 2))} from a year earlier, according to the Minneapolis Area REALTORS® Local Market Update (NorthstarMLS data). In ${month} alone it was ${money(v('medianPrice', 'month'))}.` },
   v('daysOnMarket') != null && { q: `How fast are homes selling in ${c.name}?`, a: `Homes that sold in the 12 months through ${month} spent ${count(v('daysOnMarket'))} days on market (${month}: ${count(v('daysOnMarket', 'month'))} days).` },
   v('monthsSupply', 'month') != null && { q: `Is ${c.name} a buyer's or seller's market?`, a: `At the end of ${month}, ${c.name} had ${v('monthsSupply', 'month')} months of supply (${count(v('inventory', 'month'))} homes for sale). Under about 4 months usually favors sellers; over about 6 favors buyers.` },
+  rankLines.length > 0 && { q: `How does ${c.name} compare with other Twin Cities cities?`, a: `Among ${rankOfN} Twin Cities cities with at least ${RANK_MIN} sales over the 12 months through ${month}, ${c.name} has the ${rankLines.join('; the ')} (Minneapolis Area REALTORS® Local Market Updates, NorthstarMLS data).` },
+  paceLead && { q: `Are sellers cutting prices in ${c.name}?`, a: `As of ${nowDay}, ${paceLead} (Huerkamp Home Group's count of NorthstarMLS listings).` },
 ].filter(Boolean) as { q: string; a: string }[];
 
 const ld = JSON.stringify([
@@ -157,7 +180,8 @@ const ld = JSON.stringify([
             </div>
           ))}
         </div>
-        <p class="source">Active listings in {c.name} from NorthstarMLS, updated {nowDay}. ZIP codes with fewer than 3 homes for sale are left out. <a href={homesHref(c.slug)}>See all {live.length} {c.name} homes for sale</a>.</p>
+        {paceLead && <p class="pace"><strong>Pace:</strong> {paceLead}</p>}
+        <p class="source">Active listings in {c.name} from NorthstarMLS, updated {nowDay}, by Huerkamp Home Group's count. ZIP codes with fewer than 3 homes for sale are left out. <a href={homesHref(c.slug)}>See all {live.length} {c.name} homes for sale</a>.</p>
       </div>
     </section>
   )}
@@ -192,6 +216,29 @@ const ld = JSON.stringify([
           </tbody>
         </table>
       </div>
+      {neighbors.length > 2 && (
+        <>
+          <div class="head compare-head"><h3>{c.name} and nearby cities (12 months)</h3></div>
+          <div class="table-scroll">
+            <table class="data" data-neighbors>
+              <thead><tr><th scope="col">City</th><th scope="col" class="num">Median price</th><th scope="col" class="num">Change</th><th scope="col" class="num">Homes sold</th><th scope="col" class="num">Days on market</th><th scope="col" class="num">% of list received</th><th scope="col" class="num">Months of supply</th></tr></thead>
+              <tbody>
+                {neighbors.map(({ slug, name, x }) => (
+                  <tr class={slug === c.slug ? 'me' : undefined}><th scope="row">{slug === c.slug ? name : <a href={`/market/${slug}`}>{name}</a>}</th><td class="num">{money(x.medianPrice?.r12[1])}</td><td class="num">{signed(x.medianPrice?.r12[2])}</td>
+                    <td class="num">{count(x.closedSales?.r12[1])}</td><td class="num">{count(x.daysOnMarket?.r12[1])}</td><td class="num">{x.pctOfList?.r12[1] ?? '—'}%</td><td class="num">{x.monthsSupply?.month[1] ?? '—'}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+      {rankLines.length > 0 && (
+        <>
+          <div class="head compare-head"><h3>Where {c.name} ranks among {rankOfN} Twin Cities cities</h3></div>
+          <ul class="ranks">{rankLines.map((l) => <li>{l}</li>)}</ul>
+          <p class="source">Cities with a Minneapolis Area REALTORS® Local Market Update and at least {RANK_MIN} sales over the 12 months through {month}. <a href="/market#rankings">See the full rankings</a>.</p>
+        </>
+      )}
       <p class="source">Source: <a href={m.url} rel="noopener">{source.name}, {c.name}, {month}</a>. Data from {source.data}; produced by {source.producer}; current as of {asOfText}. {source.note}</p>
     </div>
   </section>
@@ -253,6 +300,9 @@ const ld = JSON.stringify([
   .data thead th { font: 700 .72rem/1.3 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); }
   .data .num { text-align: right; font-variant-numeric: tabular-nums; }
   .compare-head { margin-top: 2.5rem; }
+  .ranks { margin: .5rem 0 0; padding-left: 1.2rem; line-height: 1.8; }
+  .pace { margin-top: 1.25rem; max-width: 52rem; }
+  [data-neighbors] tr.me th, [data-neighbors] tr.me td { font-weight: 700; background: var(--sand); }
   .compare-head h3 { font: 600 1.4rem/1.2 var(--serif); }
   .source { margin-top: 1.25rem; font-size: .85rem; color: var(--text-soft); max-width: 60rem; }
   .faq { display: grid; gap: .75rem; max-width: 52rem; }

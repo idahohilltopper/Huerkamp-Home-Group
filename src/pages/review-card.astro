@@ -1,0 +1,51 @@
+---
+// A printable card for closings (Dec 7, 2026): a QR code to huerkamphomes.com/review, which opens the "write a review"
+// box on our Google Business Profile (public/_redirects). Four cards to a letter-size page; cut on the lines. Kept out
+// of search results. Asking clients to mention their town is fine; never suggest what to say (docs/site-plan.md).
+import Base from '../layouts/Base.astro';
+import QRCode from 'qrcode';
+import { site } from '../data/site';
+import reviewData from '../data/reviews.json';
+
+const link = 'https://www.huerkamphomes.com/review';
+const qr = await QRCode.toString(link, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
+const g = reviewData.summary.google;
+---
+<Base title={`Review card | ${site.name}`} description="A printable card that links clients to our Google reviews." noindex>
+  <section class="section rc-screen">
+    <div class="wrap prose">
+      <h1>Google review card</h1>
+      <p>Print this page (four cards to a sheet) and hand one to each client at closing, or text them the link: <a href={link}>huerkamphomes.com/review</a>. It opens the "write a review" box on our Google profile ({g.count} reviews, {g.rating.toFixed(1)} stars as of {new Date(g.asOf + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}).</p>
+      <p>Ask them to mention the city they bought or sold in. Don't suggest what to say.</p>
+      <p><button class="btn" type="button" onclick="window.print()">Print the cards</button></p>
+    </div>
+  </section>
+  <div class="rc-sheet">
+    {[0, 1, 2, 3].map(() => (
+      <div class="rc">
+        <p class="rc__brand">{site.name}</p>
+        <p class="rc__h">Thank you for trusting us with your move.</p>
+        <p class="rc__p">Would you share how it went? A Google review, and the city you bought or sold in, helps the next buyer or seller find us.</p>
+        <div class="rc__qr"><Fragment set:html={qr} /></div>
+        <p class="rc__link">huerkamphomes.com/review</p>
+      </div>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .rc-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; max-width: 8.5in; margin: 0 auto 3rem; border: 1px dashed var(--line); }
+  .rc { padding: .45in .4in; border: 1px dashed var(--line); text-align: center; display: grid; gap: .35rem; justify-items: center; background: #fff; color: #151213; }
+  .rc__brand { font: 700 .8rem/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--crimson); margin: 0; }
+  .rc__h { font: 500 1.25rem/1.25 var(--serif); margin: .2rem 0 0; }
+  .rc__p { font-size: .9rem; line-height: 1.45; margin: 0; max-width: 3.2in; }
+  .rc__qr :global(svg) { width: 1.4in; height: 1.4in; margin-top: .3rem; }
+  .rc__link { font: 700 .95rem/1 var(--ui); margin: .2rem 0 0; }
+  @media (max-width: 640px) { .rc-sheet { grid-template-columns: 1fr; } }
+  @media print {
+    :global(header), :global(footer), :global(nav), :global(.agentbar), .rc-screen { display: none !important; }
+    :global(body) { background: #fff !important; }
+    .rc-sheet { grid-template-columns: repeat(2, 1fr) !important; border: 0; margin: 0; max-width: none; }
+    .rc { height: 5in; box-sizing: border-box; break-inside: avoid; }
+  }
+</style>

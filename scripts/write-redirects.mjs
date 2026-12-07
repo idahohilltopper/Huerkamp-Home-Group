@@ -25,8 +25,12 @@ const netlify = ['# Generated from redirects.json and redirects-lp.json by scrip
   .concat(oldGroup, '',
     '# Agent pages: one page per agent; the old buyer and seller pages go to its sections (Nov 2026)',
     `${'/team/:slug/buy'.padEnd(70)} /team/:slug#buy 301`, `${'/team/:slug/sell'.padEnd(70)} /team/:slug#sell 301`, '',
+    '# Short link for asking clients for a Google review (Dec 7, 2026): opens the review box on our Google Business Profile',
+    `${'/review'.padEnd(70)} https://search.google.com/local/writereview?placeid=ChIJkWcyTtEw9ocRJCplrHorE5s 302`, '',
     '# Old huerkamphomes.com (Luxury Presence) addresses -> new pages (only where no new page has that address)', lpRules)
   .join('\n') + '\n';
+// NOTE (Dec 7, 2026): public/_redirects also has hand-added rules (old blog posts, /home-search/listings/*, hidden
+// team members) that this script does not write; add those here before running it again, or they are lost.
 writeFileSync('public/_redirects', netlify);
 
 const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));

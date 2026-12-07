@@ -60,3 +60,29 @@ export const areaIn = (month: string, key: string): AreaMarket | undefined => mo
 export const asOfFor = (month: string) => months[month]?.asOf;
 /** Archive address of one area's report for one month (the newest month is the main report). */
 export const archiveHref = (key: string, month: string, mainHref: string) => (month === latest ? mainHref : `/market/${key}/${month}`);
+
+// Rankings across the cities with a Local Market Update (Dec 7, 2026: the "how does my city compare" view Redfin and
+// Homes.com give). Only cities with at least RANK_MIN closed sales over the 12 months are ranked, so a handful of sales
+// can't top a list. Every value is the city's 12-month figure from the same report (months of supply: end of month).
+export const RANK_MIN = 100;
+type RankKey = 'medianPrice' | 'priceChange' | 'daysOnMarket' | 'pctOfList' | 'monthsSupply';
+const rankValue = (x: AreaMarket, k: RankKey): number | null =>
+  k === 'priceChange' ? x.medianPrice?.r12[2] ?? null : k === 'monthsSupply' ? x.monthsSupply?.month[1] ?? null : (x[k] as Metric | undefined)?.r12[1] ?? null;
+export function rankable(slugs: string[]) {
+  return slugs.filter((s) => (marketFor(s)?.closedSales?.r12[1] ?? 0) >= RANK_MIN);
+}
+/** Cities sorted by one measure (asc or desc), with their values. */
+export function ranked(slugs: string[], k: RankKey, dir: 'asc' | 'desc') {
+  return rankable(slugs).map((s) => ({ slug: s, v: rankValue(marketFor(s)!, k) })).filter((r): r is { slug: string; v: number } => r.v != null)
+    .sort((a, b) => (dir === 'asc' ? a.v - b.v : b.v - a.v));
+}
+/** One city's place on each measure: 1 = highest price, biggest gain, fewest days, most of list, fewest months of supply. */
+export function rankOf(slug: string, slugs: string[]) {
+  // Ties share a rank (four cities at 34 days are all "2nd"): 1 + the number of cities strictly ahead.
+  const pos = (k: RankKey, dir: 'asc' | 'desc') => {
+    const r = ranked(slugs, k, dir); const me = r.find((x) => x.slug === slug);
+    return me ? { n: 1 + r.filter((x) => (dir === 'asc' ? x.v < me.v : x.v > me.v)).length, of: r.length } : null;
+  };
+  return { price: pos('medianPrice', 'desc'), gain: pos('priceChange', 'desc'), speed: pos('daysOnMarket', 'asc'), pctList: pos('pctOfList', 'desc'), supply: pos('monthsSupply', 'asc') };
+}
+export const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
