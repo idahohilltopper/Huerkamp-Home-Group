@@ -503,6 +503,15 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const notice = /is not a Multiple Listing Service/.test((await p.textContent('main')) ?? '');
     ok('Minnesota MLS listings page', r?.status() === 200 && rows >= 3 && notice, `status ${r?.status()}, ${rows} table rows, not-an-MLS notice ${notice ? 'shown' : 'MISSING'}`);
   });
+  await step('Property tax estimator', async () => {
+    // County property tax pages (src/pages/property-taxes/[county].astro, Dec 8, 2026): value x the city's tax-to-value ratio.
+    await p.goto(BASE + '/property-taxes/hennepin-county-mn', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
+    const before = (await p.textContent('[data-pt-year]'))?.trim();
+    await p.fill('#pt-value', '600000'); await p.waitForTimeout(200);
+    const after = (await p.textContent('[data-pt-year]'))?.trim();
+    const cities = await p.locator('#pt-city option').count();
+    ok('Property tax estimator', /^\$[\d,]{3,}$/.test(before ?? '') && after !== before && cities >= 3, `$400,000: ${before}/yr; $600,000: ${after}/yr; ${cities} choices`);
+  });
   await step('Old listing link', async () => {
     // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
     const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });

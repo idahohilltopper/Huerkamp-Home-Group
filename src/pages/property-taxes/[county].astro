@@ -34,6 +34,7 @@ const faq = [
   { q: `When are ${name} property taxes due?`, a: `By May 15 for the first half and October 15 for the second half. A bill of $100 or less is due in full by May 15. On agricultural property the second half is due November 15. The county mails statements by March 31, and a due date that falls on a weekend or holiday moves to the next business day. Late payments add a penalty set by state law.` },
   { q: `How do I look up or pay my ${name} property taxes?`, a: `On ${name}'s own website: ${k.payNote} You'll need the property ID number (PID) on your statement, or the address. Mortgage escrow accounts usually pay the bill for you; check your statement or lender.` },
   { q: `How much are property taxes in ${name}?`, a: `The median homeowner in ${name} paid ${fmt(cnty.medianTax)} a year in real estate taxes, about ${cnty.rate}% of the median home value of ${fmt(cnty.medianValue)} (Census Bureau, 2020–2024 American Community Survey).${hi && lo && hi !== lo ? ` Among the cities in our guides, the median ranged from ${fmt(lo.medianTax)} in ${lo.c.name} to ${fmt(hi.medianTax)} in ${hi.c.name}.` : ''} Your own bill depends on your home's assessed value, the tax rates where it sits and whether it's homesteaded.` },
+  { q: `How do I estimate property taxes on a home in ${name}?`, a: `Multiply the home's value by what typical homeowners there pay as a share of value: ${cnty.rate}% across ${name}${hi && lo && hi !== lo ? `, from ${lo.rate.toFixed(2)}% in ${lo.c.name} to ${hi.rate.toFixed(2)}% in ${hi.c.name}` : ''} (Census Bureau, American Community Survey 2020–2024 medians). Use the estimator on this page. For a home you're buying, the listing shows the current owner's taxes, which can change after the sale if the homestead status or value changes.` },
   { q: `How do I homestead my home in ${name}?`, a: `Apply to the ${name} assessor by December 31 to get the homestead rate on the next year's taxes. ${k.homesteadNote} You must own the home, live in it as your main home and be a Minnesota resident, and you'll need the Social Security or ITIN number of each owner who lives there and each owner's spouse. You apply once.` },
   { q: 'Can I get a property tax refund in Minnesota?', a: `Possibly. Minnesota's Homestead Credit Refund has two parts. The regular refund depends on your household income and your property tax. The special refund is for homeowners whose net property tax went up more than 12% and at least $100 from one year to the next, if they owned and lived in the home on January 2 of both years; it has no income limit. File Form M1PR by August 15; you can file up to one year after the due date. Details: Minnesota Department of Revenue.` },
   { q: 'What happens to property taxes when I buy or sell a home?', a: `They're usually split at closing: the seller pays for the part of the year they owned the home and the buyer pays the rest, settled on the closing statement. A new owner who lives in the home should apply for homestead with the county assessor, which can lower the tax.` },
@@ -64,6 +65,23 @@ const title = [`${name}, MN Property Taxes: Due Dates, How to Pay & Rates`, `${n
         </tbody>
       </table>
       <p class="source">Minnesota Department of Revenue, property tax statement instructions (Minn. Stat. 276.04, 279.01). A due date on a weekend or holiday moves to the next business day.</p>
+
+      {/* Estimator (Dec 8, 2026): the non-government pages that rank for "<county> county property tax" are calculators.
+          It multiplies the value entered by the city's (or county's) Census ratio of median tax to median value: a rough
+          guide, labeled as one, never a bill. */}
+      <div class="pt-box pt-est" data-pt-est>
+        <h2 id="estimate">Estimate your {name} property tax</h2>
+        <div class="pt-est__row">
+          <div class="field"><label for="pt-value">Home value</label><input id="pt-value" inputmode="numeric" value="400,000" autocomplete="off" /></div>
+          <div class="field"><label for="pt-city">City</label>
+            <select id="pt-city">
+              <option value={String(cnty.rate)}>All of {name} ({cnty.rate.toFixed(2)}%)</option>
+              {[...cities].sort((a, b) => a.c.name.localeCompare(b.c.name)).map((r) => <option value={String(r.rate)}>{r.c.name} ({r.rate.toFixed(2)}%)</option>)}
+            </select></div>
+        </div>
+        <p class="pt-est__out">About <strong data-pt-year>—</strong> a year, or <strong data-pt-month>—</strong> a month.</p>
+        <p class="small">A rough guide: the value times what typical homeowners there pay in tax as a share of their home's value (Census ACS 2020–2024 medians). Your actual bill depends on the assessor's value, homestead status, your school district and other taxing districts, and any special assessments. Your exact bill is on {name}'s property information site.</p>
+      </div>
 
       {cities.length > 0 && <>
         <h2>What homeowners pay, city by city</h2>
@@ -96,8 +114,27 @@ const title = [`${name}, MN Property Taxes: Due Dates, How to Pay & Rates`, `${n
     </div>
   </section>
 </Base>
+<script>
+  const box = document.querySelector('[data-pt-est]');
+  if (box) {
+    const v = box.querySelector<HTMLInputElement>('#pt-value')!, c = box.querySelector<HTMLSelectElement>('#pt-city')!;
+    const y = box.querySelector('[data-pt-year]')!, m = box.querySelector('[data-pt-month]')!;
+    const $ = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+    const run = () => {
+      const val = Number(v.value.replace(/[^0-9.]/g, '')) || 0, rate = Number(c.value) || 0;
+      const tax = (val * rate) / 100;
+      y.textContent = val ? $(tax) : '—'; m.textContent = val ? $(tax / 12) : '—';
+    };
+    v.addEventListener('input', run); c.addEventListener('change', run);
+    v.addEventListener('blur', () => { const n = Number(v.value.replace(/[^0-9.]/g, '')); if (n) v.value = Math.round(n).toLocaleString('en-US'); });
+    run();
+  }
+</script>
 
 <style>
+  .pt-est { margin-top: 2rem; }
+  .pt-est__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1rem; }
+  .pt-est__out { font-size: 1.2rem; margin: 1rem 0 .4rem; }
   .narrowish { max-width: 60rem; }
   h2 { margin: 2.5rem 0 1rem; font: 500 1.6rem/1.2 var(--serif); }
   .pt-box { padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
