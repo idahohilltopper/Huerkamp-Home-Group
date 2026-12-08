@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/heres-what-you-need-to-know-about-home-equity-and-the-best-ways-to-use-it/cover.webp", width: 800, height: 1069, thumb: "/blog/heres-what-you-need-to-know-about-home-equity-and-the-best-ways-to-use-it/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **One of the biggest advantages of homeownership is building equity over time. But what really is home equity? Read on to learn what it is, how it works, and the smartest ways you can use it to your advantage.**
 

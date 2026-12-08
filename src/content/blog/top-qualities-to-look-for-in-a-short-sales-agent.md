@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/top-qualities-to-look-for-in-a-short-sales-agent/cover.webp", width: 1200, height: 2104, thumb: "/blog/top-qualities-to-look-for-in-a-short-sales-agent/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When searching for a real estate agent that would help you purchase your first property on a short sale, it's best to remember the three main qualities they should have: Experience, Good Reputation, and Local Expertise.** 
 

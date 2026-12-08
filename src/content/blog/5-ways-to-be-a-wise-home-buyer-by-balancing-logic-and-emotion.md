@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-ways-to-be-a-wise-home-buyer-by-balancing-logic-and-emotion/cover.webp", width: 800, height: 1539, thumb: "/blog/5-ways-to-be-a-wise-home-buyer-by-balancing-logic-and-emotion/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Buying a home is a big decision that could both be exciting as it is daunting. There would definitely be a lot of emotions involved in every scenario – whether you're moving from an old house with your family, or making your first buy and just starting to build your own family, your emotions will play a part in your decision making. Be wary though that deciding on that alone can make much room for mistakes like lure you into sketchy deals and overpay for perfection.**
 

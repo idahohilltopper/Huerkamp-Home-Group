@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/7-reasons-why-fsbos-dont-actually-work/cover.webp", width: 800, height: 2889, thumb: "/blog/7-reasons-why-fsbos-dont-actually-work/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **For-Sale-by-Owner, more commonly known as FSBO (pronounced “fizbo”), is used to describe a homeowner who is selling their property without the help or representation of a real estate agent. This kind of transaction is commonly seen in the seller's market. The most common reason why homeowners attempt to sell on their own is that they want to save money or maximize their profit by not having to pay for real estate agent commission.** 
 

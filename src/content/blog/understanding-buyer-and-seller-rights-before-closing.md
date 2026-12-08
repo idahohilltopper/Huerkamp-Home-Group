@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/understanding-buyer-and-seller-rights-before-closing/cover.webp", width: 800, height: 892, thumb: "/blog/understanding-buyer-and-seller-rights-before-closing/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Just like any sale, both the buyer and the seller have their own rights in making a home purchase. Are you knowledgeable about these? Don't get into a deal just yet if you don’t know your rights!**
 

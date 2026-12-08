@@ -146,7 +146,7 @@ Yes, as long as you’re informed.
 
 A good agent will guide you through winter-specific inspections and protections.
 
-[What to look for during a home inspection](/blog/2025/10/24/biggest-home-inspection-red-flags-to-look-out-for-before-buying)
+[What to look for during a home inspection](/buying/home-inspection-checklist)
 
 ## Common Myths Holding Buyers Back
 

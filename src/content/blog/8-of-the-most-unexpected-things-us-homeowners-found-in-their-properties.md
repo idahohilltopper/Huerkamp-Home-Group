@@ -9,6 +9,7 @@ categories: ["Buyer", "General"]
 tags: []
 cover: { src: "/blog/8-of-the-most-unexpected-things-us-homeowners-found-in-their-properties/cover.webp", width: 800, height: 1266, thumb: "/blog/8-of-the-most-unexpected-things-us-homeowners-found-in-their-properties/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The process of selling, buying, and moving into a new home can be very complicated and overwhelming. But on the lighter side, it is also a journey full of fun and exciting discoveries. Part of a homeowner's discovery and realization is finding their ideal neighborhood, their dream backyard, their perfect kitchen, and a wall full of snakes... Wait*, what?!*** 
 

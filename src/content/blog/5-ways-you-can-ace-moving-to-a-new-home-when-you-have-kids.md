@@ -9,6 +9,7 @@ categories: ["Homeowner", "Parents"]
 tags: []
 cover: { src: "/blog/5-ways-you-can-ace-moving-to-a-new-home-when-you-have-kids/cover.webp", width: 1200, height: 1989, thumb: "/blog/5-ways-you-can-ace-moving-to-a-new-home-when-you-have-kids/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **According to the** [**National Association of Realtors®**](https://www.nar.realtor/newsroom/real-estate-story-ideas/moving-with-kids) **(NAR), home buyers and sellers with children face a unique set of difficulties and stressors during the moving process. If you are a parent anticipating a move, it's likely you have a ton of things on your mind. Maybe you need to sell your old house, contact the movers, pack your belongings, and prepare all the things needed in your new home. Then add the kids to the situation and you’re probably facing a whole different level of chaos and anxiety.**
 

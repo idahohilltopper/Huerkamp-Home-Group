@@ -9,6 +9,7 @@ categories: ["Seller", "Homeowner"]
 tags: []
 cover: { src: "/blog/why-you-should-start-your-home-selling-journey-by-decluttering/cover.webp", width: 1200, height: 1886, thumb: "/blog/why-you-should-start-your-home-selling-journey-by-decluttering/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're planning to put your house on the market anytime soon, the biggest task isn’t to address repairs or start renovations, as these require lengthy planning since they can be time-consuming and costly.** 
 

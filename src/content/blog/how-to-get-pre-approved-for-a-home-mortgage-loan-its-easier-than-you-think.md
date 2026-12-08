@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/how-to-get-pre-approved-for-a-home-mortgage-loan-its-easier-than-you-think/cover.webp", width: 800, height: 3095, thumb: "/blog/how-to-get-pre-approved-for-a-home-mortgage-loan-its-easier-than-you-think/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 ### **Getting pre-approved for a home mortgage loan may seem like a daunting task until you read on and find out that it doesn't take much work!**
 

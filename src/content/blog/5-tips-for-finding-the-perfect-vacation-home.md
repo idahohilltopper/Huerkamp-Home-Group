@@ -9,6 +9,7 @@ categories: ["Vacation Home", "Buyer"]
 tags: []
 cover: { src: "/blog/5-tips-for-finding-the-perfect-vacation-home/cover.webp", width: 800, height: 739, thumb: "/blog/5-tips-for-finding-the-perfect-vacation-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Life in the city can be too stifling sometimes – there are plenty of spaces for bustling enjoyment but not much for tranquil relaxation, plus there could be too many people and not much community. You know that it would do you and your family so much good if you could escape from the city when the times call for it, without all the hassle of booking hotel rooms, carrying luggage, and constantly needing to plan out itineraries.**
 

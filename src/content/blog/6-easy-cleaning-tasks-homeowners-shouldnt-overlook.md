@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/6-easy-cleaning-tasks-homeowners-shouldnt-overlook/cover.webp", width: 800, height: 2898, thumb: "/blog/6-easy-cleaning-tasks-homeowners-shouldnt-overlook/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether we admit it or not, there are some cleaning tasks that our minds seem to neglect every now and then. We may be guilty of one or two of these, and that's totally fine. Nobody says we can’t catch up with our spring cleaning duties, especially now that we’re mostly stuck in our homes for a while.**
 

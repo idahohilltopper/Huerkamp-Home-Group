@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/home-viewing-etiquette-for-buyers/cover.webp", width: 800, height: 1860, thumb: "/blog/home-viewing-etiquette-for-buyers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Before landing your dream home, the first order of business would be the initial process of finding it. Buyers should expect a lot of tours before finding “the one”--but although sellers are often the ones who have to “impress,” buyers should not be too lax about their behavior. If competition ends up being tight, the seller is bound to choose a buyer they really like (with a strong offer to match, of course), which means that you'll likely score low if you were an obnoxious home viewer during the open house.**
 

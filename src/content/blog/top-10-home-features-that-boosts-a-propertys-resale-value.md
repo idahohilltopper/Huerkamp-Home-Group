@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/top-10-home-features-that-boosts-a-propertys-resale-value/cover.webp", width: 800, height: 3100, thumb: "/blog/top-10-home-features-that-boosts-a-propertys-resale-value/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you are buying, selling, investing, or simply enjoying being a homeowner - there's no reason why you wouldn't want your house to be in its best shape..**
 

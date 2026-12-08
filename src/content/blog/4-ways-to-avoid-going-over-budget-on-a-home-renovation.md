@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/4-ways-to-avoid-going-over-budget-on-a-home-renovation/cover.webp", width: 1200, height: 1730, thumb: "/blog/4-ways-to-avoid-going-over-budget-on-a-home-renovation/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you are renovating to make your space more comfortable, to increase your home's value, or just trying the style you always wanted from Pinterest, one of the biggest obstacles you can face when updating your home is staying within your budget.**
 

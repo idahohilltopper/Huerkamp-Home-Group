@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/should-you-sell-or-buy-a-home-in-winter-heres-why-the-colder-climate-might-work-/cover.webp", width: 1200, height: 1514, thumb: "/blog/should-you-sell-or-buy-a-home-in-winter-heres-why-the-colder-climate-might-work-/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **During the spring and summer months, bidding wars are rampant, there's fierce competition, and a large pool of buyers are looking to move before the school year begins.** 
 

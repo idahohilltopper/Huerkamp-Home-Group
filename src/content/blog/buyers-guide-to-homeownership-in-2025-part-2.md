@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/buyers-guide-to-homeownership-in-2025-part-2/cover.webp", width: 1200, height: 600, thumb: "/blog/buyers-guide-to-homeownership-in-2025-part-2/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 [**Planning to buy a home in 2025?**](/blog/how-much-does-it-cost-to-buy-a-house-minnesota) **With only a few days left ‘til the new year, it may seem like an extremely distant and daunting goal. But the good news is that you still have the whole year ahead of you, which means you can take it step by step. Getting started today is already a huge feat, so here's a comprehensive guide that you can use to navigate through this journey toward your homeownership dreams.**
 

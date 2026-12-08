@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/the-7-step-decluttering-guide-to-organizing-your-home-this-new-year/cover.webp", width: 1200, height: 1335, thumb: "/blog/the-7-step-decluttering-guide-to-organizing-your-home-this-new-year/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **We often talk about starting a home improvement project, like a bathroom or kitchen remodel, because we're dissatisfied with the house and are looking for ways to make it even better. But what if the first thing that’s hindering us from appreciating our biggest investment is the enormous amount of clutter that we’ve accumulated over the years?** 
 

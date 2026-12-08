@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-risks-of-buying-a-home-with-unpermitted-renovation-work/cover.webp", width: 800, height: 1292, thumb: "/blog/the-risks-of-buying-a-home-with-unpermitted-renovation-work/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When you're on a search for your dream home, it’s easy enough to fall in love with any renovated features, such as a remodeled kitchen or bathroom, a finished basement, or a newly-installed deck, that are set to make your life more comfortable once you take over as the owner. However, those lovable features can easily turn into expensive nightmares when they turn out to be unpermitted work, and there’s no paper trail showing such improvements were done with proper authorizations.**
 

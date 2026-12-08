@@ -9,6 +9,7 @@ categories: ["Seller", "Homeowner"]
 tags: []
 cover: { src: "/blog/should-you-sell-your-house-this-year-or-wait-consider-these-factors-first/cover.webp", width: 1200, height: 600, thumb: "/blog/should-you-sell-your-house-this-year-or-wait-consider-these-factors-first/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The decision on whether or not to sell your beloved home is already a difficult thing to process. But knowing and understanding when to sell — it's another critical point that can affect your decision and would-be profit, especially when the housing market feels unpredictable.** 
 

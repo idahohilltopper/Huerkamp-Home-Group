@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-key-professionals-you-need-on-your-team-when-buying-a-home/cover.webp", width: 800, height: 773, thumb: "/blog/the-key-professionals-you-need-on-your-team-when-buying-a-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The home buying process can be tricky and complex, and the last thing you'd want is to go at it alone. Your journey towards landing on your dream home can only be smooth sailing if you have an experienced and talented team of professionals to guide you in every step of the process. Even if you’re already a seasoned home buyer, working with these people will be well worth it.**
 

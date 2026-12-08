@@ -9,6 +9,7 @@ categories: ["Buyer", "Retiree"]
 tags: []
 cover: { src: "/blog/getting-a-mortgage-after-retirement/cover.webp", width: 800, height: 2585, thumb: "/blog/getting-a-mortgage-after-retirement/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It may seem like a nearly impossible task to get a mortgage after retirement, but there are ways you can do it even if you are not employed. If you're planning to apply for a mortgage, here are 5 common questions you might ask that we’ve answered for you:**  
 

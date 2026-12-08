@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/last-minute-home-showing-checklist-for-sellers/cover.webp", width: 1200, height: 760, thumb: "/blog/last-minute-home-showing-checklist-for-sellers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When you put up your home for sale, keep in mind that last-minute notices to show it to prospective buyers are always a possibility. But we trust that you've done all the huge and critical tasks even before listing, including deep cleaning, depersonalizing, and making little but necessary repairs.** 
 

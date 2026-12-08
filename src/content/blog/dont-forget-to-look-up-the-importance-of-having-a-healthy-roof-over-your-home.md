@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/dont-forget-to-look-up-the-importance-of-having-a-healthy-roof-over-your-home/cover.webp", width: 1200, height: 2000, thumb: "/blog/dont-forget-to-look-up-the-importance-of-having-a-healthy-roof-over-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A roof is one of the least thought of components of a home, but it's undoubtedly one of the most important. That lovely front porch or lush garden may be the first features that catch your attention when you drive by a home or during house-hunting. However, you shouldn’t fail to notice the roof as well, considering that it makes up a third of the exterior view of your home (or even more) and is a huge part of your curb appeal.**
 

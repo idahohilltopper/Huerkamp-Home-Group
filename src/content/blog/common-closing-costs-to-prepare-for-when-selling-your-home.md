@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/common-closing-costs-to-prepare-for-when-selling-your-home/cover.webp", width: 800, height: 1065, thumb: "/blog/common-closing-costs-to-prepare-for-when-selling-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're planning to sell your home, take note that buyers aren’t the only ones who have to pay closing costs. Sellers also need to shoulder a variety of closing costs, and it’s something you need to factor into the sale price since most of it will be deducted from the profit on your home.**
 

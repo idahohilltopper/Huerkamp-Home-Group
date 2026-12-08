@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/millennials-dont-make-these-7-mistakes-when-buying-your-first-home/cover.webp", width: 800, height: 801, thumb: "/blog/millennials-dont-make-these-7-mistakes-when-buying-your-first-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Buying your first home while in your 20s? Congratulations! This is a very scary and exciting time for you, but you're almost there. The keys to your new home will be in your hands very soon. But for now, take a moment to step back and find out if you're doing any of these common mistakes without you knowing.**
 

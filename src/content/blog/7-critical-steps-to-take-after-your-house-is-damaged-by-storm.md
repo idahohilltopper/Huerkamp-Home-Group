@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/7-critical-steps-to-take-after-your-house-is-damaged-by-storm/cover.webp", width: 1200, height: 2148, thumb: "/blog/7-critical-steps-to-take-after-your-house-is-damaged-by-storm/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The damage a storm causes to your home can leave you feeling lost and devastated. Concerns about securing your family's safety, restoring your property, and getting your life back together can be completely overwhelming. And with destructive storms becoming more and more common, it pays to have a strategy to help you deal with the damage.**
 

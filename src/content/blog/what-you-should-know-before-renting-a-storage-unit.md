@@ -9,6 +9,7 @@ categories: ["Seller", "Homeowner"]
 tags: []
 cover: { src: "/blog/what-you-should-know-before-renting-a-storage-unit/cover.webp", width: 1200, height: 600, thumb: "/blog/what-you-should-know-before-renting-a-storage-unit/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Renting a storage unit is a convenient option for people who need extra space for their extra possessions, for a variety of reasons. Maybe you want to store seasonal items, such as holiday decorations, costumes, gear, and lawn equipment. Maybe you haven't closed on your new home yet but need to move out of your old home, a rental storage unit can house your stuff till the move can be completed.** 
 

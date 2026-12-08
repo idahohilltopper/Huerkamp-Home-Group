@@ -9,6 +9,7 @@ categories: ["Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/millennials-and-young-homeowners-heres-your-guide-to-building-home-equity/cover.webp", width: 800, height: 3218, thumb: "/blog/millennials-and-young-homeowners-heres-your-guide-to-building-home-equity/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Owning a house and having good credit at the same time? In this economy?**
 

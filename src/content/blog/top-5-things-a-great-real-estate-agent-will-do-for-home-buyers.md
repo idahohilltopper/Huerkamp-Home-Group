@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/top-5-things-a-great-real-estate-agent-will-do-for-home-buyers/cover.webp", width: 800, height: 818, thumb: "/blog/top-5-things-a-great-real-estate-agent-will-do-for-home-buyers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **According to NAR,** [**87%**](https://www.nar.realtor/research-and-statistics/research-reports/highlights-from-the-profile-of-home-buyers-and-sellers) **of homebuyers still choose to hire realtors. You might think that not hiring an agent will save you money, but being your own agent can actually cost you more in the long run. Also keep in mind that time is a resource, too. Hiring an agent can save you lots of time and spare you the hassle of juggling all your personal and home buying tasks.** 
 

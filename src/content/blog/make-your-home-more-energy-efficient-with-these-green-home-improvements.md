@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/make-your-home-more-energy-efficient-with-these-green-home-improvements/cover.webp", width: 1200, height: 690, thumb: "/blog/make-your-home-more-energy-efficient-with-these-green-home-improvements/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you are a homeowner planning a major remodel or a seller preparing to put their home on the market, an important factor you have to consider is the products and materials you will use. This time, why not try to become more environmentally conscious when remodeling your home?** 
 

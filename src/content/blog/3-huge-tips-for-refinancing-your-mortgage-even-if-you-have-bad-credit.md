@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/3-huge-tips-for-refinancing-your-mortgage-even-if-you-have-bad-credit/cover.webp", width: 800, height: 1563, thumb: "/blog/3-huge-tips-for-refinancing-your-mortgage-even-if-you-have-bad-credit/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Refinancing your mortgage can help ease your financial burden and give you some breathing room. And with the current rates staying at an all-time low, it might be worthwhile to look into refinancing options so you can save money on your monthly payments.**
 

@@ -9,6 +9,7 @@ categories: ["Seller", "Buyer"]
 tags: []
 cover: { src: "/blog/why-do-home-sales-fall-through-5-common-reasons-why-the-seller-or-buyer-walk-awa/cover.webp", width: 1200, height: 1426, thumb: "/blog/why-do-home-sales-fall-through-5-common-reasons-why-the-seller-or-buyer-walk-awa/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Why do home sales fall through? Why is it that sometimes, the buyer or the seller walk away from a home sale, causing it to fall apart and for the home to return to the market?** 
 

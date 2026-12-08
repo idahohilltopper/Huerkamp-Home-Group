@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/how-to-find-the-best-agent-for-a-short-sale/cover.webp", width: 800, height: 1202, thumb: "/blog/how-to-find-the-best-agent-for-a-short-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A short sale transaction is different from the usual home buying process. It involves more waiting time, and more leg work for your agent. Due to the rise of short sale properties on the market, training companies see it as an opportunity to train agents specifically in this area, giving them certification upon completion. Although it's a plus to have your agent be trained in short sales, it’s better that they have actual experience doing the work. Here are some pointers on short sales, and the qualities you should seek when hiring an agent for this transaction.** 
 

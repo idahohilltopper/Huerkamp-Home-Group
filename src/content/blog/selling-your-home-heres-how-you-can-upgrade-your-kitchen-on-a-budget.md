@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/selling-your-home-heres-how-you-can-upgrade-your-kitchen-on-a-budget/cover.webp", width: 800, height: 818, thumb: "/blog/selling-your-home-heres-how-you-can-upgrade-your-kitchen-on-a-budget/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The kitchen is one of the most important areas in a house. If a potential buyer is someone who spends a lot of time in the kitchen, the condition of this area can make or break a sale. In fact, even if the buyer is not much of a cook, the kitchen is still a major consideration since this is where friends and family tend to gather--especially if it opens directly into the dining area.**
 

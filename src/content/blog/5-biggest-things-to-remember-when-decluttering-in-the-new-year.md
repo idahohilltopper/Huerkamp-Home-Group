@@ -9,6 +9,7 @@ categories: []
 tags: []
 cover: { src: "/blog/5-biggest-things-to-remember-when-decluttering-in-the-new-year/cover.webp", width: 1200, height: 600, thumb: "/blog/5-biggest-things-to-remember-when-decluttering-in-the-new-year/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A new year always inspires us to have a fresh start. Maybe you're a homeowner who just wants to take advantage of that burst of energy and motivation to tackle clutter around your home. If your goal is to reset your space so you’re only surrounded by things that make you happy, decluttering is a powerful and transformative resolution that’s worth keeping.**
 

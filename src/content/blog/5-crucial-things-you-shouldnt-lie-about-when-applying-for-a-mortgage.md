@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-crucial-things-you-shouldnt-lie-about-when-applying-for-a-mortgage/cover.webp", width: 750, height: 1467, thumb: "/blog/5-crucial-things-you-shouldnt-lie-about-when-applying-for-a-mortgage/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When it comes to applying for a mortgage, remember that there's no such thing as a little “white lie.” Saying fibs that you think are harmless, as well as exaggerating, playing down, or failing to disclose certain information, can all jeopardize your chances of getting approved for a loan.**
 

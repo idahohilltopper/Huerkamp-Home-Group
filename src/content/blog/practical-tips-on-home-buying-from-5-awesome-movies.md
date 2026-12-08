@@ -9,6 +9,7 @@ categories: ["Buyer", "General"]
 tags: []
 cover: { src: "/blog/practical-tips-on-home-buying-from-5-awesome-movies/cover.webp", width: 800, height: 1114, thumb: "/blog/practical-tips-on-home-buying-from-5-awesome-movies/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Without a doubt, our favorite movies are the ones we can relate to in one way or another. And whether you're buying a home or starting your house search, it’s a good thing to know that there are movies you can definitely relate to. A lot of movies touch on real estate, even if they do so subtly or as a side plot.**
 

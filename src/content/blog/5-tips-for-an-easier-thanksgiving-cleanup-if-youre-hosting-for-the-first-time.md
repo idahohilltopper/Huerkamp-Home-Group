@@ -9,6 +9,7 @@ categories: ["General", "Homeowner"]
 tags: []
 cover: { src: "/blog/5-tips-for-an-easier-thanksgiving-cleanup-if-youre-hosting-for-the-first-time/cover.webp", width: 1200, height: 760, thumb: "/blog/5-tips-for-an-easier-thanksgiving-cleanup-if-youre-hosting-for-the-first-time/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Thanksgiving is easily anyone's favorite holiday of the year. With each bite of the glorious roast turkey, spoonfuls of delicious mashed potatoes, gravy, and cranberry sauce, and even a slice of pumpkin pie, we are transported closer to Christmas and the spirit of giving.** 
 

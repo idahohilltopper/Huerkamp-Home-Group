@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/8-home-buyer-practices-that-your-agent-wants-you-to-change/cover.webp", width: 800, height: 3474, thumb: "/blog/8-home-buyer-practices-that-your-agent-wants-you-to-change/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **In the process of finding a new home, your real estate agent should become your new best friend. For a few weeks or longer, you will probably talk to them more than anyone else you know!** 
 

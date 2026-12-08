@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-ultimate-renters-move-in-checklist/cover.webp", width: 800, height: 2393, thumb: "/blog/the-ultimate-renters-move-in-checklist/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Despite the many disadvantages of renting compared to buying one's own home, many are still choosing the former because of increasing home prices and high mortgage payment and taxes. In the 2016 American Community Survey of the Census Bureau, nearly 37 percent of U.S. households are now renter-occupied. Certainly, more U.S. households are now renting that at any point in 50 years, since 1965.**
 

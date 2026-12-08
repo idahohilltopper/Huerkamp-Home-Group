@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/an-expert-guide-on-buying-a-house-you-can-actually-afford/cover.webp", width: 800, height: 2408, thumb: "/blog/an-expert-guide-on-buying-a-house-you-can-actually-afford/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Purchasing your first home can be the largest financial decision of your life, but it can also be an exciting financial milestone. However, while a trusted realtor will offer you invaluable advice, you will still need to do a lot of work to have a good sense of a realistic budget. Only you can determine how much you can really afford, and the biggest mistake you can make will be to overlook some important details of your financial situation. Strive to be very careful, and let this list guide you towards making the right decisions.**
 

@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-things-you-save-when-you-hire-a-real-estate-agent-to-sell-your-home/cover.webp", width: 800, height: 1155, thumb: "/blog/5-things-you-save-when-you-hire-a-real-estate-agent-to-sell-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/5-things-you-save-when-you-hire-a-real-estate-agent-to-sell-your-home/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1155" /></figure>
 

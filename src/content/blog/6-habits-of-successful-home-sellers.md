@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/6-habits-of-successful-home-sellers/cover.webp", width: 1200, height: 760, thumb: "/blog/6-habits-of-successful-home-sellers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Selling a home can be a complex and stressful process. Even in the best market conditions, whether you're a seasoned pro or a first-time home seller, reset your expectations and adjust your sales strategy accordingly to get your home sold for the price and terms you want.** 
 

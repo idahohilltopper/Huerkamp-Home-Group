@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-reasons-why-a-30-year-mortgage-may-be-the-right-choice-for-you/cover.webp", width: 800, height: 889, thumb: "/blog/5-reasons-why-a-30-year-mortgage-may-be-the-right-choice-for-you/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're a home buyer deciding between getting a 15-year and a 30-year mortgage, there’s a great chance that you’ve already consulted with friends and family, and may even have done tons of research online.**  **You know that there are** [**pros and cons for each type of mortgage**](https://www.investopedia.com/articles/personal-finance/042015/comparison-30year-vs-15year-mortgage.asp)**, and that the 15-year mortgage is technically the cheaper alternative since you’ll be paying smaller interest rates. It’s true that there are a lot of practical reasons for choosing a 15-year loan, but you shouldn’t feel guilty for wanting to commit to 30 years of relatively small monthly payments instead. There’s a reason why** [**the 30-year mortgage remains the most popular financing option**](http://blog.ditech.com/blog/the-30-year-fixed-rate-mortgage-america-s-most-popular-for-a-reason) **among home buyers.** 
 

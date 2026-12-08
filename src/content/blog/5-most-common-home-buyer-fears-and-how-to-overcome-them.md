@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-most-common-home-buyer-fears-and-how-to-overcome-them/cover.webp", width: 800, height: 2509, thumb: "/blog/5-most-common-home-buyer-fears-and-how-to-overcome-them/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A home is possibly the largest purchase you'll ever make, and it’s normal to overthink even the smallest details in the process – especially if it’s your first time to invest in real estate. A lot of cash is at stake, and you want to make sure that you’re getting the best deal for every penny.**
 

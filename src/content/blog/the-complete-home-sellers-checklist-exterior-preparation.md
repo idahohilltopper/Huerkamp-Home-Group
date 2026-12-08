@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/the-complete-home-sellers-checklist-exterior-preparation/cover.webp", width: 800, height: 7486, thumb: "/blog/the-complete-home-sellers-checklist-exterior-preparation/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Before putting your house on the market, make sure that the exterior of your home has the best chance of passing the standards of even the most meticulous visitors.**
 

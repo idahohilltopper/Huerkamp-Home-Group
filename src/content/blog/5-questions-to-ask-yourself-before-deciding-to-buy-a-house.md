@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-questions-to-ask-yourself-before-deciding-to-buy-a-house/cover.webp", width: 1200, height: 600, thumb: "/blog/5-questions-to-ask-yourself-before-deciding-to-buy-a-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The moment you decide to become a first-time home buyer is a huge feat on its own. After all, buying a home is both a momentous financial and emotional commitment. And just like any critical decision, you need to be sure it's right for you, no matter what anybody else says.**
 

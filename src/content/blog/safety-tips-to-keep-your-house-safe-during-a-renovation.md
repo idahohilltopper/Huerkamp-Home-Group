@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/safety-tips-to-keep-your-house-safe-during-a-renovation/cover.webp", width: 1200, height: 600, thumb: "/blog/safety-tips-to-keep-your-house-safe-during-a-renovation/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you'll be working on small upgrades to simply refresh your space this summer, or diving into a major remodel before listing your home for sale, remember that preparation is key. It’s important to take a step back and plan before kicking off your long-planned renovation.** 
 

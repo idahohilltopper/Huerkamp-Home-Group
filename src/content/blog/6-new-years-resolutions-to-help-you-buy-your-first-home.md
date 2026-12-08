@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/6-new-years-resolutions-to-help-you-buy-your-first-home/cover.webp", width: 1200, height: 1592, thumb: "/blog/6-new-years-resolutions-to-help-you-buy-your-first-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **With the new year comes new milestones to reach. And if this year you'd want to go beyond the usual promises to focus on your health and wellness, read more, and finally achieve a grand dream like buying your first house, remember that preparation is key.** 
 

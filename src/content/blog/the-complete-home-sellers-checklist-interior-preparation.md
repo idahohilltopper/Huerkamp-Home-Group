@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/the-complete-home-sellers-checklist-interior-preparation/cover.webp", width: 800, height: 4500, thumb: "/blog/the-complete-home-sellers-checklist-interior-preparation/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Before putting your house on the market, make sure that every room inside your home has the best chance of passing the standards of even the most meticulous visitors.**
 

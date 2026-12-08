@@ -46,7 +46,7 @@ Online, [Maple Grove](/communities/maple-grove) looks perfect: new homes, wide s
 
 **The surprise:** much of the housing was built between the mid-1960s and early 1980s, some earlier. Electrical, plumbing, windows and roofs may be near the end of their life, and listing photos don't show that. Not every house has problems, but inspections sometimes turn up expensive updates.
 
-**Best for:** buyers comfortable evaluating older homes, with a strong inspection. (See [7 reasons not to skip the home inspection](/blog/2022/10/27/7-reasons-why-buyers-and-sellers-shouldnt-ditch-the-home-inspection).)
+**Best for:** buyers comfortable evaluating older homes, with a strong inspection. (See [7 reasons not to skip the home inspection](/buying/home-inspection-checklist).)
 
 ## 5. Woodbury: not a quality problem, a geography problem
 

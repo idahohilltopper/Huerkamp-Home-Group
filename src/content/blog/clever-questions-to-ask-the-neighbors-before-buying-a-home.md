@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/clever-questions-to-ask-the-neighbors-before-buying-a-home/cover.webp", width: 800, height: 699, thumb: "/blog/clever-questions-to-ask-the-neighbors-before-buying-a-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Your trusted real estate agent can basically tell you anything you need to know about the home you're planning to buy, especially if it’s information that may affect the home’s marketability.**
 

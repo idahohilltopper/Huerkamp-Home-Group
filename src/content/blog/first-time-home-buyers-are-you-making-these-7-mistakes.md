@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/first-time-home-buyers-are-you-making-these-7-mistakes/cover.webp", width: 1200, height: 1804, thumb: "/blog/first-time-home-buyers-are-you-making-these-7-mistakes/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's easy to fall in love with your dream house (and the idea of finally buying one), and we all know that when you're as enamored as you are pressured to take a big leap, your judgment could be clouded. Remember that stakes are high when you’re purchasing a house, so here’s a list of major mistakes you should avoid doing at all costs:**
 

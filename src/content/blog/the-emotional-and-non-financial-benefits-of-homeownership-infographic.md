@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-emotional-and-non-financial-benefits-of-homeownership-infographic/cover.webp", width: 1200, height: 4013, thumb: "/blog/the-emotional-and-non-financial-benefits-of-homeownership-infographic/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When you started your home buying journey, you might have only considered the financial perks that homeownership could give, including a more stable monthly housing costs and building equity.**
 

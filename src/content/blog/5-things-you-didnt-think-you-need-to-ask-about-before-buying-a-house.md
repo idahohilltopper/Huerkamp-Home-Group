@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-things-you-didnt-think-you-need-to-ask-about-before-buying-a-house/cover.webp", width: 1200, height: 760, thumb: "/blog/5-things-you-didnt-think-you-need-to-ask-about-before-buying-a-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Need to dig deeper into the home you're looking to buy? Asking the right questions — and not just the kind that randomly pops into your head — can help you get as much information as you need to put together a competitive offer. Likewise, you will be able to save time, money, and potential headaches if you hit all the necessary topics head-on. It’s part of your due diligence as a buyer, especially since this could be one of the biggest financial commitments you'll ever make.**
 

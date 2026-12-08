@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/first-time-home-buyers-be-prepared-for-closing-costs/cover.webp", width: 800, height: 3569, thumb: "/blog/first-time-home-buyers-be-prepared-for-closing-costs/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **First-time buyers may not be aware of the long list of fees under Closing Costs. Buying a house is a big investment and a tedious process, but we've got you covered on the details of these expenses – what they’re for, and how much they usually cost.  In this article, the closing costs are divided into three categories: Lender Fees, Insurance Fees, and Title Fees.**
 

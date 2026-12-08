@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/the-things-youll-love-and-hate-about-being-a-homeowner/cover.webp", width: 800, height: 1228, thumb: "/blog/the-things-youll-love-and-hate-about-being-a-homeowner/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/the-things-youll-love-and-hate-about-being-a-homeowner/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1228" /></figure>
 

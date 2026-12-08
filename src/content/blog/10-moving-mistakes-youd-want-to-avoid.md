@@ -9,6 +9,7 @@ categories: ["Homeowner", "Renter"]
 tags: []
 cover: { src: "/blog/10-moving-mistakes-youd-want-to-avoid/cover.webp", width: 1200, height: 1544, thumb: "/blog/10-moving-mistakes-youd-want-to-avoid/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Moving is complicated and stressful. There's more to it than buying several boxes, packing your stuff and relocating to your new home because, in reality, there are a lot of things that could go wrong. Here are some of the most common moving mistakes, and tips on how to avoid them through proper planning and allocating enough time towards the process.**
 

@@ -9,6 +9,7 @@ categories: []
 tags: []
 cover: { src: "/blog/5-questions-your-real-estate-agent-cannot-answer-and-why/cover.webp", width: 1200, height: 538, thumb: "/blog/5-questions-your-real-estate-agent-cannot-answer-and-why/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Buying a home, especially if it's your first one, is a truly remarkable feat. You’ve probably got a thousand things to consider and a million questions in mind. *Where am I gonna live? What type of house should I buy? Which neighborhood is the best for my lifestyle? How much should I put as a down payment? How much mortgage can I afford?* And the list goes on and on.** 
 

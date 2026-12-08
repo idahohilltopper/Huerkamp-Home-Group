@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/curb-appeal-tips-to-show-your-home-in-its-best-light-when-selling/cover.webp", width: 800, height: 2005, thumb: "/blog/curb-appeal-tips-to-show-your-home-in-its-best-light-when-selling/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When it comes to selling a home, first impressions make a huge difference. And sometimes, you only have one shot to convince a potential buyer to take a look at your home and step inside it. You want your property to have a “wow” factor to entice them to inquire further.**
 

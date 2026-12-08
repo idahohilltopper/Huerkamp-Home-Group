@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/from-renter-to-owner-8-important-reminders-before-making-the-transition/cover.webp", width: 800, height: 2347, thumb: "/blog/from-renter-to-owner-8-important-reminders-before-making-the-transition/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're renting now, you most probably dream of having your own house one day. In fact, you’re probably already looking into buying a property to your name right now. So aside from finding that perfect dream home, what else do you have to prepare for in buying your own place of residence? Here are 8 important reminders before making that renter-owner transition:**
 

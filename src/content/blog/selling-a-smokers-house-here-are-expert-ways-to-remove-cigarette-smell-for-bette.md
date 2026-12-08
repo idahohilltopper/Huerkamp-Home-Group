@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/selling-a-smokers-house-here-are-expert-ways-to-remove-cigarette-smell-for-bette/cover.webp", width: 1200, height: 2293, thumb: "/blog/selling-a-smokers-house-here-are-expert-ways-to-remove-cigarette-smell-for-bette/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Aside from a home's features and visual aspects, the odor is another critical consideration for many potential buyers. If you are a homeowner who frequently smokes cigarettes indoors or lives with a smoker, it is important to understand that tobacco odor lingers.** 
 

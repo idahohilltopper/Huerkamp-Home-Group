@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/homeowners-heres-your-maintenance-and-safety-checklist-for-may/cover.webp", width: 1200, height: 600, thumb: "/blog/homeowners-heres-your-maintenance-and-safety-checklist-for-may/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **After April showers come May, with weather too wonderful to be stuck inside, but just make sure not to spend too much of your time relaxing, but also keep up with your home maintenance and improvements that will prepare your home for the hotter months ahead. Of course, getting it ready for your summer barbecues and outdoor entertaining is also part of the deal.** 
 

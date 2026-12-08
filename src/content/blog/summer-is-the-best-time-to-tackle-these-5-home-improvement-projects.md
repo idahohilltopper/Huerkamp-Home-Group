@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/summer-is-the-best-time-to-tackle-these-5-home-improvement-projects/cover.webp", width: 1200, height: 1655, thumb: "/blog/summer-is-the-best-time-to-tackle-these-5-home-improvement-projects/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're a homeowner, aside from lounging by a swimming pool or throwing a few backyard barbecues, the warmer months are also the perfect time to tackle some improvement projects around your house and yard. The beautiful weather conditions give you ample time to assess, repair, and make upgrades that can help increase the overall value of your home, especially if you plan to sell your house anytime soon.**
 

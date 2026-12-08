@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/tips-for-moving-safely-to-a-new-home-during-the-coronavirus-pandemic/cover.webp", width: 1200, height: 2486, thumb: "/blog/tips-for-moving-safely-to-a-new-home-during-the-coronavirus-pandemic/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The COVID-19 pandemic has put a stop to many of our daily activities and routines. It has also forced us to practice our “new normal”, such as maintaining social distancing and following stay-at-home orders as much as possible. Many businesses have been affected, and the real estate industry is no exception. In some markets, home buying and selling activities may have declined, so in turn moving service providers are left with fewer people wanting to relocate.**
 

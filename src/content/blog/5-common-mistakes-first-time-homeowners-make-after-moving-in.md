@@ -9,6 +9,7 @@ categories: ["New Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/5-common-mistakes-first-time-homeowners-make-after-moving-in/cover.webp", width: 1200, height: 1771, thumb: "/blog/5-common-mistakes-first-time-homeowners-make-after-moving-in/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The euphoria that comes with purchasing and moving into your first home is unlike no other. You will soon be able to personalize your bedroom, cook in your dream kitchen, or create your version of a backyard oasis. But oftentimes, the excitement can get the better of you.** 
 

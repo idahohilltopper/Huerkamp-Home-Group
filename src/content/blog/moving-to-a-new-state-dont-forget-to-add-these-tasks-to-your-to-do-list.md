@@ -9,6 +9,7 @@ categories: ["Buyer", "New Homeowner"]
 tags: []
 cover: { src: "/blog/moving-to-a-new-state-dont-forget-to-add-these-tasks-to-your-to-do-list/cover.webp", width: 1200, height: 600, thumb: "/blog/moving-to-a-new-state-dont-forget-to-add-these-tasks-to-your-to-do-list/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **After the complexities of the home-buying journey, moving to your new home is no easy feat. But moving across state lines? It adds a new level of intricacy that can overwhelm you if you don't plan for everything in advance.** 
 

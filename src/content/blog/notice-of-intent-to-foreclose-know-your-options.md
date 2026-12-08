@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/notice-of-intent-to-foreclose-know-your-options/cover.webp", width: 800, height: 1233, thumb: "/blog/notice-of-intent-to-foreclose-know-your-options/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **As a homeowner, there's an *f*-word that is avoided as much as possible. Even though we don’t want to say it we have to talk about it. Why? Because like most problems, that’s how it’s handled. So say it with us, *foreclosure*.**
 

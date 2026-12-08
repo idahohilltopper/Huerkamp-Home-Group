@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/opportunities-and-risks-of-an-interest-only-mortgage-a-guide-for-home-buyers/cover.webp", width: 800, height: 1292, thumb: "/blog/opportunities-and-risks-of-an-interest-only-mortgage-a-guide-for-home-buyers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/opportunities-and-risks-of-an-interest-only-mortgage-a-guide-for-home-buyers/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1292" /></figure>
 

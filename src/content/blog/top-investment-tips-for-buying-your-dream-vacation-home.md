@@ -9,6 +9,7 @@ categories: ["Vacation Home", "Buyer"]
 tags: []
 cover: { src: "/blog/top-investment-tips-for-buying-your-dream-vacation-home/cover.webp", width: 800, height: 1730, thumb: "/blog/top-investment-tips-for-buying-your-dream-vacation-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/top-investment-tips-for-buying-your-dream-vacation-home/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1730" /></figure>
 

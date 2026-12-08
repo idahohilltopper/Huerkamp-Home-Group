@@ -9,6 +9,7 @@ categories: ["New Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/thrifty-ways-to-furnish-your-new-home-for-less/cover.webp", width: 750, height: 970, thumb: "/blog/thrifty-ways-to-furnish-your-new-home-for-less/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You've bought your first home—congratulations! It’s a huge milestone you finally accomplished after what could be years of saving up for the down payment. However, once you’ve moved into your new home, that’s when it hits you. Your house now requires far more furniture than the tiny apartment you rented. And the furniture is expensive.**
 

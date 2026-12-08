@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/6-little-but-meaningful-ways-to-be-a-good-neighbor/cover.webp", width: 1200, height: 600, thumb: "/blog/6-little-but-meaningful-ways-to-be-a-good-neighbor/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you want to have a good neighbor, you have to be a good neighbor first. And learning how to be a good neighbor is a skill that can be equally as impactful on you as it can on your neighborhood.** 
 

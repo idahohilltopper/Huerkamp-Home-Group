@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/how-to-factor-your-commute-time-in-your-home-buying-decision/cover.webp", width: 800, height: 2391, thumb: "/blog/how-to-factor-your-commute-time-in-your-home-buying-decision/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When looking for that perfect home, many factors should be put into consideration. There's price, accessibility, proximity to work and amenities, lower taxes, and others. However, if you’re working in an office, convenience and accessibility are two of the most critical factors you must consider before buying a home. During your home search, you should aim for that balance between a lower housing price and a shorter commute time — unless you’d want to waste countless hours in dreadful traffic every week that should rather be spent with your family or pursuing your hobbies.** 
 

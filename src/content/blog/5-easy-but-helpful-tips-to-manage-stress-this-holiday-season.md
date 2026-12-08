@@ -9,6 +9,7 @@ categories: ["General"]
 tags: []
 cover: { src: "/blog/5-easy-but-helpful-tips-to-manage-stress-this-holiday-season/cover.webp", width: 1080, height: 1080, thumb: "/blog/5-easy-but-helpful-tips-to-manage-stress-this-holiday-season/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're starting to feel the stress of the holidays, just know it’s normal since this season demands a lot for most of us. Thankfully, here are some practical strategies to keep stress under control and make it a truly enjoyable season.**
 

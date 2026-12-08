@@ -9,6 +9,7 @@ categories: ["Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/which-real-estate-documents-should-you-keep-after-closing/cover.webp", width: 800, height: 1039, thumb: "/blog/which-real-estate-documents-should-you-keep-after-closing/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When you purchase a home, you need to sign an enormous pile of mortgage and closing documents, where each document can total hundreds of pages or more. The huge dilemma: they will likely take up a huge part of your storage space, so you may not want to file all of it. However, you also don't want to throw out or destroy something crucial.**
 

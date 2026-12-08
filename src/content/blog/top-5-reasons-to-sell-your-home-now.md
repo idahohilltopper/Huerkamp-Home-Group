@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/top-5-reasons-to-sell-your-home-now/cover.webp", width: 800, height: 1203, thumb: "/blog/top-5-reasons-to-sell-your-home-now/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you have been wanting to sell your house for a while but just couldn't get into favorable conditions, 2018 is an opportune time to sell it. Here are the top 5 reasons why:**
 

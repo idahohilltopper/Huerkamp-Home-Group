@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/7-truths-you-should-never-say-to-buyers-when-selling-your-home/cover.webp", width: 800, height: 1294, thumb: "/blog/7-truths-you-should-never-say-to-buyers-when-selling-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When it comes to selling your home, it is your duty to disclose things that could be harmful to the future homeowners, such as the presence of asbestos or lead paint in the property, pest infestations, and even mold. However, there are certain facts that sellers should never slip to buyers, especially when it involves personal circumstances.**
 

@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/should-you-renovate-or-not-here-are-3-things-to-consider-before-selling-your-hou/cover.webp", width: 800, height: 1398, thumb: "/blog/should-you-renovate-or-not-here-are-3-things-to-consider-before-selling-your-hou/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When thinking about putting their property on the market, homeowners often need to ponder on this question: should they renovate or not before selling? Since it's every home seller’s goal to make sure they get the best price for their biggest investment, it’s important to determine whether you should undertake some remodeling projects or upgrades to make your home more appealing to a bigger pool of buyers.**
 

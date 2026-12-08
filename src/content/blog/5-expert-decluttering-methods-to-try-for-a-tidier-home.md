@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/5-expert-decluttering-methods-to-try-for-a-tidier-home/cover.webp", width: 1200, height: 760, thumb: "/blog/5-expert-decluttering-methods-to-try-for-a-tidier-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **For many, the start of the year is a wonderful opportunity to refresh their living spaces. Aside from cleaning your home, tidying and decluttering might also be at the top of your list.** 
 

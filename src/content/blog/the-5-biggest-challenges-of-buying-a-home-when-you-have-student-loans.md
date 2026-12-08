@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-5-biggest-challenges-of-buying-a-home-when-you-have-student-loans/cover.webp", width: 800, height: 2810, thumb: "/blog/the-5-biggest-challenges-of-buying-a-home-when-you-have-student-loans/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 What's the biggest barrier to purchasing a home that requires a mortgage? For millions of college graduates — both older and younger millennials — it isn’t their credit card debt. Rather, it’s their student loans that are preventing them from fulfilling their dream of homeownership.
 

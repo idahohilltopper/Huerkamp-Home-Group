@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/what-is-an-interest-only-loan-and-who-is-it-for/cover.webp", width: 800, height: 1165, thumb: "/blog/what-is-an-interest-only-loan-and-who-is-it-for/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Are you considering buying a house with an interest-only loan? We rounded up the 5 most common questions about this type of loan and came up with the best answers from the experts.**
 

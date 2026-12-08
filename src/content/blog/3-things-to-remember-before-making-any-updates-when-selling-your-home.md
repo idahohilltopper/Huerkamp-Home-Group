@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/3-things-to-remember-before-making-any-updates-when-selling-your-home/cover.webp", width: 1200, height: 1544, thumb: "/blog/3-things-to-remember-before-making-any-updates-when-selling-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're planning to sell your home, just thinking about the preparations you need for your property can easily become overwhelming. Because of this, many sellers tend to overspend on repairs and updates that won’t help sell their homes for more. They feel like they have to fix everything and over-improve, to the point of losing money if the return doesn’t match the investment.**
 

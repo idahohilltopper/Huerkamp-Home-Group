@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/beware-of-these-3-home-insurance-purchasing-mistakes/cover.webp", width: 800, height: 722, thumb: "/blog/beware-of-these-3-home-insurance-purchasing-mistakes/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A homeowner's insurance is a type of property insurance that covers a private residence and its’ assets when losses and damages occur. Once a house is insured, it is typically protected from four incidents:  interior damage, exterior damage, loss or damage of personal assets/belongings, and injury that arises while on the property.**
 

@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-ways-millennials-are-changing-the-real-estate-scene/cover.webp", width: 800, height: 3856, thumb: "/blog/5-ways-millennials-are-changing-the-real-estate-scene/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 ***Millennials.*** 
 

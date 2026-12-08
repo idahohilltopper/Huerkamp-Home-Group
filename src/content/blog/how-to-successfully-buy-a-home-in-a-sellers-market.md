@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/how-to-successfully-buy-a-home-in-a-sellers-market/cover.webp", width: 800, height: 1130, thumb: "/blog/how-to-successfully-buy-a-home-in-a-sellers-market/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Planning to buy a home while the market is tight? Don't dive in unprepared! Understand what makes up a seller’s market, and follow a plan to make your offer stand out.**
 

@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/questions-to-ask-before-hiring-a-contractor-for-your-home-improvement-project/cover.webp", width: 750, height: 995, thumb: "/blog/questions-to-ask-before-hiring-a-contractor-for-your-home-improvement-project/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Hiring a qualified and trustworthy contractor is one of the most crucial elements of a successful home remodeling project. But finding one isn't easy. Sure, you can ask for recommendations from friends and neighbors, even check online for reviews, but once you’ve put together a list of companies, where do you go from there?** 
 

@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/homeowners-make-sure-you-leave-these-repair-tasks-to-the-pros/cover.webp", width: 800, height: 1380, thumb: "/blog/homeowners-make-sure-you-leave-these-repair-tasks-to-the-pros/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **There are several reasons why homeowners choose to DIY various home repair projects. It might be due to budget limitations, to save money, or just to enjoy a good challenge and proudly build sweat equity.** 
 

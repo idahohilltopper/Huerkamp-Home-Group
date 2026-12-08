@@ -9,6 +9,7 @@ categories: ["Buyer", "Renter"]
 tags: []
 cover: { src: "/blog/7-signs-youre-ready-to-stop-renting-and-finally-buy-your-first-home/cover.webp", width: 800, height: 1925, thumb: "/blog/7-signs-youre-ready-to-stop-renting-and-finally-buy-your-first-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **While there's certainly a huge debate on renting vs buying a home, no one could argue that it’s a major decision for many people. Some say renting is like throwing money down the drain and you’re just paying off someone else’s mortgage. Others insist that there’s no way they could give up their flexibility and be tied up in one place.**
 

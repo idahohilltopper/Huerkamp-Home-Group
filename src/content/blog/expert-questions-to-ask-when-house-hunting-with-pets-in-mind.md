@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/expert-questions-to-ask-when-house-hunting-with-pets-in-mind/cover.webp", width: 1200, height: 1781, thumb: "/blog/expert-questions-to-ask-when-house-hunting-with-pets-in-mind/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Just how much do we love our pets? Several surveys showed how much pets are affecting the homebuying process. Pets influence many buyers on the types of homes and neighborhoods they search for, becoming the biggest reason their favorite humans decide to become homeowners.**
 

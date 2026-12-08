@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/9-refreshing-ways-to-decorate-your-home-with-plants/cover.webp", width: 800, height: 1030, thumb: "/blog/9-refreshing-ways-to-decorate-your-home-with-plants/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's a given: plants are perfect living accessories. Aside from their many health benefits, they make fantastic home decorations because they can add so much life and color to any room or space. Having house plants is also another way to appreciate your home more.**
 

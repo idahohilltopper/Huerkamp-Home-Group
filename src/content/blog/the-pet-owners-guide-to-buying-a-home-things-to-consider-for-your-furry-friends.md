@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-pet-owners-guide-to-buying-a-home-things-to-consider-for-your-furry-friends/cover.webp", width: 800, height: 2334, thumb: "/blog/the-pet-owners-guide-to-buying-a-home-things-to-consider-for-your-furry-friends/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you keep dogs, cats or other pets and regard them as family members, you're more likely to keep their needs in mind when purchasing a home. Some people even think of their pets as their “furever friends” or their “furbabies,” so their home buying preferences and decisions will be greatly influenced by them. After all, 68 percent of US households own a pet according to the *2017-2018 National Pet Owners Survey* conducted by the American Pet Products Association (APPA).**
 

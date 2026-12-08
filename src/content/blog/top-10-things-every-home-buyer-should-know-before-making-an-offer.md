@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/top-10-things-every-home-buyer-should-know-before-making-an-offer/cover.webp", width: 800, height: 2705, thumb: "/blog/top-10-things-every-home-buyer-should-know-before-making-an-offer/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You are finally done with house hunting, and you think you're ready to make an offer. What are the things you have to consider in settling on a price? Here are the top 10 things you should know to successfully close the deal with your offer.**
 

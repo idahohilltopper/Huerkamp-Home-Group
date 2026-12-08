@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-trends-you-should-consider-when-deciding-if-now-is-the-right-time-to-sell-your/cover.webp", width: 1000, height: 1059, thumb: "/blog/5-trends-you-should-consider-when-deciding-if-now-is-the-right-time-to-sell-your/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The pandemic has changed the world in so many ways. It affects the things we do, the way we interact with each other, and even the home buying decisions we make.**
 

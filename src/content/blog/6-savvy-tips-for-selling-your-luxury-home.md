@@ -9,6 +9,7 @@ categories: ["Seller", "Luxury Home"]
 tags: []
 cover: { src: "/blog/6-savvy-tips-for-selling-your-luxury-home/cover.webp", width: 800, height: 3523, thumb: "/blog/6-savvy-tips-for-selling-your-luxury-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Selling your luxury home means selling one of your most important investments. The task may be more difficult and daunting than selling a mid-priced home, especially since luxury home buyers have a specific taste for high-end homes that will greatly suit their lifestyle. That's why it is important to take the proper steps to ensure your luxury home is sold in a timely fashion and at its best market value.**
 

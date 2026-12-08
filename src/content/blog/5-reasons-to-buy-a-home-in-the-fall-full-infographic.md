@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-reasons-to-buy-a-home-in-the-fall-full-infographic/cover.webp", width: 1200, height: 600, thumb: "/blog/5-reasons-to-buy-a-home-in-the-fall-full-infographic/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's no secret that the spring and summer are the peak seasons for buying and selling real estate. If you’re relatively new to the housing market, you might be tempted just to get cozy this fall and wait for the market to peak again in spring. But why not break the mold and find your dream home this season? Here are five reasons why fall can be a great time for your house-hunting.**
 

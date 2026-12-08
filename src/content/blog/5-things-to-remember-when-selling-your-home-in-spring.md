@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-things-to-remember-when-selling-your-home-in-spring/cover.webp", width: 800, height: 1080, thumb: "/blog/5-things-to-remember-when-selling-your-home-in-spring/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **With spring right around the corner, many home buyers are coming out of hibernation and are getting ready to step into the market to find their perfect home. So if you've considered selling this spring, know that it’s a great time to move forward with those plans.**
 

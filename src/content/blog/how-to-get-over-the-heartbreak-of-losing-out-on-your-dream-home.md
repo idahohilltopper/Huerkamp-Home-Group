@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/how-to-get-over-the-heartbreak-of-losing-out-on-your-dream-home/cover.webp", width: 800, height: 1302, thumb: "/blog/how-to-get-over-the-heartbreak-of-losing-out-on-your-dream-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's already stolen a piece of your heart. You’ve spent countless hours thinking about it. You know it’s a huge commitment, nothing like you’ve ever had before, but you’re more than ready for it. You had such big dreams and imagined the two of you growing old together.**
 

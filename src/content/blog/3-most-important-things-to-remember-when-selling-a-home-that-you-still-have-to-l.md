@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/3-most-important-things-to-remember-when-selling-a-home-that-you-still-have-to-l/cover.webp", width: 800, height: 1124, thumb: "/blog/3-most-important-things-to-remember-when-selling-a-home-that-you-still-have-to-l/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **luxury of living elsewhere while selling the house they do have. It's pretty common for home sellers to have to deal with the challenge of selling the same home in which they still have to eat, sleep, and bathe in -- so it’s nothing to be embarrassed about. However, it can be quite a challenging feat, and it can cost you a lot if you don’t pull it off seamlessly.**
 

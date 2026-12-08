@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/what-is-an-accessory-dwelling-unit/cover.webp", width: 1200, height: 872, thumb: "/blog/what-is-an-accessory-dwelling-unit/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **They go by different names depending on the region: accessory apartment, in-law suite or in-law apartment, granny flat, second unit or secondary suite, and are also known as ohana units in Hawaii and casitas in the Southwest.**
 

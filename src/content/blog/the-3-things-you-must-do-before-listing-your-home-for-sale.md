@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/the-3-things-you-must-do-before-listing-your-home-for-sale/cover.webp", width: 800, height: 2384, thumb: "/blog/the-3-things-you-must-do-before-listing-your-home-for-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Planning to sell your home this year? You're probably feeling both anxious and excited about it. After all, it is where you’ve spent wonderful years building your family and your dreams, all of which bear unforgettable memories. But if you’ve already come up with the painful decision to list your house in the market, you need to set aside a couple of weekends to prepare it. Your main goal now is to make a good impression on potential buyers to increase your chances of receiving a solid offer and sell your home fast.**
 

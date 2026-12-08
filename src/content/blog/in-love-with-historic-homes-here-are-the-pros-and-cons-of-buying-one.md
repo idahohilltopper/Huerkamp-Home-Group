@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/in-love-with-historic-homes-here-are-the-pros-and-cons-of-buying-one/cover.webp", width: 800, height: 1167, thumb: "/blog/in-love-with-historic-homes-here-are-the-pros-and-cons-of-buying-one/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/in-love-with-historic-homes-here-are-the-pros-and-cons-of-buying-one/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1167" /></figure>
 

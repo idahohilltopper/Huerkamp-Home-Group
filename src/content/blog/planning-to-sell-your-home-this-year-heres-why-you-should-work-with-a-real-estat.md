@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/planning-to-sell-your-home-this-year-heres-why-you-should-work-with-a-real-estat/cover.webp", width: 1200, height: 1542, thumb: "/blog/planning-to-sell-your-home-this-year-heres-why-you-should-work-with-a-real-estat/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're thinking of selling your home this year, one of the many things you might be considering is whether or not you should hire a real estate agent. You think you know a few potential buyers, so you’re being tempted to try to sell your home yourself and just pocket the cash you would otherwise pay an agent. But at the end of the day, will it be worth it?**
 

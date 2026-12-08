@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-things-to-skip-renovating-before-listing-your-home-for-sale/cover.webp", width: 1000, height: 834, thumb: "/blog/5-things-to-skip-renovating-before-listing-your-home-for-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When you decide to put your home on the market, you want to put your best foot forward in preparing it to look its best for prospective buyers. Besides, the better your home shows, the more offers you'll likely get, right? Next, you make a to-do list of what things to fix and update around your home, only to realize that the list could go on forever. That's when you realize: *Do I have to do everything?***
 

@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/3-important-questions-you-must-ask-a-listing-agent-during-an-open-house/cover.webp", width: 768, height: 225, thumb: "/blog/3-important-questions-you-must-ask-a-listing-agent-during-an-open-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Open houses are a good opportunity for you to meet personally with the seller and their listing agent so take advantage of this moment to get the details that will help you decide if you will push through with making an offer or look elsewhere. Here's 3 questions you definitely need to ask as a prospective buyer:**
 

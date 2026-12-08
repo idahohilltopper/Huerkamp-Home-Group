@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-meaningful-ways-to-say-goodbye-to-a-home-you-loved/cover.webp", width: 1200, height: 760, thumb: "/blog/5-meaningful-ways-to-say-goodbye-to-a-home-you-loved/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The process of moving into a new house, even when you've done it a couple of times already, will always be stressful and difficult. It’s much more than relocating to a new place, especially when you have to leave a home you’ve lived in for years. It’s where you’ve made thousands of memories with your loved ones and shared countless meals and meaningful conversations with friends. Maybe this was your first home with your spouse or the house where you had your firstborn. If you’re moving to a different neighborhood or state, it might be even more difficult to part ways with the people you love and care about in your neighborhood.**
 

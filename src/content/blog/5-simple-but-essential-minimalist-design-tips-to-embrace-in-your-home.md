@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/5-simple-but-essential-minimalist-design-tips-to-embrace-in-your-home/cover.webp", width: 800, height: 1404, thumb: "/blog/5-simple-but-essential-minimalist-design-tips-to-embrace-in-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's halfway through the year, and you’re probably one of those homeowners who’d already forgotten about their New Year’s resolutions to keep their home more organized. Or you’re a new homeowner who has just packed and moved to a new place and realized you have way too much stuff even if you don’t want to admit it.** 
 

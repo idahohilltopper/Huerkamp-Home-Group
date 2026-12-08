@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/top-5-things-home-buyers-forget-to-check-during-home-viewing/cover.webp", width: 800, height: 1353, thumb: "/blog/top-5-things-home-buyers-forget-to-check-during-home-viewing/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The viewing is usually the most exciting part of looking for and purchasing a home. It is the biggest purchase anyone ever makes, and home sellers usually go above and beyond when staging their homes. Because of this, home buyers find it so easy to fall in love with a home that looks great at first sight. But if you really want to make sure that you're buying a home you won’t hate after all the staging is gone, you need to be aware of the things that aren’t easily assessed with a single look.**
 

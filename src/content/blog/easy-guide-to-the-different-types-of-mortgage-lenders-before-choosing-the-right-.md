@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/easy-guide-to-the-different-types-of-mortgage-lenders-before-choosing-the-right-/cover.webp", width: 800, height: 967, thumb: "/blog/easy-guide-to-the-different-types-of-mortgage-lenders-before-choosing-the-right-/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **We've helped you understand the roles of different real estate experts in previous posts. After securing everything needed for your dream home with your agent’s help, you’ll be needing a mortgage lender who will provide the mortgage loan that will be used to purchase the property.** 
 

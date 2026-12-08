@@ -9,6 +9,7 @@ categories: ["General"]
 tags: []
 cover: { src: "/blog/video-conference-backgrounds-you-can-use-on-your-next-virtual-meeting/cover.webp", width: 1200, height: 675, thumb: "/blog/video-conference-backgrounds-you-can-use-on-your-next-virtual-meeting/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Having a work from home option is a huge advantage during this pandemic, especially since stay-at-home or shelter-in-place orders are still being enforced. This is why video conferencing and online meetings among companies are now the new norm. If you're one of those who have such a set-up but feels like your home still needs some TLC and it’s not cut out for formal meetings, we’ve come up with a collection of modern homes and scenic locations you can use on your next Zoom meeting.**
 

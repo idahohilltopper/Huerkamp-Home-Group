@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/important-factors-that-affect-your-mortgage-application/cover.webp", width: 800, height: 966, thumb: "/blog/important-factors-that-affect-your-mortgage-application/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Want to know what lenders look at when they evaluate your loan application? It's a combination of things.**
 

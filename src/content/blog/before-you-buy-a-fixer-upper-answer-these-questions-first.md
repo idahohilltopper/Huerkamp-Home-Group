@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/before-you-buy-a-fixer-upper-answer-these-questions-first/cover.webp", width: 800, height: 1105, thumb: "/blog/before-you-buy-a-fixer-upper-answer-these-questions-first/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Just like buying a move-in ready home, a fixer-upper has its fair share of advantages and disadvantages. Buying a fixer-upper can be a great way to own a home you really love once you put some work into it, but it can also quickly swallow up your savings if you aren't prepared. Just remember to do a reality check before plunging into this bargain.** 
 

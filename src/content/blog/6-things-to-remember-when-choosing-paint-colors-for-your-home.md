@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/6-things-to-remember-when-choosing-paint-colors-for-your-home/cover.webp", width: 1200, height: 4482, thumb: "/blog/6-things-to-remember-when-choosing-paint-colors-for-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Putting on a fresh coat of paint is one of the simplest and cheapest ways to transform the look of a home. However, with the endless colors and shades to choose from, deciding on a paint color can be the most difficult part.** 
 

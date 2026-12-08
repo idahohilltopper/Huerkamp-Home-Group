@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/heres-your-fall-cleanup-checklist-to-prep-your-yard-for-winter/cover.webp", width: 1200, height: 600, thumb: "/blog/heres-your-fall-cleanup-checklist-to-prep-your-yard-for-winter/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Summer is almost over in most parts of the country. Soon, the leaves will turn all sorts of lovely colors and a cool breeze will fill the air. For homeowners, fall is also the time to do some crucial lawn and yard maintenance.** 
 

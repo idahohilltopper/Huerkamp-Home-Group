@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/5-easy-tips-and-tricks-to-make-your-kitchen-look-more-organized/cover.webp", width: 1200, height: 2301, thumb: "/blog/5-easy-tips-and-tricks-to-make-your-kitchen-look-more-organized/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **In this pandemic age, our ability to go out and eat at our favorite restaurants has been limited. This is why we're becoming more acquainted with our kitchens especially in the last few months. We’re cooking more and doing a lot more cleaning since almost everyone is staying at home.**
 

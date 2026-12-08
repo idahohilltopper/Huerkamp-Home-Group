@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/how-to-pull-off-a-long-distance-move-to-your-new-home/cover.webp", width: 800, height: 1407, thumb: "/blog/how-to-pull-off-a-long-distance-move-to-your-new-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Congratulations, you just purchased a new house and are now ready to move. The hassle of the home buying process is over, but the settling-in process is not quite done yet. While the hassle of moving your things can sometimes be unnoticeable because of all the excitement, it wouldn't hurt to do a few things that will help you save a lot of time, energy, and resources during the move.**
 

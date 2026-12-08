@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/5-good-reasons-why-you-should-know-the-value-of-your-property/cover.webp", width: 800, height: 1190, thumb: "/blog/5-good-reasons-why-you-should-know-the-value-of-your-property/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 ## *PART 1 of Everything You Need To Know About Your Home's Value series*
 

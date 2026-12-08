@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-tips-to-help-sell-your-home-in-the-fall/cover.webp", width: 1200, height: 823, thumb: "/blog/5-tips-to-help-sell-your-home-in-the-fall/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Sure, the spring season is the peak time to put a house on the market. But with the cooler weather, vibrant-colored trees and falling leaves, picking apples, carving pumpkins, and enjoying turkey dinners, there's plenty to look forward to when fall comes. One of them could be a successful home sale if you plan to put your home on the market this season.** 
 

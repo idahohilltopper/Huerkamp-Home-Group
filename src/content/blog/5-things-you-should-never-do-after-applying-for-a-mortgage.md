@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-things-you-should-never-do-after-applying-for-a-mortgage/cover.webp", width: 1200, height: 1718, thumb: "/blog/5-things-you-should-never-do-after-applying-for-a-mortgage/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Finally, after months of browsing at homes online and attending open houses and showings, you found the perfect home to buy. *Congratulations!* You've applied for a mortgage and now you can’t wait to settle and decorate. However, until you’ve closed on the house and have the keys in hand, you must stay vigilant with your finances and avoid making any big-time life changes.**
 

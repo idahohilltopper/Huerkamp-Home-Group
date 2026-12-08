@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/3-wonderful-reasons-why-the-holidays-are-a-good-time-to-sell-your-house/cover.webp", width: 1200, height: 3242, thumb: "/blog/3-wonderful-reasons-why-the-holidays-are-a-good-time-to-sell-your-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Should you sell your home during the holidays?**
 

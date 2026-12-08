@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-things-youll-love-and-hate-about-living-on-a-cul-de-sac/cover.webp", width: 1000, height: 1432, thumb: "/blog/the-things-youll-love-and-hate-about-living-on-a-cul-de-sac/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Once you've started your home buying journey, one term you might have come across during your home search is the type of street called “cul-de-sac.” If you didn’t know about this phrase before, one thing to note is that there are benefits as well as drawbacks to owning property on this type of street. Some buyers and homeowners may appreciate the attributes of a cul-de-sac, while others may find them frustrating.**
 

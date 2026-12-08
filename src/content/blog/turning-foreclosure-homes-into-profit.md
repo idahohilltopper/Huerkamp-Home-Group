@@ -9,6 +9,7 @@ categories: ["Buyer", "General"]
 tags: []
 cover: { src: "/blog/turning-foreclosure-homes-into-profit/cover.webp", width: 800, height: 1235, thumb: "/blog/turning-foreclosure-homes-into-profit/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Do you find yourself attending open houses or looking in the classified ads when you're thinking of upgrading to a new house? You might even have a real estate agent's number handy so you could have them show you new homes. But have you ever considered checking on foreclosure listings? Rather than paying the market price of a new home, you can opt to buy a foreclosure that just needs a little TLC. You might even get a good bargain on the house, ending up with a home that would be worth much more than what you paid for it.** 
 

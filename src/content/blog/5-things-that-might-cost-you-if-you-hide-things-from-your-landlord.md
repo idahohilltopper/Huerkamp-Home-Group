@@ -9,6 +9,7 @@ categories: ["Renter", "General"]
 tags: []
 cover: { src: "/blog/5-things-that-might-cost-you-if-you-hide-things-from-your-landlord/cover.webp", width: 800, height: 2845, thumb: "/blog/5-things-that-might-cost-you-if-you-hide-things-from-your-landlord/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **As a renter, there's nothing more valuable than maintaining a good relationship with your landlord or property manager. One way you can keep a positive connection is by being honest and upfront right from the start. However, one surefire way to form a negative relationship is to lie or hide things from them. And because you will usually be found out anyway, you’ll have to deal with the consequences of your actions sooner or later. This could make your life more stressful in the long run.** 
 

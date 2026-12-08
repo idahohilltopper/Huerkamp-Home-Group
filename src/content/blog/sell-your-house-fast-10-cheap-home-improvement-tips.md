@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/sell-your-house-fast-10-cheap-home-improvement-tips/cover.webp", width: 1200, height: 1790, thumb: "/blog/sell-your-house-fast-10-cheap-home-improvement-tips/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You might be dreading the idea of improving your home because it might cost you a fortune. Don't fret! This list will enlighten you that simple and easy measures which you can do yourself will make a big (and positive!) difference in your home. You can ask your agent how to stage your home best, but it won’t hurt to get a headstart on making your home as presentable as it may be – without having to spend thousands of dollars.**
 

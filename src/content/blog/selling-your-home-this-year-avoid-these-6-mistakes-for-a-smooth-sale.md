@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/selling-your-home-this-year-avoid-these-6-mistakes-for-a-smooth-sale/cover.webp", width: 800, height: 1758, thumb: "/blog/selling-your-home-this-year-avoid-these-6-mistakes-for-a-smooth-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Selling a home is no different from buying your first. It can be complicated, time-consuming, and emotionally challenging. There's no way you can just let go of your precious abode and easily trade your house keys for a sweet pile of money.**
 

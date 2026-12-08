@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/important-house-hunting-tips-that-will-minimize-your-stress-and-keep-you-sane/cover.webp", width: 800, height: 1218, thumb: "/blog/important-house-hunting-tips-that-will-minimize-your-stress-and-keep-you-sane/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **There's not an ounce of doubt that today’s home buyers know how to prepare for the house hunting process—especially in a market where competition is tight. Very seldom will you find a home buyer who isn’t pre-approved, and most savvy buyers are sure to have everything else sorted out financially.** 
 

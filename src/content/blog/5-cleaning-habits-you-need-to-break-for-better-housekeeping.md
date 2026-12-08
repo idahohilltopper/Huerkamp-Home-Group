@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/5-cleaning-habits-you-need-to-break-for-better-housekeeping/cover.webp", width: 800, height: 1058, thumb: "/blog/5-cleaning-habits-you-need-to-break-for-better-housekeeping/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Cleaning is tough, but it's something we need to do consistently to take care of our humble abode. Not to mention it’s a crucial task to keep our family and home safe in this pandemic age.**
 

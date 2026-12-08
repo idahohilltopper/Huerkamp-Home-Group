@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/finding-the-one-4-ways-house-hunting-is-like-dating/cover.webp", width: 1200, height: 2079, thumb: "/blog/finding-the-one-4-ways-house-hunting-is-like-dating/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's love at first sight. The one that made your heart skip a beat. Maybe it was the charmer, the one needing a little bit of work, or even the one that got away.** 
 

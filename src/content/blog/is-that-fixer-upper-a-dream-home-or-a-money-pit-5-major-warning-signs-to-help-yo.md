@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/is-that-fixer-upper-a-dream-home-or-a-money-pit-5-major-warning-signs-to-help-yo/cover.webp", width: 1200, height: 1631, thumb: "/blog/is-that-fixer-upper-a-dream-home-or-a-money-pit-5-major-warning-signs-to-help-yo/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **So, you have finally found your dream house after what could be weeks or months of searching. It is an old house that needs a little work — okay, maybe a lot of work — but its character and charm are exactly what you are dreaming of in a home.**
 

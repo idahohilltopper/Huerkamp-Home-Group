@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/home-improvements-and-repairs-that-add-the-most-value/cover.webp", width: 800, height: 1251, thumb: "/blog/home-improvements-and-repairs-that-add-the-most-value/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 ### ***Part 2 of Everything You Need To Know About Your Home's Value series***
 

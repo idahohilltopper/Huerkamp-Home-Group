@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/biggest-mortgage-mistakes-buyers-make/cover.webp", width: 800, height: 2843, thumb: "/blog/biggest-mortgage-mistakes-buyers-make/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The home buying process is an intricate maze full of both success stories and pitfalls. What's especially difficult is figuring out its financing part. When dealing with a mortgage, you couldn't be too complacent and not invest your time and negotiate properly for the best one that suits you. Moreover, making one mortgage mistake can be the difference between getting approved for your loan application or not.**
 

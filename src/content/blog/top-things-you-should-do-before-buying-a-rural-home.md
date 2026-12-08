@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/top-things-you-should-do-before-buying-a-rural-home/cover.webp", width: 800, height: 3268, thumb: "/blog/top-things-you-should-do-before-buying-a-rural-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're planning to move away from the city and live a more simple life in the country, take note that it does not come without its unique set of challenges. Here are a few tips to help you when you decide to buy a rural home.** 
 

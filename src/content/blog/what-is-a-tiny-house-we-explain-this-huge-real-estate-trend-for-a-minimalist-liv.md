@@ -9,6 +9,7 @@ categories: ["Buyer", "General"]
 tags: []
 cover: { src: "/blog/what-is-a-tiny-house-we-explain-this-huge-real-estate-trend-for-a-minimalist-liv/cover.webp", width: 1200, height: 1221, thumb: "/blog/what-is-a-tiny-house-we-explain-this-huge-real-estate-trend-for-a-minimalist-liv/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Tiny homes. We've seen them on the HGTV series and admired their cute and alluring interiors on Pinterest. But what exactly are these?**
 

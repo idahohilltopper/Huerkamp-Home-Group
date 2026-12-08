@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-risky-moves-homeowners-usually-make-when-selling-their-house/cover.webp", width: 1200, height: 1203, thumb: "/blog/5-risky-moves-homeowners-usually-make-when-selling-their-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Selling a home is a serious venture for any homeowner. The process could be both time-consuming and emotionally challenging, more so if you've never done it before. You’d get anxious just thinking about all the steps it takes to list and sell your home. Or be overwhelmed by the fact that you have to remove most of your personal belongings to make your home ready for showings. The process is unlike any other financial transaction in your lifetime, which is why it’s easier to make risky decisions that could sabotage your home sale.**
 

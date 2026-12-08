@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/how-to-make-the-most-of-using-your-401k-on-a-home/cover.webp", width: 800, height: 1259, thumb: "/blog/how-to-make-the-most-of-using-your-401k-on-a-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Raising the money for a down payment on a home could be the most challenging step towards homeownership. One way to get the amount you need is to borrow against your 401(k)--although there are numerous options you can consider depending on what's wise for you at the moment.**
 

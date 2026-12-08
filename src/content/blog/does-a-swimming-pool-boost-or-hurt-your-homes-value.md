@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/does-a-swimming-pool-boost-or-hurt-your-homes-value/cover.webp", width: 1200, height: 760, thumb: "/blog/does-a-swimming-pool-boost-or-hurt-your-homes-value/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **There's nothing more satisfying than lounging around the pool in your own home on a sweltering day, with a cocktail or a book in hand. The kids, meanwhile, are busy practicing their dives or just lolling about on pool floats.** 
 

@@ -9,6 +9,7 @@ categories: []
 tags: []
 cover: { src: "/blog/what-to-know-about-buying-or-selling-a-home-in-winter/cover.webp", width: 1200, height: 600, thumb: "/blog/what-to-know-about-buying-or-selling-a-home-in-winter/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **From December to February, the real estate market is at its slowest due to the holidays and the cold weather in many regions. But according to the** [**National Association of REALTORS®**](https://www.nar.realtor/blogs/economists-outlook/navigating-the-housing-market-a-seasonal-perspective)**, over 11,300 existing homes and 1,600 new homes are sold per day on average from December to February.** 
 

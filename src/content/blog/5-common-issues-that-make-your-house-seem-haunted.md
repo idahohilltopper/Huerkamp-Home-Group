@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/5-common-issues-that-make-your-house-seem-haunted/cover.webp", width: 1200, height: 760, thumb: "/blog/5-common-issues-that-make-your-house-seem-haunted/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Something is creaking on the topmost floor, and yet you all know that no one's there. Why did your door slam shut seemingly by itself? Could ghosts be causing your lights to flicker? You love your home, but it seems to be producing a variety of creepy and unexplainable noises. Sometimes, experiencing only one or two things is enough to suspect your house might be haunted.**
 

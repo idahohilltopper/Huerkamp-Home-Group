@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/stop-believing-these-6-common-pricing-myths-when-you-sell-your-home/cover.webp", width: 1200, height: 1799, thumb: "/blog/stop-believing-these-6-common-pricing-myths-when-you-sell-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When you put your home on the market, the one aspect that usually comes to mind is profit. Without a doubt, every seller's main goal is to sell their home for the best possible price. However, in an effort to get the best deal possible, many sellers fall prey to myths about home pricing that don’t reflect the current real estate market.**
 

@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/what-is-the-difference-between-short-sales-and-foreclosures/cover.webp", width: 1200, height: 1482, thumb: "/blog/what-is-the-difference-between-short-sales-and-foreclosures/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **For homeowners who fall behind on their mortgage payments, mainly due to a sudden financial crisis, such as unemployment and other income loss, unexpected debts, interest rate hikes, or economic downturn, among others — the two main options available are either a short sale or foreclosure.** 
 

@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/7-safety-tips-to-prevent-kitchen-fires-this-thanksgiving-holiday/cover.webp", width: 800, height: 1516, thumb: "/blog/7-safety-tips-to-prevent-kitchen-fires-this-thanksgiving-holiday/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **We may have been cooking more at home ever since the COVID-19 pandemic hit, but the days leading to the Thanksgiving holiday are when most of us will spend the entire day in the kitchen preparing and cooking everything—from the glorious turkey, to potatoes, pumpkin pies, and any other side dishes and desserts that's part of our traditional feast.**
 

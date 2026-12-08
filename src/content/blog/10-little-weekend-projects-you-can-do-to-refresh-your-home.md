@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/10-little-weekend-projects-you-can-do-to-refresh-your-home/cover.webp", width: 800, height: 844, thumb: "/blog/10-little-weekend-projects-you-can-do-to-refresh-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Spiff up every space in your home with these DIY projects you can do on a weekend to make your home look and feel its best, especially if you've been living in it for a while. These improvements may not cost a lot, but they’ll make a big difference in how your home looks and functions.**
 

@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-decisive-questions-to-ask-your-significant-other-before-buying-a-house-togethe/cover.webp", width: 1200, height: 600, thumb: "/blog/5-decisive-questions-to-ask-your-significant-other-before-buying-a-house-togethe/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **While it's a cliche that communication is key among successful couples, it couldn’t be any truer and more crucial if you’re planning to buy a house together. Not only are you going to make one of the most fulfilling purchases of your life—but you’re also going to experience the joy and hardships of homeownership with the person you love.**
 

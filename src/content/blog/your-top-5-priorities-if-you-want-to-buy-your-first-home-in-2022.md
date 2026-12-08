@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/your-top-5-priorities-if-you-want-to-buy-your-first-home-in-2022/cover.webp", width: 1200, height: 2388, thumb: "/blog/your-top-5-priorities-if-you-want-to-buy-your-first-home-in-2022/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're looking to make buying your first home your biggest goal this year, it’s crucial that you lay the groundwork as early as you can. And it’s important, especially in today’s competitive housing market.**
 

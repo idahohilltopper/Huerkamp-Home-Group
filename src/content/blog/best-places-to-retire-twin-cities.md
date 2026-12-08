@@ -41,7 +41,7 @@ The best resort-style 55+ communities feel like a cruise ship without the water:
 - **Hidden Pathways, [White Bear Lake](/communities/white-bear-lake).** A small maintenance-free condo community with the exterior handled and underground parking, a solid lock-and-leave option.
 - **Bartz Crossing, [Rosemount](/communities/rosemount).** A 55+ condo community with underground parking, where the monthly fee includes gas, heat, internet and cable.
 
-Always confirm the rules and fees before you buy. Our [HOA guide](/blog/2023/8/30/what-home-buyers-should-know-about-hoas) covers what to ask.
+Always confirm the rules and fees before you buy. Our [HOA guide](/buying/what-is-an-hoa) covers what to ask.
 
 ## Towns that make retirement easy on their own
 

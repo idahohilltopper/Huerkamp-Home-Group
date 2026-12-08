@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/understanding-the-roles-of-different-real-estate-experts/cover.webp", width: 800, height: 972, thumb: "/blog/understanding-the-roles-of-different-real-estate-experts/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **There are all sorts of questions that arise when you need to start seeking the help of a real estate professional, and one of the most common is: Who does what? The real estate industry is a complex system comprised of different key players, and the role of each person can sometimes be a little challenging to tell apart--which is why you should never feel embarrassed if you get a little confused!**  
   

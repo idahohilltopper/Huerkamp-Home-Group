@@ -9,6 +9,7 @@ categories: ["Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/the-rise-of-multigenerational-living-and-the-challenges-that-come-with-it/cover.webp", width: 800, height: 1054, thumb: "/blog/the-rise-of-multigenerational-living-and-the-challenges-that-come-with-it/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A multigenerational household is typically made up of aging parents, their adult children, and their teenage or young grandchildren. This setup has seen a steady rise in recent years, with over** [**64 million Americans**](http://www.pewresearch.org/fact-tank/2018/04/05/a-record-64-million-americans-live-in-multigenerational-households/) **living and sharing a multigenerational household, according to a 2018 Pew Research Center analysis of census data. It's a large-scale change that continues to alter the way people buy and build homes.**
 

@@ -9,6 +9,7 @@ categories: ["Buyer", "New Homeowner"]
 tags: []
 cover: { src: "/blog/heres-how-to-deal-with-things-sellers-leave-behind-in-your-new-home/cover.webp", width: 800, height: 1121, thumb: "/blog/heres-how-to-deal-with-things-sellers-leave-behind-in-your-new-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Once you've closed the deal and got the keys to your new home, the next exciting part is bringing your belongings with you so you can finally settle in. But rather than finding your new place in a spic and span state and enjoying the fresh start, you stumble across items that the sellers left behind. Unless the items have been part of the home purchasing negotiations, the general rule is that sellers are expected to take all of their belongings with them when they move out. But while it isn’t uncommon for previous homeowners to have forgotten a few items behind when they move, some leave with a house full of junk, which can be a nightmare to deal with.**
 

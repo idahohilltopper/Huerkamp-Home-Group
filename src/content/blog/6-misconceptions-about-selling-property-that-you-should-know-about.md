@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/6-misconceptions-about-selling-property-that-you-should-know-about/cover.webp", width: 800, height: 978, thumb: "/blog/6-misconceptions-about-selling-property-that-you-should-know-about/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/6-misconceptions-about-selling-property-that-you-should-know-about/1.webp" alt="" loading="lazy" decoding="async" width="800" height="978" /></figure>
 

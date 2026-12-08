@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/5-biggest-plumbing-mistakes-many-homeowners-are-guilty-of-making/cover.webp", width: 1200, height: 760, thumb: "/blog/5-biggest-plumbing-mistakes-many-homeowners-are-guilty-of-making/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You may not think much about it, but plumbing is an integral part of your home's systems. Plumbing issues such as dripping faucets, leaky pipes, running toilets, or frustratingly low water pressure do happen. Some of these may occur due to regular wear and tear. Unfortunately, some are downright results of poor plumbing practices and maintenance, which could lead to more serious issues including drainage problems and water damage, to name a few.** 
 

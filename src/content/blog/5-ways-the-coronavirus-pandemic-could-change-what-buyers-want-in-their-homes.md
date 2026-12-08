@@ -9,6 +9,7 @@ categories: ["Seller", "Buyer"]
 tags: []
 cover: { src: "/blog/5-ways-the-coronavirus-pandemic-could-change-what-buyers-want-in-their-homes/cover.webp", width: 1200, height: 1544, thumb: "/blog/5-ways-the-coronavirus-pandemic-could-change-what-buyers-want-in-their-homes/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **There's no doubt that our lives have been radically changed because of the COVID-19 pandemic. It has affected the way we do work, school, travel, how we socialize, and more. Moreover, being confined in our homes for more than a month has made us see it in a new light. We’re getting to know what features don’t work for us, and what will be beneficial for our families if we are ordered to stay at home for longer. After all, there’s nothing more important than having a safe shelter for our families.**
 

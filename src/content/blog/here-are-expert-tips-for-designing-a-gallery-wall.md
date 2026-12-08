@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/here-are-expert-tips-for-designing-a-gallery-wall/cover.webp", width: 945, height: 761, thumb: "/blog/here-are-expert-tips-for-designing-a-gallery-wall/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/here-are-expert-tips-for-designing-a-gallery-wall/1.webp" alt="" loading="lazy" decoding="async" width="800" height="962" /></figure>
 

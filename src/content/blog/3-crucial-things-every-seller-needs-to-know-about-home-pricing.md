@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/3-crucial-things-every-seller-needs-to-know-about-home-pricing/cover.webp", width: 800, height: 1094, thumb: "/blog/3-crucial-things-every-seller-needs-to-know-about-home-pricing/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/3-crucial-things-every-seller-needs-to-know-about-home-pricing/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1094" /></figure>
 

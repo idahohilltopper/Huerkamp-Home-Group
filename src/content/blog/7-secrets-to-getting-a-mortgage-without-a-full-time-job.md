@@ -9,6 +9,7 @@ categories: ["Buyer", "Freelancers"]
 tags: []
 cover: { src: "/blog/7-secrets-to-getting-a-mortgage-without-a-full-time-job/cover.webp", width: 800, height: 3983, thumb: "/blog/7-secrets-to-getting-a-mortgage-without-a-full-time-job/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Let's face it: there’s already a growing number of freelancers, contract workers, and gig economy workers in the U.S. It’s not surprising, given that many people now want to be their own boss or work from their own homes while sitting comfortably in their sofa.** 
 

@@ -9,6 +9,7 @@ categories: ["Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/whats-in-a-mortgage-breaking-down-the-components-of-a-mortgage-payment/cover.webp", width: 800, height: 3952, thumb: "/blog/whats-in-a-mortgage-breaking-down-the-components-of-a-mortgage-payment/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **In simplest terms, a** [**mortgage**](https://www.investopedia.com/personal-finance/understanding-mortgage-payment-structure/) **is a long-term loan designed to help borrowers purchase a house. It allows individuals to become homeowners without making a large down payment and thus, fulfilling The American Dream. Once you become a homeowner, a mortgage represents one of your life's biggest financial commitments. So it's important to understand the structure of your payments — what percentage goes to principal, interest, and taxes, and what you currently owe on your loan balance.**
 

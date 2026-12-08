@@ -9,6 +9,7 @@ categories: ["New Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/10-practical-tips-for-buying-second-hand-furniture-for-your-home/cover.webp", width: 1000, height: 3086, thumb: "/blog/10-practical-tips-for-buying-second-hand-furniture-for-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You just got the keys to your new home and can't wait to adorn your space with brand new furniture. That’s fantastic, especially if you already have specific items in mind or you’ve been eyeing a particular piece for such a long time. But if your budget is quite limited, especially after paying for closing and other costs associated with homeownership, buying everything brand new may not be the best option. Shopping for secondhand furniture is also a great way to furnish your home, and should be considered for a lot of reasons.**
 

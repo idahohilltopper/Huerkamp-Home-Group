@@ -9,6 +9,7 @@ categories: ["Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/the-biggest-financial-and-non-financial-benefits-of-owning-a-home/cover.webp", width: 800, height: 1066, thumb: "/blog/the-biggest-financial-and-non-financial-benefits-of-owning-a-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **In the midst of a global pandemic, our homes have become much more than a space that provides a roof over our heads. We've experienced sheltering in place for several months, so having a place we can call our own has become invaluable. For many, our homes have also turned into our workspaces and even schools for our children.**
 

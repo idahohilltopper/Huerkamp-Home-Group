@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/here-are-5-issues-that-could-delay-your-real-estate-closing/cover.webp", width: 1200, height: 600, thumb: "/blog/here-are-5-issues-that-could-delay-your-real-estate-closing/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you're the one buying or selling a home, the real estate closing is sure to be both exciting and daunting for you. Even though both parties agreed on a chosen date and might be pleased with the dollar amount on the table, there are still plenty of surprises that can be tricky to deal with.** 
 

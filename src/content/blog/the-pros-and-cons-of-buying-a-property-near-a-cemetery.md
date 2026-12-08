@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-pros-and-cons-of-buying-a-property-near-a-cemetery/cover.webp", width: 800, height: 1339, thumb: "/blog/the-pros-and-cons-of-buying-a-property-near-a-cemetery/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Would you mind buying a home near a cemetery? Or do you think it could be a “grave” mistake, especially if you're on the hunt for your first home?**
 

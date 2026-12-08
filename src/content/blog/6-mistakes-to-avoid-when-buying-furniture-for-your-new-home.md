@@ -9,6 +9,7 @@ categories: ["Homeowner", "New Homeowner"]
 tags: []
 cover: { src: "/blog/6-mistakes-to-avoid-when-buying-furniture-for-your-new-home/cover.webp", width: 800, height: 1290, thumb: "/blog/6-mistakes-to-avoid-when-buying-furniture-for-your-new-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Selecting and buying furniture for your beautiful abode, whether it be a sofa, dining table or any other piece, is no doubt fun and exciting. Especially if you're a first-time homeowner who finally has the liberty to choose whatever furniture you want to fill your private space with.**
 

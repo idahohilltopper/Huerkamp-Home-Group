@@ -9,6 +9,7 @@ categories: ["Buyer", "Parents"]
 tags: []
 cover: { src: "/blog/5-ways-to-involve-your-children-in-the-home-buying-process/cover.webp", width: 1200, height: 872, thumb: "/blog/5-ways-to-involve-your-children-in-the-home-buying-process/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Since purchasing a new home is a monumental decision, house-hunting can be a stressful and emotionally draining experience. Add kids to the situation, and it can get even more complicated. However, involving your children in the home-buying process can make it more meaningful. Moving into a new home is a major family milestone, after all, so kids shouldn't be left out.**
 

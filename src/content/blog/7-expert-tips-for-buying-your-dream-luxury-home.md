@@ -9,6 +9,7 @@ categories: ["Luxury Home", "Buyer"]
 tags: []
 cover: { src: "/blog/7-expert-tips-for-buying-your-dream-luxury-home/cover.webp", width: 800, height: 2138, thumb: "/blog/7-expert-tips-for-buying-your-dream-luxury-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Planning to buy your first luxury home? Best be prepared by following these seven expert tips!**
 

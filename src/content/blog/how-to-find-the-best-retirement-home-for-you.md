@@ -9,6 +9,7 @@ categories: ["Empty Nester", "Buyer"]
 tags: []
 cover: { src: "/blog/how-to-find-the-best-retirement-home-for-you/cover.webp", width: 800, height: 777, thumb: "/blog/how-to-find-the-best-retirement-home-for-you/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The process of looking for a home in your golden years could be a bit different from when you were looking for a home to build a family in. Now, you can focus on what will make YOU happy. Your children have found homes of their own, and you're now free to choose a new home to create new memories in.**
 

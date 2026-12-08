@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/the-best-communication-practices-between-home-sellers-and-listing-agents/cover.webp", width: 800, height: 1051, thumb: "/blog/the-best-communication-practices-between-home-sellers-and-listing-agents/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/the-best-communication-practices-between-home-sellers-and-listing-agents/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1051" /></figure>
 

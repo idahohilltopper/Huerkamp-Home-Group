@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/a-homeowners-guide-on-the-average-life-expectancy-of-major-appliances/cover.webp", width: 1200, height: 981, thumb: "/blog/a-homeowners-guide-on-the-average-life-expectancy-of-major-appliances/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Every homeowner is faced with a huge truth: their home's systems and appliances don’t last forever. Every major appliance has an average life expectancy, although it depends greatly on its usage and maintenance. And with many of us spending more time at home in recent years due to the pandemic, extra use may shorten their lifespan even more. Once their parts stop working, they’re bound to require some costly repairs and replacements, which could be agonizing to any homeowner.**
 

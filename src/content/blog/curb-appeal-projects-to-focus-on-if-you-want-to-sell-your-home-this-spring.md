@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/curb-appeal-projects-to-focus-on-if-you-want-to-sell-your-home-this-spring/cover.webp", width: 1200, height: 600, thumb: "/blog/curb-appeal-projects-to-focus-on-if-you-want-to-sell-your-home-this-spring/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **What is curb appeal?**
 

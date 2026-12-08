@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-home-renovations-that-appeal-to-millennial-buyers/cover.webp", width: 1200, height: 1316, thumb: "/blog/5-home-renovations-that-appeal-to-millennial-buyers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **More millennials are pursuing homeownership now than ever before, according to the 2019 Home Buyers and Sellers Generational Trends Report by the National Association of REALTORS®. They continue to be the largest generational group of buyers at 26 percent. Also, they now represent 42 percent of all new home loans and are showing interest in more affordable markets.**
 

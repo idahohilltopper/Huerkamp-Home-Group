@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/5-simple-ways-to-appreciate-your-home/cover.webp", width: 800, height: 1385, thumb: "/blog/5-simple-ways-to-appreciate-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's easier to wish for our home to be something different—to dream of perfect marble counter tops, a cozy front porch, or a pristine bathroom just like what we see on design magazines and *HGTV*. Because of these, we sometimes tend to fall out of love with our home, especially when we start to notice its little imperfections.**
 

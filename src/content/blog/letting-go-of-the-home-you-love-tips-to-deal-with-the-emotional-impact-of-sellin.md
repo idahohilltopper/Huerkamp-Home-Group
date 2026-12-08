@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/letting-go-of-the-home-you-love-tips-to-deal-with-the-emotional-impact-of-sellin/cover.webp", width: 800, height: 1101, thumb: "/blog/letting-go-of-the-home-you-love-tips-to-deal-with-the-emotional-impact-of-sellin/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Your home may be your biggest financial asset and investment, but once you decide to sell, everyone will agree that it's also more of an emotional journey. After all, you’re not just leaving a home that you loved—you’re ending a “love affair” with a place you’ve had for a long time and have lots of memories tied to it. It’s where you’ve raised your family; held countless Thanksgiving (or friendsgiving) dinners and parties, so it’s completely normal to be sad about moving.**
 

@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/dont-forget-to-ask-these-questions-during-a-virtual-home-tour/cover.webp", width: 800, height: 1229, thumb: "/blog/dont-forget-to-ask-these-questions-during-a-virtual-home-tour/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Open houses and home tours are quickly turning into virtual events as part of the “new normal” during this pandemic. If you need to buy a home soon yet still can't attend in-person showings due to state or city restrictions and social distancing, a virtual home tour is your best option.**
 

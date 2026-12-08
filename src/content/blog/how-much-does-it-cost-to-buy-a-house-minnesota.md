@@ -94,7 +94,7 @@ If I had to pick the five that catch buyers off guard most in Minnesota transact
 1. Prepaid items at closing  
 Insurance, taxes, escrow setup, and prepaid interest can add thousands depending on timing.
 2. Inspection add-ons  
-A [general home inspection](/blog/2025/10/24/biggest-home-inspection-red-flags-to-look-out-for-before-buying) is often just the start. Depending on the home, it can make sense to consider additional inspections.
+A [general home inspection](/buying/home-inspection-checklist) is often just the start. Depending on the home, it can make sense to consider additional inspections.
 3. Appraisal gaps (in certain pockets)  
 Even when the overall market is calmer, some neighborhoods and specific homes still sell fast.
 4. Title/closing items people don’t expect  
@@ -112,7 +112,7 @@ We’re seeing more situations where buyers have negotiating power compared to t
 
 This is a big part of our job. We’re not just trying to “win the house.” We’re trying to make sure the home is a good decision financially, and that you don’t end up cash-strapped on move-in day.
 
-## [**DOWN PAYMENT ASSISTANCE**](/blog/2025/2/12/guide-to-down-payment-assistance-programs)**: WHAT IT HELPS (AND WHAT IT DOESN’T)**
+## [**DOWN PAYMENT ASSISTANCE**](/down-payment-assistance-minnesota)**: WHAT IT HELPS (AND WHAT IT DOESN’T)**
 
 Down payment assistance can be a game changer for first-time buyers, but here’s the honest version:
 

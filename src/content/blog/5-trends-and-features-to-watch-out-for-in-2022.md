@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/5-trends-and-features-to-watch-out-for-in-2022/cover.webp", width: 1200, height: 1569, thumb: "/blog/5-trends-and-features-to-watch-out-for-in-2022/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The coronavirus pandemic turned the real estate market into a frenzied rollercoaster ride for both buyers and sellers. Especially because of the historically low mortgage rates coupled with the inventory shortage.**
 

@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-biggest-pros-and-cons-of-buying-a-house-near-a-highway-airport-and-other-lan/cover.webp", width: 1200, height: 538, thumb: "/blog/the-biggest-pros-and-cons-of-buying-a-house-near-a-highway-airport-and-other-lan/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're starting this year house-hunting for your ideal property, you might have heard about the “*location, location, location*” mantra that’s prominent in real estate. Here we’ve listed five locations that might make you think twice before living near them.** 
 

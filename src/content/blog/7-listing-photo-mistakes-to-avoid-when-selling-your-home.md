@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/7-listing-photo-mistakes-to-avoid-when-selling-your-home/cover.webp", width: 1200, height: 2046, thumb: "/blog/7-listing-photo-mistakes-to-avoid-when-selling-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A photograph can be worth more than a thousand words. This is especially true in real estate. You might have the most desirable house in the neighborhood, but if you do not take and post the right pictures, your home will not appeal to as many buyers.** 
 

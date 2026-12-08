@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/3-huge-signs-a-home-buyer-isnt-serious/cover.webp", width: 1000, height: 1607, thumb: "/blog/3-huge-signs-a-home-buyer-isnt-serious/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **How amazing it must be if all potential buyers who were gushing over your home during showings were just as enthusiastic about putting in a competitive offer. If that's the case, selling your property would be a breeze. But that’s far from reality, whatever housing market you are in.**
 

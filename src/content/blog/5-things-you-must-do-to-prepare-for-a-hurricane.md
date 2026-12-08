@@ -9,6 +9,7 @@ categories: ["General"]
 tags: []
 cover: { src: "/blog/5-things-you-must-do-to-prepare-for-a-hurricane/cover.webp", width: 1200, height: 2134, thumb: "/blog/5-things-you-must-do-to-prepare-for-a-hurricane/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/5-things-you-must-do-to-prepare-for-a-hurricane/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1422" /></figure>
 

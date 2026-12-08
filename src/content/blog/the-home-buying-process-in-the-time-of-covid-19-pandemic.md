@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-home-buying-process-in-the-time-of-covid-19-pandemic/cover.webp", width: 800, height: 4322, thumb: "/blog/the-home-buying-process-in-the-time-of-covid-19-pandemic/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The real estate industry is adapting quickly to the outbreak of coronavirus. Many real estate agents, brokerages, and even mortgage companies have shifted their business virtually. Different states and localities have employed various restrictions and revisions to real estate transactions in case they are allowed to continue. Above all, technology is making it possible for many people to continue their home buying journey even while following stay-at-home and social distancing orders.**
 

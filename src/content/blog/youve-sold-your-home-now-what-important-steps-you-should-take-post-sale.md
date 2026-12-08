@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/youve-sold-your-home-now-what-important-steps-you-should-take-post-sale/cover.webp", width: 1000, height: 1919, thumb: "/blog/youve-sold-your-home-now-what-important-steps-you-should-take-post-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Completing the sale of a home is a significant accomplishment for any homeowner. After what could be months of preparing, staging, home showings, and negotiating, it can feel like a significant weight is finally off your shoulders. It's finally time to move on and celebrate, right?** 
 

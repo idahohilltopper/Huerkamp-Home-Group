@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/rings-or-house-keys-crucial-things-couples-should-discuss-before-buying-a-home/cover.webp", width: 800, height: 1686, thumb: "/blog/rings-or-house-keys-crucial-things-couples-should-discuss-before-buying-a-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **They say buying a house together test a couple's relationship like no other. It’s undoubtedly true because many factors come into play when it comes to real estate, and little challenges can become difficult problems in a relationship later on. If you both share the same preferences, then it shouldn’t be too difficult. But if one is swooning over a sophisticated Victorian house which the other really hates, it can make the couple at odds with each other, which could result in a blame game that nobody will benefit from.** 
 

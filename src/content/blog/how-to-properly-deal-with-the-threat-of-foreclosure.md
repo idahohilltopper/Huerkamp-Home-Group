@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/how-to-properly-deal-with-the-threat-of-foreclosure/cover.webp", width: 800, height: 1098, thumb: "/blog/how-to-properly-deal-with-the-threat-of-foreclosure/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The prospect of losing your home to foreclosure can be heartbreaking, and dealing with it can be equally devastating for you and your family. After all, when the bank decides to foreclose on your home, your credit report may be permanently stained -- leaving your financial future scarily uncertain. On top of this, you will be challenged to find a new home and make necessary lifestyle adjustments.**
 

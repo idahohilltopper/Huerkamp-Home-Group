@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/9-smart-and-practical-new-years-resolutions-for-homeowners/cover.webp", width: 1200, height: 2990, thumb: "/blog/9-smart-and-practical-new-years-resolutions-for-homeowners/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Most New Year's resolutions are about self-improvement—learning a new skill or hobby, eating healthier, or hitting the gym. If you’re a homeowner, it’s a no-brainer that you also want to improve your home and keep it in its best shape. Your living space has a much bigger impact on your life than you might realize, so what better way to improve your life than by making your home more appealing and comfortable?**
 

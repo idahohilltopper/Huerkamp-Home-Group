@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/what-you-should-know-about-a-homes-hvac-system/cover.webp", width: 1200, height: 600, thumb: "/blog/what-you-should-know-about-a-homes-hvac-system/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Saying that shopping for a home can be overwhelming is an understatement. You must consider various factors, including location, neighborhood, layout, number of bedrooms and bathrooms, and even school districts. Not to mention that you need to evaluate essential features such as storage, amenities, or even finishes on the newly renovated kitchen.**
 

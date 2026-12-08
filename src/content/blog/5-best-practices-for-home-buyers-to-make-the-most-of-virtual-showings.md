@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-best-practices-for-home-buyers-to-make-the-most-of-virtual-showings/cover.webp", width: 1200, height: 1563, thumb: "/blog/5-best-practices-for-home-buyers-to-make-the-most-of-virtual-showings/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The real estate industry is slowly bouncing back in many states. However, many brokerages and offices continue to keep the business as contactless as possible. Likewise, buyers may still feel hesitant walking through a stranger's house, and sellers may be wary of allowing other people to enter their home especially if they haven’t yet moved out. This is why experts think virtual tours and showings will continue to be commonplace. In fact, it’s a trend that’s here to stay, even post-coronavirus pandemic.**
 

@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/questions-to-ask-before-making-an-offer-on-a-house/cover.webp", width: 1200, height: 760, thumb: "/blog/questions-to-ask-before-making-an-offer-on-a-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Throughout your home-buying journey, there's nothing more exhilarating than finding the home of your dreams. You can’t wait to try new tasty recipes in that spacious kitchen or relax in your cozy nook with a book in hand. Once you think you’ve found The One and the daydreaming is over, the next thrilling part is making an offer.** 
 

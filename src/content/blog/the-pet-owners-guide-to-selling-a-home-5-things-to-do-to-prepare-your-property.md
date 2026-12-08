@@ -9,6 +9,7 @@ categories: ["Seller", "Homeowner"]
 tags: []
 cover: { src: "/blog/the-pet-owners-guide-to-selling-a-home-5-things-to-do-to-prepare-your-property/cover.webp", width: 1200, height: 1916, thumb: "/blog/the-pet-owners-guide-to-selling-a-home-5-things-to-do-to-prepare-your-property/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **We love our pets, there's no doubt about it. They’re a part of our family, of our home. However, once you’ve put your house on the market, you need to understand that not all potential buyers would want to see your pets while they are touring your property. In fact, seeing your pets or any evidence of them can make them wince and possibly turn them away, even if they are pet lovers themselves.** 
 

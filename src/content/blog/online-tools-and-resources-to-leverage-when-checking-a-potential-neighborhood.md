@@ -9,6 +9,7 @@ categories: ["Buyer", "Renter"]
 tags: []
 cover: { src: "/blog/online-tools-and-resources-to-leverage-when-checking-a-potential-neighborhood/cover.webp", width: 800, height: 1056, thumb: "/blog/online-tools-and-resources-to-leverage-when-checking-a-potential-neighborhood/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Neighborhoods, like people, have unique sets of personalities and characteristics. Whether you're planning to buy a home or considering renting for the meantime, it’s important to figure out if the neighborhood you’re considering fits your lifestyle before you make your move.**
 

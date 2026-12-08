@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/top-5-situations-where-you-should-accept-the-first-offer-on-your-home/cover.webp", width: 800, height: 1221, thumb: "/blog/top-5-situations-where-you-should-accept-the-first-offer-on-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's natural for many sellers to be hesitant to accept the first offer they receive on their home. They may want to entertain multiple offers from interested buyers and could even be thinking about potential bidding wars.**
 

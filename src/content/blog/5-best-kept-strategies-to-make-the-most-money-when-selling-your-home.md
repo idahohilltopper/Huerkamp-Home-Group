@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-best-kept-strategies-to-make-the-most-money-when-selling-your-home/cover.webp", width: 800, height: 1064, thumb: "/blog/5-best-kept-strategies-to-make-the-most-money-when-selling-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Savvy home buyers and sellers often have the same goal: to get the best price possible for and out of their biggest investment. For many sellers specifically, it means selling their home for top dollar and within their predetermined time frame.**
 

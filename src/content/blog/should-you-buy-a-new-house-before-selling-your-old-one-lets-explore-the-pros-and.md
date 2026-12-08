@@ -9,6 +9,7 @@ categories: ["Seller", "Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/should-you-buy-a-new-house-before-selling-your-old-one-lets-explore-the-pros-and/cover.webp", width: 1200, height: 600, thumb: "/blog/should-you-buy-a-new-house-before-selling-your-old-one-lets-explore-the-pros-and/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **POV: You're a homeowner thinking about downsizing, upsizing, or relocating to a new area. Your biggest dilemma now? It’s probably this: whether to sell your current home before buying a new one, or buy first and then sell.**
 

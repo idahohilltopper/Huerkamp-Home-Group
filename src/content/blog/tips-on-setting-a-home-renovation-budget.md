@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/tips-on-setting-a-home-renovation-budget/cover.webp", width: 1200, height: 1674, thumb: "/blog/tips-on-setting-a-home-renovation-budget/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When a homeowner starts to consider a home renovation, it's easy to grow overwhelmed, because it seems like such a monumental task. Perhaps this comes from the notion that all makeovers have to big, bold, and new. Think shows like “Extreme Makeover” and “House Flippers”. Most think the only allowable ending to a renovation is that you walk into your new living room and start sobbing with joy beholding your stunning, beautiful new life.** 
 

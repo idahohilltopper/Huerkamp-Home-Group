@@ -9,6 +9,7 @@ categories: ["Seller", "Buyer"]
 tags: []
 cover: { src: "/blog/what-things-stay-in-the-house-and-what-should-go-with-you-after-a-home-sale/cover.webp", width: 1200, height: 1465, thumb: "/blog/what-things-stay-in-the-house-and-what-should-go-with-you-after-a-home-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **One thing that makes a real estate transaction so confusing is the issue of what stays with the house and become the new owner's, and what goes with the seller once they move out of the property. Oftentimes, sellers believe that if it’s something that they have installed in the home and spent money on, they can take it with them. Their views of what are fixtures and what can be considered as their personal belongings may be shrouded by their attachment to the home. Unfortunately, that’s just not how it works.** 
 

@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/7-potential-red-flags-to-watch-out-for-when-house-hunting/cover.webp", width: 800, height: 1273, thumb: "/blog/7-potential-red-flags-to-watch-out-for-when-house-hunting/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Buying a home is exciting and challenging. You'll get to see different properties, each with its own features and personalities. But purchasing a home is also a huge financial commitment—you can’t just get carried away due to excitement at the cost of overlooking important details of the home, which could lead to bigger and more expensive problems down the road.**
 

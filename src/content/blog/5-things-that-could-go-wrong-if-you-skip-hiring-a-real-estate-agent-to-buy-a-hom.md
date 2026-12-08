@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-things-that-could-go-wrong-if-you-skip-hiring-a-real-estate-agent-to-buy-a-hom/cover.webp", width: 800, height: 1205, thumb: "/blog/5-things-that-could-go-wrong-if-you-skip-hiring-a-real-estate-agent-to-buy-a-hom/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you are thinking about buying a house this year or even in the near future, one of the things you might have been asking yourself is whether you need to hire a real estate agent or not. After all, you know how to browse through online listings (which is something you might already love doing during your free time). It should be easy enough to find a property you like, contact the listing agent, and then go from there to get your dream home. So why bother using a realtor? What's the point?**
 

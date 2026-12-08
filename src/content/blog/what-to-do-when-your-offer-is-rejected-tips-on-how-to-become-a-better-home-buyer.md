@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/what-to-do-when-your-offer-is-rejected-tips-on-how-to-become-a-better-home-buyer/cover.webp", width: 800, height: 1236, thumb: "/blog/what-to-do-when-your-offer-is-rejected-tips-on-how-to-become-a-better-home-buyer/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 <figure class="post-figure"><img src="/blog/what-to-do-when-your-offer-is-rejected-tips-on-how-to-become-a-better-home-buyer/1.webp" alt="" loading="lazy" decoding="async" width="800" height="1236" /></figure>
 

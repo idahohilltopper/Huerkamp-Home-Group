@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/5-factors-to-consider-when-deciding-how-long-you-should-live-in-your-home-before/cover.webp", width: 800, height: 1059, thumb: "/blog/5-factors-to-consider-when-deciding-how-long-you-should-live-in-your-home-before/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you just got your house keys last week or you've lived in your home for almost 20 years, you could always sell your home whenever you want. However, experts strongly advise homeowners to follow the “five-year rule” — stay in the same home for at least five years before selling.** 
 

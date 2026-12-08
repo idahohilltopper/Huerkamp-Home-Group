@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/top-5-home-buying-tips-for-single-parents/cover.webp", width: 800, height: 895, thumb: "/blog/top-5-home-buying-tips-for-single-parents/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're a single parent, you may feel burdened with all the responsibilities on your plate, and you might think that with one income, it’s impossible for you and your family to have a house of your own. Well - it may be tough, but it’s definitely not impossible. There are several proactive ways for you to get the house you want for your family, so lighten up! Here’s a 5-step guide that can help you with that:**
 

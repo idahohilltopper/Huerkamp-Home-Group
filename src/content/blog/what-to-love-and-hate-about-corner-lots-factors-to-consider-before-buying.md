@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/what-to-love-and-hate-about-corner-lots-factors-to-consider-before-buying/cover.webp", width: 1200, height: 760, thumb: "/blog/what-to-love-and-hate-about-corner-lots-factors-to-consider-before-buying/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Whether you're house-hunting for your dream home or looking for a lot to build it, you might have come across a corner lot and been contemplating if it’s a good location.**
 

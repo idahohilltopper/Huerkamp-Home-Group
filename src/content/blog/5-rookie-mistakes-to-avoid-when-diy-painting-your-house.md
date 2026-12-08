@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/5-rookie-mistakes-to-avoid-when-diy-painting-your-house/cover.webp", width: 800, height: 1742, thumb: "/blog/5-rookie-mistakes-to-avoid-when-diy-painting-your-house/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Adding a fresh coat of paint is one of the cheapest and easiest ways to give your home the makeover it deserves. It breathes new life into your space, no matter if you're painting the interior or exterior of your home.**
 

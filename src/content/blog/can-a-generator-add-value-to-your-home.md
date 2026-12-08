@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/can-a-generator-add-value-to-your-home/cover.webp", width: 1200, height: 600, thumb: "/blog/can-a-generator-add-value-to-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The simple answer: *YES*.**
 

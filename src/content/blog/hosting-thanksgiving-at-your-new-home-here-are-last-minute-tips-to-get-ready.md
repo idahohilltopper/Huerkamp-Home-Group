@@ -9,6 +9,7 @@ categories: ["New Homeowner", "General"]
 tags: []
 cover: { src: "/blog/hosting-thanksgiving-at-your-new-home-here-are-last-minute-tips-to-get-ready/cover.webp", width: 1200, height: 1774, thumb: "/blog/hosting-thanksgiving-at-your-new-home-here-are-last-minute-tips-to-get-ready/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Owning and buying your first home is the perfect reason to host Thanksgiving dinner. And since it's next week, chances are you have already made a checklist and started getting ready for the long-awaited holiday. But if you haven’t or still need a few reminders to make your festivities even a little less overwhelming, we’ve rounded them up shortly but sweetly so you’ll have plenty of time to prepare not only your home but yourself so you can prioritize what really matters.**
 

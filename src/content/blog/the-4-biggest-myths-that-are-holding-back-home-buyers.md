@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/the-4-biggest-myths-that-are-holding-back-home-buyers/cover.webp", width: 800, height: 1173, thumb: "/blog/the-4-biggest-myths-that-are-holding-back-home-buyers/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 Buying a home for the first time can be confusing and intimidating. More so if many of the things you believe turn out to be myths that only hinder you from starting your home search or making an offer on a home. 
 

@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/how-to-deal-with-low-ball-offers-on-your-home/cover.webp", width: 768, height: 225, thumb: "/blog/how-to-deal-with-low-ball-offers-on-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You might have expected that your house would sell for exactly what you set the price for, and a buyer making an offer for much less could be pretty frustrating. So what exactly makes for a lowball offer? Typically its 25 percent or less below list. But with all things being unequal, what makes an offer a lowball may vary from market to market and price range to price range.**
 

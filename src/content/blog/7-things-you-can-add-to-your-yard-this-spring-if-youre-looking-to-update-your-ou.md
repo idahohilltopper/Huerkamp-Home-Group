@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/7-things-you-can-add-to-your-yard-this-spring-if-youre-looking-to-update-your-ou/cover.webp", width: 750, height: 1141, thumb: "/blog/7-things-you-can-add-to-your-yard-this-spring-if-youre-looking-to-update-your-ou/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **As the weather starts to warm up and the flowers begin to bloom, you might be itching to maximize your outdoor living space. Your backyard is an extension of your home and with the right additions, it can become a functional and relaxing oasis where you and your family can relax and enjoy the beautiful weather.** 
 

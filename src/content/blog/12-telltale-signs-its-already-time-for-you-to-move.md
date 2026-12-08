@@ -9,6 +9,7 @@ categories: ["General", "Buyer"]
 tags: []
 cover: { src: "/blog/12-telltale-signs-its-already-time-for-you-to-move/cover.webp", width: 800, height: 1490, thumb: "/blog/12-telltale-signs-its-already-time-for-you-to-move/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **According to the** [**U.S. Census Bureau**](https://www.census.gov/newsroom/press-releases/2016/cb16-189.html) **in 2016, more than 42 percent of people said they moved for a housing-related reason. Many of them either wanted a new home or a better apartment. Other reasons people cited for moving include family and employment-related reasons. “The decision to move can be personal and contextual. What causes one person to move might not be enough to convince another,” says David Ihrke, a survey statistician in the Journey-to-Work and Migration Statistics Branch.**
 

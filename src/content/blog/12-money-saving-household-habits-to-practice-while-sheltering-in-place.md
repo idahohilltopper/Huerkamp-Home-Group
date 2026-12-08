@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/12-money-saving-household-habits-to-practice-while-sheltering-in-place/cover.webp", width: 800, height: 2120, thumb: "/blog/12-money-saving-household-habits-to-practice-while-sheltering-in-place/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **This health crisis doesn't seem to have an end date yet, so aside from adjusting to our “new normal” (a.k.a. self-isolation and staying at home), we also have to prepare for an uncertain future. This is why we can never go wrong with building up extra cash or filling up our emergency fund.**
 

@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/7-tips-to-sell-a-good-house-from-a-challenging-location/cover.webp", width: 800, height: 705, thumb: "/blog/7-tips-to-sell-a-good-house-from-a-challenging-location/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When the house you're about to sell is in a location that's not entirely ideal – meaning it’s placed near main roads with heavy traffic or it’s susceptible to pollution due to proximity to factories or airports – it could negatively affect your market value. But keep in mind that all hope is not lost – here are a few ways you can sell your property.**
 

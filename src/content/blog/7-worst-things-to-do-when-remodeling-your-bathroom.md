@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/7-worst-things-to-do-when-remodeling-your-bathroom/cover.webp", width: 800, height: 3602, thumb: "/blog/7-worst-things-to-do-when-remodeling-your-bathroom/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Remodeling a bathroom is nothing like a piece of cake or a walk in the park because it's an essential part of the house that involves complicated plumbing. You have to make sure that the new fixtures you choose will not only fit the design but also the bathroom’s layout. You also need to measure out everything even if you’re only rearranging things and adding a few items. If you’re planning to sell your home, the bathroom may not be the first thing that potential home buyers will see but it’s a crucial element that can always make or break the sale.** 
 

@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/10-important-things-to-know-before-listing-your-house-for-sale/cover.webp", width: 800, height: 2869, thumb: "/blog/10-important-things-to-know-before-listing-your-house-for-sale/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Putting up your house for sale puts you in a place of responsibility as the owner, because of course; we all know that earning profit is not that easy. But rest assured that after this experience, you will have gained more skills, insights, and tricks!**
 

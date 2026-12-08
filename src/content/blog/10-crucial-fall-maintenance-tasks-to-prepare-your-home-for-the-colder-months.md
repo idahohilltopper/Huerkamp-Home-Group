@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/10-crucial-fall-maintenance-tasks-to-prepare-your-home-for-the-colder-months/cover.webp", width: 800, height: 1131, thumb: "/blog/10-crucial-fall-maintenance-tasks-to-prepare-your-home-for-the-colder-months/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **As you enjoy the smell and warmth of pumpkin-flavored drinks and candles, pulling up some cozy sweaters as the weather grows colder, it's also important to prepare your home for the winter or colder months to prevent any costly damage later on. Fall is the perfect time to take care of little fixes, repairs, and chores that will help keep your house in tip-top shape as the season changes.**
 

@@ -9,6 +9,7 @@ categories: []
 tags: []
 cover: { src: "/blog/5-things-you-can-start-doing-now-if-you-want-to-buy-your-first-home-in-2021/cover.webp", width: 800, height: 2480, thumb: "/blog/5-things-you-can-start-doing-now-if-you-want-to-buy-your-first-home-in-2021/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Buying a home is a ‘purchase of a lifetime.' It’s a major financial step that requires a lot of planning and preparation. If 2021 is the year you’ll put an end to your rental days and find your dream home, here are things you can realistically start doing now to finally become a homeowner within next year.**
 

@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/upgrades-that-will-not-increase-the-value-of-your-home/cover.webp", width: 800, height: 1937, thumb: "/blog/upgrades-that-will-not-increase-the-value-of-your-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 ### ***Part 3 of Everything You Need To Know About Your Home's Value series***
 

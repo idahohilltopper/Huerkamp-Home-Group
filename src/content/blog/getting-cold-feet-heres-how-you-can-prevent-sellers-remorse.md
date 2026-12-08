@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/getting-cold-feet-heres-how-you-can-prevent-sellers-remorse/cover.webp", width: 800, height: 1401, thumb: "/blog/getting-cold-feet-heres-how-you-can-prevent-sellers-remorse/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Buyer's remorse (the feeling of regret after making a huge purchase) is a common sentiment that a lot of people understand and sympathize with, given that the average person makes huge purchases more often than he/she gets to sell anything of substantial value.**
 

@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/factors-to-consider-in-creating-a-home-maintenance-budget/cover.webp", width: 800, height: 904, thumb: "/blog/factors-to-consider-in-creating-a-home-maintenance-budget/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Owning your home is one of your greatest achievements. It feels great and fulfilling—until you've got a leaky faucet. Or the paint all over your walls is peeling. Or the gutters are clogged.**
 

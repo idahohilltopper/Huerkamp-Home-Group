@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/5-ways-to-upgrade-your-outdoor-living-space/cover.webp", width: 800, height: 1030, thumb: "/blog/5-ways-to-upgrade-your-outdoor-living-space/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Now that we're spending more time inside to comply with stay-at-home orders and even lockdowns in some areas, here are some ideas for you to improve your outdoor space so you can soak up a lil’ bit more sunshine or simply enjoy the nightlife just outside your front door.**
 

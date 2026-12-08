@@ -9,6 +9,7 @@ categories: ["Buyer", "General"]
 tags: []
 cover: { src: "/blog/6-bizarre-real-estate-laws-across-the-us/cover.webp", width: 800, height: 1293, thumb: "/blog/6-bizarre-real-estate-laws-across-the-us/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **When it comes to laws in the United States, every state is different, especially when it comes to real estate and property management. But there are also real estate laws that are nothing short of bizarre or just downright weird and humorous. If you're looking to move to any of these cities or states, this might help you know some fun facts and trivia about your potential new neighborhood.**
 

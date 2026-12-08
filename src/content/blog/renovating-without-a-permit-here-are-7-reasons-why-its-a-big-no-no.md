@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/renovating-without-a-permit-here-are-7-reasons-why-its-a-big-no-no/cover.webp", width: 1200, height: 1412, thumb: "/blog/renovating-without-a-permit-here-are-7-reasons-why-its-a-big-no-no/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A home renovation is a great way to add value and satisfaction to your beloved abode. After all, who doesn't love stepping into a new room, a finished basement, or a renovated bathroom?**
 

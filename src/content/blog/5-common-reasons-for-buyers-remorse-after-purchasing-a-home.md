@@ -9,6 +9,7 @@ categories: ["Buyer", "Homeowner"]
 tags: []
 cover: { src: "/blog/5-common-reasons-for-buyers-remorse-after-purchasing-a-home/cover.webp", width: 1200, height: 600, thumb: "/blog/5-common-reasons-for-buyers-remorse-after-purchasing-a-home/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **What is home buyer's remorse?**
 

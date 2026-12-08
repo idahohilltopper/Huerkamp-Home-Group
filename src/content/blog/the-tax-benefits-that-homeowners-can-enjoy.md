@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/the-tax-benefits-that-homeowners-can-enjoy/cover.webp", width: 1200, height: 5801, thumb: "/blog/the-tax-benefits-that-homeowners-can-enjoy/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Is this your first year filing your taxes as a homeowner? If yes, then you're in for some sweet treats. There are certain deductions you are entitled to and can take advantage of to lower your tax bill. Some of these tax breaks can be a one-time deduction or recurring on the life of your mortgage.** 
 

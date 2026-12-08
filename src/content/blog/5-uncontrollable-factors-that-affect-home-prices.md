@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/5-uncontrollable-factors-that-affect-home-prices/cover.webp", width: 800, height: 2793, thumb: "/blog/5-uncontrollable-factors-that-affect-home-prices/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Since the housing crash in the late 2000's, the real estate market in the United States has regained its composure, which paved the way for low-interest rates and limited housing inventory. This may look ideal for sellers but a burden to homebuyers (and even renters!) because they have to face increasing housing prices, long searching periods, and bidding wars as they enter the increasingly competitive market.** 
 

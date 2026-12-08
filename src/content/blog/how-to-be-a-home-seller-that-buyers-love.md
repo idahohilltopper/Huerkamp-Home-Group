@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/how-to-be-a-home-seller-that-buyers-love/cover.webp", width: 800, height: 1118, thumb: "/blog/how-to-be-a-home-seller-that-buyers-love/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **You may think that your house is the only thing that needs to be in its best shape during the selling period. But the truth is, how you are as a seller holds an equal amount of importance to your potential buyer. They may like the house, but if they don't like who’s selling it, they probably won’t push through with the purchase.**
 

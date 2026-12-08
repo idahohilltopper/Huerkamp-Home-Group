@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/the-annual-home-maintenance-checklist-a-guide-for-new-homeowners/cover.webp", width: 800, height: 978, thumb: "/blog/the-annual-home-maintenance-checklist-a-guide-for-new-homeowners/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Keeping up with home maintenance tasks can be daunting, especially for new homeowners. It may be hard to accept the fact that sometimes you have to cancel a weekend brunch so you can clean out the gutters and mow the lawn.** 
 

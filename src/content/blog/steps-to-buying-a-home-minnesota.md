@@ -43,4 +43,4 @@ Closings usually happen at a **title company**. The title companies we work with
 
 ## There's more to each step
 
-This is a simplified version; there's a lot more to each step. That's why we encourage every buyer to sit down with a real estate professional first. Whether you're buying next month or in three years, [set up a call with our team](/contact) or start with our [buyer's guide](/buy). Also see the [first-time buyer checklist](/blog/2022/10/27/first-time-homebuyer-heres-a-5-step-checklist-before-starting-your-search).
+This is a simplified version; there's a lot more to each step. That's why we encourage every buyer to sit down with a real estate professional first. Whether you're buying next month or in three years, [set up a call with our team](/contact) or start with our [buyer's guide](/buy). Also see the [first-time buyer checklist](/first-time-home-buyer-minnesota).

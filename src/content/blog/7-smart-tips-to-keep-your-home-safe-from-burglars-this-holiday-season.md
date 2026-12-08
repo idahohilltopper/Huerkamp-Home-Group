@@ -9,6 +9,7 @@ categories: ["Homeowner", "General"]
 tags: []
 cover: { src: "/blog/7-smart-tips-to-keep-your-home-safe-from-burglars-this-holiday-season/cover.webp", width: 1200, height: 1813, thumb: "/blog/7-smart-tips-to-keep-your-home-safe-from-burglars-this-holiday-season/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **It's the season of gifts, food, decorations, a lot of festivities, and of course- burglaries. Wait, what? Unfortunately, it’s the less cheerful reality of the holiday season. According to the FBI, 18 percent of home burglaries happen in December, and police only solve 13 percent of them. And if you’re going away on a holiday vacation, the last thing you’d want is to find that your place has been ransacked, with your valuable items missing.**
 

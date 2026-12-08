@@ -9,6 +9,7 @@ categories: ["Seller"]
 tags: []
 cover: { src: "/blog/home-sellers-check-this-easy-guide-to-boost-your-homes-curb-appeal/cover.webp", width: 800, height: 1034, thumb: "/blog/home-sellers-check-this-easy-guide-to-boost-your-homes-curb-appeal/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Like moths attracted to flames, potential buyers can get riveted to a home with an excellent curb appeal. Buyers who will be drawn to your home's appearance will definitely want to discover more of what lies behind your front door. Fortunately, maximizing your home’s curb appeal doesn’t necessarily mean spending thousands of dollars on big improvements and upgrades. The trick is in knowing what you should address and focus on giving buyers a visual sense of your home.**
 

@@ -9,6 +9,7 @@ categories: ["Homeowner", "Buyer"]
 tags: []
 cover: { src: "/blog/halted-your-home-buying-due-to-the-pandemic-use-this-time-to-finalize-your-wishl/cover.webp", width: 1200, height: 1829, thumb: "/blog/halted-your-home-buying-due-to-the-pandemic-use-this-time-to-finalize-your-wishl/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **If you're one of those who planned to buy your “dream home” early this year but decided to put it off for now due to various reasons related to the coronavirus pandemic, chances are, you’re still checking homes online.**
 

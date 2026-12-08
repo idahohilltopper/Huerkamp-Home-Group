@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/10-tips-on-how-to-be-the-perfect-home-buyer/cover.webp", width: 800, height: 1017, thumb: "/blog/10-tips-on-how-to-be-the-perfect-home-buyer/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Choosing the right home is much like finding the best candidate for a job opening. You're the boss and the house is your potential new employee. But more than only seeing a new face in the office 8-9 hours a day, 5 times a week, you’d be living with (or in it) for up to 24 hours a day!**
 

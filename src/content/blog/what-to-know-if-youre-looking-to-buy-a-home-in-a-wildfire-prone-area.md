@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/what-to-know-if-youre-looking-to-buy-a-home-in-a-wildfire-prone-area/cover.webp", width: 1200, height: 1647, thumb: "/blog/what-to-know-if-youre-looking-to-buy-a-home-in-a-wildfire-prone-area/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **A recent** [**report**](https://www.unep.org/resources/report/spreading-wildfire-rising-threat-extraordinary-landscape-fires) **by the United Nations Environment Programme (UNEP) and GRID-Arendal finds that wildfires are becoming more intense and more frequent, with recent years seeing record-breaking wildfire seasons due to climate change and land use change. An estimated 4.5 million homes in the U.S. are in places with high or extremely high wildfire risk. And according to data from a nonprofit research group in New York called First Street Foundation, half of all addresses in the lower 48 states face some degree of wildfire risk.** 
 

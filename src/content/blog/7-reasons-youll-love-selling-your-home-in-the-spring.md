@@ -9,6 +9,7 @@ categories: ["Seller", "Buyer"]
 tags: []
 cover: { src: "/blog/7-reasons-youll-love-selling-your-home-in-the-spring/cover.webp", width: 1200, height: 4118, thumb: "/blog/7-reasons-youll-love-selling-your-home-in-the-spring/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 Ah, *spring*! When the trees blossom, the lovely tulips and daffodils bloom, and everyone's mood brightens. But aside from our daily dose of sunshine during spring, we also see the high season for real estate. As the temperature rises, the housing market starts to heat up.  Even in areas where the weather is great all year long, spring remains the most active time for house buyers and sellers alike. 
 

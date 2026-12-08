@@ -9,6 +9,7 @@ categories: ["General", "New Homeowner"]
 tags: []
 cover: { src: "/blog/10-thoughtful-and-heartwarming-gift-ideas-for-first-time-homeowners/cover.webp", width: 800, height: 1055, thumb: "/blog/10-thoughtful-and-heartwarming-gift-ideas-for-first-time-homeowners/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The spring real estate market is already here. Despite the strong competition, it's a great time for home buyers to score their dream home because of high market inventory. And soon, there will be fresh batches of buyers who have just finished closing and will soon be moving.** 
 

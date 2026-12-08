@@ -9,6 +9,7 @@ categories: ["Buyer"]
 tags: []
 cover: { src: "/blog/pros-and-cons-of-buying-a-home-near-a-school/cover.webp", width: 1200, height: 760, thumb: "/blog/pros-and-cons-of-buying-a-home-near-a-school/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **During house-hunting, it isn't just the house itself that you have to consider. The property’s location still plays an important role, especially its surrounding areas and the neighborhood. A home’s proximity to a school will likely be one of the many factors you consider, whether or not you have children.** 
 

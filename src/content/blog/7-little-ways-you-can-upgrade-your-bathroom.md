@@ -9,6 +9,7 @@ categories: ["Homeowner", "Seller"]
 tags: []
 cover: { src: "/blog/7-little-ways-you-can-upgrade-your-bathroom/cover.webp", width: 1200, height: 760, thumb: "/blog/7-little-ways-you-can-upgrade-your-bathroom/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Renovations can be expensive, even for a small utilitarian space such as a bathroom. But it's one of the most personal and private areas of our home, so, at some point in our lives, we’ve probably planned on turning it into a lavish space where we can have a relaxing self-care routine. If you’re someone who can’t commit to a full bathroom makeover for whatever reason—budget, time, or physical restrictions—this might seem like bad news.**
 

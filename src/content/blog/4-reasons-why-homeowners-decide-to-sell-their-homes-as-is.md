@@ -9,6 +9,7 @@ categories: ["Buyer", "Seller"]
 tags: []
 cover: { src: "/blog/4-reasons-why-homeowners-decide-to-sell-their-homes-as-is/cover.webp", width: 1200, height: 1470, thumb: "/blog/4-reasons-why-homeowners-decide-to-sell-their-homes-as-is/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **For starters, what exactly is “as is home”?**
 

@@ -9,6 +9,7 @@ categories: ["General", "Seller", "Homeowner"]
 tags: []
 cover: { src: "/blog/do-you-believe-these-real-estate-superstitions/cover.webp", width: 1200, height: 1635, thumb: "/blog/do-you-believe-these-real-estate-superstitions/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **The home buying and selling journey is a massive undertaking for anyone. It takes plenty of time, expertise, negotiation, patience, and sometimes, even a little bit of luck. And as far as luck goes, many follow these superstitions still, even when it comes to real estate. And since it's the season of holidays and festivities, we thought we’d touch on a lighter but equally interesting topic around the subject.**
 

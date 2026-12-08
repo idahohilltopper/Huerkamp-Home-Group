@@ -9,6 +9,7 @@ categories: ["Homeowner"]
 tags: []
 cover: { src: "/blog/budget-friendly-home-improvement-projects-perfect-to-tackle-this-fall/cover.webp", width: 1200, height: 600, thumb: "/blog/budget-friendly-home-improvement-projects-perfect-to-tackle-this-fall/cover-640.webp" }
 importedFrom: squarespace
+noindex: true
 ---
 **Crisp air. Cooler weather. Foliage slowly but beautifully changes from green to vibrant reds, oranges, and yellows. What is there not to love about fall?**
 

@@ -81,7 +81,7 @@ That money piece matters more than it sounds. An HOA can foreclose on a home ove
 - For new communities created on or after January 1, 2027, cities **can't require a developer to create an HOA** to get a project approved (unless the developer asks for one). If you're shopping new construction, ask about this.
 - Your HOA can't stop you from **parking a work vehicle in your own driveway**. Plumbers, electricians, contractors and landscapers: this one's yours.
 
-Thinking of buying in an HOA? Read [what home buyers should know about HOAs](/blog/2023/8/30/what-home-buyers-should-know-about-hoas).
+Thinking of buying in an HOA? Read [what home buyers should know about HOAs](/buying/what-is-an-hoa).
 
 ## What to do now
 
