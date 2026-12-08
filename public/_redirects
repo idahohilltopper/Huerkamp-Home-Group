@@ -553,17 +553,6 @@ https://www.huerkamphomegroup.com/*                                    https://w
 /home-search/listings/*                                                /api/old-property/listings/:splat 200!
 /home-search/*                                                         /home-search 301
 /neighborhoods/*                                                       /communities 301
-/blog/*                                                                /blog 301
-/sitemap.xml                                                           /sitemap-index.xml 301
-/selling/listing-status-meanings /buying/listing-status-meanings 301!
-# Staff kept off the website (Jason, Nov 19, 2026; Amanda and Ella Nov 24)
-/team/kat-pap                                                            /team 301
-/team/nicole-kelly                                                       /team 301
-/team/shyanne-comella                                                    /team 301
-/team/leah-petersen                                                      /team 301
-/team/amanda-johnson-white                                               /team 301
-/team/ella-bovee                                                         /team 301
-
 # Old Squarespace blog posts replaced by newer guides (Jason, Dec 8, 2026: "Clean them up"). The rest are noindex.
 /blog/2022/10/27/10-important-fixesrepairs-to-make-before-selling-your-home /selling/what-to-fix-before-selling 301
 /blog/2022/10/27/10-things-you-need-to-know-before-buying-a-house-remotely /buying/buying-a-house-sight-unseen 301
@@ -649,3 +638,14 @@ https://www.huerkamphomegroup.com/*                                    https://w
 /blog/2025/9/16/how-many-showings-does-it-take-to-sell-a-house         /selling/how-long-does-it-take-to-sell-a-house 301
 /blog/2026/10/9/the-haunted-listing-why-overpricing-your-home-is-a-terrifying-mistake /selling/how-to-price-your-home 301
 /blog/2026/3/16/where-to-keep-your-down-payment-savings                /buying/how-much-down-payment 301
+
+/blog/*                                                                /blog 301
+/sitemap.xml                                                           /sitemap-index.xml 301
+/selling/listing-status-meanings /buying/listing-status-meanings 301!
+# Staff kept off the website (Jason, Nov 19, 2026; Amanda and Ella Nov 24)
+/team/kat-pap                                                            /team 301
+/team/nicole-kelly                                                       /team 301
+/team/shyanne-comella                                                    /team 301
+/team/leah-petersen                                                      /team 301
+/team/amanda-johnson-white                                               /team 301
+/team/ella-bovee                                                         /team 301
