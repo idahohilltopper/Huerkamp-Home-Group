@@ -7,12 +7,36 @@
  },
  "videos": [
   {
+   "id": "VcR6Q88k9OY",
+   "kind": "short",
+   "title": "How much does it cost to heat a house in a Minnesota winter",
+   "published": "2026-12-07T13:00:06Z",
+   "seconds": null,
+   "views": 68,
+   "summary": [],
+   "chapters": [],
+   "topic": "Living in Minnesota",
+   "order": 0
+  },
+  {
+   "id": "TNG2KniMz7s",
+   "kind": "short",
+   "title": "Why You Need a Two Stage Snow Blower",
+   "published": "2026-12-04T21:09:24Z",
+   "seconds": null,
+   "views": 1,
+   "summary": [],
+   "chapters": [],
+   "topic": "Living in Minnesota",
+   "order": 1
+  },
+  {
    "id": "beW2NeeEWTU",
    "kind": "long",
    "title": "Billions Are Pouring Into the Suburbs of Minneapolis",
    "published": "2026-12-04T22:00:33Z",
    "seconds": null,
-   "views": 2948,
+   "views": 5712,
    "summary": [
     "Billions of dollars in development are planned across the Minneapolis suburbs, bringing new housing, retail spaces, job opportunities, and infrastructure improvements to the Twin Cities. In this video, we explore seven major development projects across Arden Hills, Brooklyn Park, Brooklyn Center, Edina, Rosemount, Eagan, and Maplewood.",
     "From Rice Creek Commons and Southdale Center's $400 million makeover to new master-planned communities and highway improvements, discover which projects are moving forward, which are still in the planning stages, and how they could impact Minneapolis suburban real estate and future growth."
@@ -65,11 +89,11 @@
    "title": "What a Minnesota Winter Gear Setup Actually Costs",
    "published": "2026-12-04T17:58:45Z",
    "seconds": null,
-   "views": 743,
+   "views": 922,
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 0
+   "order": 2
   },
   {
    "id": "e6GcOH8rCc8",
@@ -77,11 +101,11 @@
    "title": "The Expensive 'Three Wrongs' of Minnesota Winter Parking",
    "published": "2026-12-03T15:05:33Z",
    "seconds": null,
-   "views": 783,
+   "views": 812,
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 1
+   "order": 3
   },
   {
    "id": "hPVq3k1jwDY",
@@ -89,7 +113,7 @@
    "title": "Where Minnesota’s Ultra-Wealthy Choose To Live",
    "published": "2026-12-01T22:00:23Z",
    "seconds": null,
-   "views": 1037,
+   "views": 1207,
    "summary": [
     "Where do Minnesota's ultra-wealthy choose to live? From a $50 million estate on Lake Minnetonka to exclusive waterfront compounds and luxury penthouses in downtown Minneapolis, Minnesota's ultra-luxury real estate market offers more variety than you might expect.",
     "In this video, Minnesota real estate expert Jason Huerkamp explores the state's luxury areas, including Lake Minnetonka, Edina, Summit Avenue, Credit River, Medina, and the St. Croix River Valley. Discover luxury vacation homes in the Brainerd Lakes Area, Lake Vermilion, and the Whitefish Chain of Lakes.",
@@ -163,7 +187,7 @@
    "title": "The COLD TRUTH About Living in Minneapolis Through Winter",
    "published": "2026-11-27T22:00:01Z",
    "seconds": null,
-   "views": 829,
+   "views": 846,
    "summary": [
     "How much does your first Minnesota winter really cost?",
     "Moving to Minnesota from a warmer state? Winter costs can catch many newcomers completely off guard! In this video, I break down all the line-item expenses of your first Minnesota winter—from heating costs and winter tires to cold-weather gear, snow removal, hidden city fines, and home insulation. I also share how Minnesotans make the most of the season with local winter activities, festivals, and outdoor fun. If you are considering a move to Minneapolis, St. Paul, or the Twin Cities area, watch this guide before making your move!"
@@ -224,7 +248,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 2
+   "order": 4
   },
   {
    "id": "8-uz0YFqXMY",
@@ -236,7 +260,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 3
+   "order": 5
   },
   {
    "id": "WUdYGxEk2Oo",
@@ -244,7 +268,7 @@
    "title": "Minneapolis' Condo Nightmare Is Getting Worse",
    "published": "2026-11-24T22:00:09Z",
    "seconds": null,
-   "views": 24916,
+   "views": 25456,
    "summary": [
     "In this video, I break down why Minneapolis condos are losing value while single-family homes keep moving higher. I’ll cover rising inventory, HOA dues, insurance costs, special assessments, tighter lending rules, new Minnesota HOA laws, and how the monthly cost of a condo can compare with a house or townhome."
    ],
@@ -312,7 +336,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 4
+   "order": 6
   },
   {
    "id": "ErwzteHOAoU",
@@ -324,7 +348,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 5
+   "order": 7
   },
   {
    "id": "wV4ZCv7kUtU",
@@ -332,7 +356,7 @@
    "title": "Minnesota Just Solved Minneapolis’ Serious Traffic Problem",
    "published": "2026-11-20T22:00:10Z",
    "seconds": null,
-   "views": 7059,
+   "views": 7069,
    "summary": [
     "In this video, I break down the major road projects reshaping commutes across the Twin Cities and what they could mean for home buyers and sellers. I’ll cover I-35W, I-494, I-94, Highway 65, Highway 252, south metro crossings, construction timelines, and why today’s painful commute may look very different by 2030."
    ],
@@ -392,7 +416,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 6
+   "order": 8
   },
   {
    "id": "k_st4OcNHVE",
@@ -404,7 +428,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 7
+   "order": 9
   },
   {
    "id": "GViw2yDwyfQ",
@@ -474,7 +498,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 8
+   "order": 10
   },
   {
    "id": "xiGGEiREteI",
@@ -552,7 +576,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 9
+   "order": 11
   },
   {
    "id": "WmPLxpPGksA",
@@ -564,7 +588,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 10
+   "order": 12
   },
   {
    "id": "QTA6jhOHVBI",
@@ -646,7 +670,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 11
+   "order": 13
   },
   {
    "id": "nziVQos8ZB0",
@@ -658,7 +682,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 12
+   "order": 14
   },
   {
    "id": "lcfFuPev5qU",
@@ -724,7 +748,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 13
+   "order": 15
   },
   {
    "id": "a3zD9BF1hoo",
@@ -788,7 +812,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 14
+   "order": 16
   },
   {
    "id": "iOEjg-RDRz0",
@@ -800,7 +824,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 15
+   "order": 17
   },
   {
    "id": "cfrvlpGtDn4",
@@ -868,7 +892,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 16
+   "order": 18
   },
   {
    "id": "XeXP9RWT_AU",
@@ -880,7 +904,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 17
+   "order": 19
   },
   {
    "id": "RqHImjg_LTI",
@@ -892,7 +916,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 18
+   "order": 20
   },
   {
    "id": "8FkFrcPrc4o",
@@ -948,7 +972,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 19
+   "order": 21
   },
   {
    "id": "o427aHe-m7U",
@@ -7924,7 +7948,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 20
+   "order": 22
   },
   {
    "id": "YsieKugmhXs",
@@ -7936,7 +7960,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 21
+   "order": 23
   },
   {
    "id": "Ju_gAUwFTdc",
@@ -7948,7 +7972,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 22
+   "order": 24
   },
   {
    "id": "7ecTGA4XEI8",
@@ -7960,7 +7984,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 23
+   "order": 25
   },
   {
    "id": "9byfUIEtV9s",
@@ -7972,7 +7996,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 24
+   "order": 26
   },
   {
    "id": "_RpztK1MMnU",
@@ -7984,7 +8008,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 25
+   "order": 27
   },
   {
    "id": "tLM32AYYCuk",
@@ -7996,7 +8020,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 26
+   "order": 28
   },
   {
    "id": "sTvNWwvi9LM",
@@ -8008,7 +8032,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 27
+   "order": 29
   },
   {
    "id": "YKljIexLB1o",
@@ -8020,7 +8044,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 28
+   "order": 30
   },
   {
    "id": "kGAgrSkAlvk",
@@ -8032,7 +8056,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 29
+   "order": 31
   },
   {
    "id": "EX6S4zWAqek",
@@ -8044,7 +8068,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 30
+   "order": 32
   },
   {
    "id": "j4AQ3GAd7Cw",
@@ -8056,7 +8080,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 31
+   "order": 33
   },
   {
    "id": "0bv-yO2x9xI",
@@ -8068,7 +8092,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 32
+   "order": 34
   },
   {
    "id": "URUE8XXTldE",
@@ -8080,7 +8104,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 33
+   "order": 35
   },
   {
    "id": "01po2D6Bpw0",
@@ -8092,7 +8116,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 34
+   "order": 36
   },
   {
    "id": "IdCmTFj1wfQ",
@@ -8104,7 +8128,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 35
+   "order": 37
   },
   {
    "id": "K0_AWidaYg0",
@@ -8116,7 +8140,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 36
+   "order": 38
   },
   {
    "id": "iDS87515Thc",
@@ -8128,7 +8152,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 37
+   "order": 39
   },
   {
    "id": "yfqcbiQTllM",
@@ -8140,7 +8164,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 38
+   "order": 40
   },
   {
    "id": "6JF8VwpJNrw",
@@ -8152,7 +8176,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 39
+   "order": 41
   },
   {
    "id": "Vqn4A-k3CrY",
@@ -8164,7 +8188,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 40
+   "order": 42
   },
   {
    "id": "96WnSatCIFE",
@@ -8176,7 +8200,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 41
+   "order": 43
   },
   {
    "id": "AyDLNO0i-DY",
@@ -8188,7 +8212,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 42
+   "order": 44
   },
   {
    "id": "zxT0QYEHMpc",
@@ -8200,7 +8224,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 43
+   "order": 45
   },
   {
    "id": "MU7nquDm47E",
@@ -8212,7 +8236,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 44
+   "order": 46
   },
   {
    "id": "ye8AHzZRkEQ",
@@ -8224,7 +8248,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 45
+   "order": 47
   },
   {
    "id": "SOkp9Kw5OwU",
@@ -8236,7 +8260,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 46
+   "order": 48
   },
   {
    "id": "YWO7JVQMFpI",
@@ -8248,7 +8272,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 47
+   "order": 49
   },
   {
    "id": "8Wj6wDFl4nk",
@@ -8260,7 +8284,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 48
+   "order": 50
   },
   {
    "id": "yNFqgHy03uo",
@@ -8272,7 +8296,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 49
+   "order": 51
   },
   {
    "id": "0HnT7WqRs88",
@@ -8284,7 +8308,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 50
+   "order": 52
   },
   {
    "id": "J9pF4XylUCk",
@@ -8296,7 +8320,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 51
+   "order": 53
   },
   {
    "id": "sbzA1Um1Qek",
@@ -8308,7 +8332,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 52
+   "order": 54
   },
   {
    "id": "2U7XQPKhvVA",
@@ -8320,7 +8344,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 53
+   "order": 55
   },
   {
    "id": "LbWw1DCYNns",
@@ -8332,7 +8356,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 54
+   "order": 56
   },
   {
    "id": "6Ag_UjGAD9w",
@@ -8344,7 +8368,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 55
+   "order": 57
   },
   {
    "id": "jgNwLVhk6Ls",
@@ -8356,7 +8380,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 56
+   "order": 58
   },
   {
    "id": "4dA2s-Buehg",
@@ -8368,7 +8392,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 57
+   "order": 59
   },
   {
    "id": "oF79Q_Wct3k",
@@ -8380,7 +8404,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 58
+   "order": 60
   },
   {
    "id": "SGR2OIVsRGc",
@@ -8392,7 +8416,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Home tours",
-   "order": 59
+   "order": 61
   },
   {
    "id": "ALJSPX-8Ln8",
@@ -8404,7 +8428,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 60
+   "order": 62
   },
   {
    "id": "RMAq-rZOEIg",
@@ -8416,7 +8440,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 61
+   "order": 63
   },
   {
    "id": "SDx858yl60A",
@@ -8428,7 +8452,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 62
+   "order": 64
   },
   {
    "id": "vMBnjzs1WA0",
@@ -8440,7 +8464,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 63
+   "order": 65
   },
   {
    "id": "rhEHV87Hy8U",
@@ -8452,7 +8476,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 64
+   "order": 66
   },
   {
    "id": "bD12AcMW2rc",
@@ -8464,7 +8488,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 65
+   "order": 67
   },
   {
    "id": "QvdpkmIB49s",
@@ -8476,7 +8500,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 66
+   "order": 68
   },
   {
    "id": "3e3uerE1eb4",
@@ -8488,7 +8512,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 67
+   "order": 69
   },
   {
    "id": "RD7-9O_mDBY",
@@ -8500,7 +8524,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 68
+   "order": 70
   },
   {
    "id": "yNgna-buYHQ",
@@ -8512,7 +8536,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 69
+   "order": 71
   },
   {
    "id": "dhyWlFN3TXg",
@@ -8524,7 +8548,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 70
+   "order": 72
   },
   {
    "id": "gdt2rIdD__A",
@@ -8536,7 +8560,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 71
+   "order": 73
   },
   {
    "id": "qx7N6YtdN48",
@@ -8548,7 +8572,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 72
+   "order": 74
   },
   {
    "id": "OsXQz3PWb88",
@@ -8560,7 +8584,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 73
+   "order": 75
   },
   {
    "id": "4z1pGftgkXg",
@@ -8572,7 +8596,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 74
+   "order": 76
   },
   {
    "id": "qDsWGFxJJH8",
@@ -8584,7 +8608,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 75
+   "order": 77
   },
   {
    "id": "SN34Hobf-oM",
@@ -8596,7 +8620,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 76
+   "order": 78
   },
   {
    "id": "gjIaBWhODC0",
@@ -8608,7 +8632,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 77
+   "order": 79
   },
   {
    "id": "89UzSTAZrPI",
@@ -8620,7 +8644,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 78
+   "order": 80
   },
   {
    "id": "wxk6UlIvtVw",
@@ -8632,7 +8656,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 79
+   "order": 81
   },
   {
    "id": "W1BY383GKl4",
@@ -8644,7 +8668,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 80
+   "order": 82
   },
   {
    "id": "1Y4yVfjUr9o",
@@ -8656,7 +8680,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 81
+   "order": 83
   },
   {
    "id": "puKhqRLd61I",
@@ -8668,7 +8692,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 82
+   "order": 84
   },
   {
    "id": "N05h55SHeYQ",
@@ -8680,7 +8704,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 83
+   "order": 85
   },
   {
    "id": "gB9vu6o7dRM",
@@ -8692,7 +8716,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 84
+   "order": 86
   },
   {
    "id": "uRgFxlSyz2k",
@@ -8704,7 +8728,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 85
+   "order": 87
   },
   {
    "id": "XRRZpQutSeE",
@@ -8716,7 +8740,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 86
+   "order": 88
   },
   {
    "id": "QQ_rxjbLuUM",
@@ -8728,7 +8752,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 87
+   "order": 89
   },
   {
    "id": "KmYunolTw5I",
@@ -8740,7 +8764,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 88
+   "order": 90
   },
   {
    "id": "l0BoX4e0PUw",
@@ -8752,7 +8776,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 89
+   "order": 91
   },
   {
    "id": "-Y-TVPfCSww",
@@ -8764,7 +8788,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 90
+   "order": 92
   },
   {
    "id": "KOHzl1qFdas",
@@ -8776,7 +8800,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 91
+   "order": 93
   },
   {
    "id": "QGV3tXj94D0",
@@ -8788,7 +8812,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 92
+   "order": 94
   },
   {
    "id": "zO8XMFS6VMU",
@@ -8800,7 +8824,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 93
+   "order": 95
   },
   {
    "id": "3sO4tHxSH8k",
@@ -8812,7 +8836,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 94
+   "order": 96
   },
   {
    "id": "IKYXw0Twcv8",
@@ -8824,7 +8848,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 95
+   "order": 97
   },
   {
    "id": "IgNw_vQQOlQ",
@@ -8836,7 +8860,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 96
+   "order": 98
   },
   {
    "id": "DVsiAnqS4Mk",
@@ -8848,7 +8872,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 97
+   "order": 99
   },
   {
    "id": "Cv8CHngxeEE",
@@ -8860,7 +8884,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Market updates",
-   "order": 98
+   "order": 100
   },
   {
    "id": "g2Iyc9OVhdk",
@@ -8872,7 +8896,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 99
+   "order": 101
   },
   {
    "id": "qc-LyqMeHMQ",
@@ -8884,7 +8908,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 100
+   "order": 102
   },
   {
    "id": "RnFCQQvyyiM",
@@ -8896,7 +8920,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 101
+   "order": 103
   },
   {
    "id": "V4P40vZ1ik8",
@@ -8908,7 +8932,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 102
+   "order": 104
   },
   {
    "id": "o9dPx4lhr74",
@@ -8920,7 +8944,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 103
+   "order": 105
   },
   {
    "id": "yjZP3uLiaOE",
@@ -8932,7 +8956,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 104
+   "order": 106
   },
   {
    "id": "9ZkCTZHrNRc",
@@ -8944,7 +8968,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 105
+   "order": 107
   },
   {
    "id": "MrxWAIuDY4c",
@@ -8958,7 +8982,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 106
+   "order": 108
   },
   {
    "id": "YliqZENvCqM",
@@ -8970,7 +8994,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 107
+   "order": 109
   },
   {
    "id": "PYtv4rlDrZM",
@@ -8982,7 +9006,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 108
+   "order": 110
   },
   {
    "id": "71zsiXeXl60",
@@ -8994,7 +9018,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 109
+   "order": 111
   },
   {
    "id": "LxgWM0GV9bk",
@@ -9006,7 +9030,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 110
+   "order": 112
   },
   {
    "id": "7Jpov6D1lpM",
@@ -9018,7 +9042,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 111
+   "order": 113
   },
   {
    "id": "cp6dZsldcQE",
@@ -9030,7 +9054,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 112
+   "order": 114
   },
   {
    "id": "tFfxd_6hK5A",
@@ -9042,7 +9066,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 113
+   "order": 115
   },
   {
    "id": "DLcDBCLC5pA",
@@ -9054,7 +9078,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 114
+   "order": 116
   },
   {
    "id": "0mgsf_lDqTI",
@@ -9069,7 +9093,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 115
+   "order": 117
   },
   {
    "id": "nr08IZEkvA4",
@@ -9086,7 +9110,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 116
+   "order": 118
   },
   {
    "id": "A1dU7kMog8g",
@@ -9102,7 +9126,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 117
+   "order": 119
   },
   {
    "id": "qMx9zng5gK8",
@@ -9114,7 +9138,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 118
+   "order": 120
   },
   {
    "id": "BsuA755j_y4",
@@ -9131,7 +9155,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 119
+   "order": 121
   },
   {
    "id": "trONtKIlMYY",
@@ -9148,7 +9172,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 120
+   "order": 122
   },
   {
    "id": "DvoEG64iFqA",
@@ -9164,7 +9188,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 121
+   "order": 123
   },
   {
    "id": "gY-RkXiFNRM",
@@ -9179,7 +9203,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 122
+   "order": 124
   },
   {
    "id": "GMuc7hQ-30k",
@@ -9195,7 +9219,7 @@
    ],
    "chapters": [],
    "topic": "Market updates",
-   "order": 123
+   "order": 125
   },
   {
    "id": "pBNGN7BmuFk",
@@ -9209,7 +9233,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 124
+   "order": 126
   },
   {
    "id": "i8Fi4ZG4d7s",
@@ -9225,7 +9249,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 125
+   "order": 127
   },
   {
    "id": "1AaZNpAYiAI",
@@ -9240,7 +9264,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 126
+   "order": 128
   },
   {
    "id": "_ikvvNI-Ido",
@@ -9256,7 +9280,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 127
+   "order": 129
   },
   {
    "id": "6Z1PYuRrFZo",
@@ -9273,7 +9297,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 128
+   "order": 130
   },
   {
    "id": "pFoGncsl4CQ",
@@ -9288,7 +9312,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 129
+   "order": 131
   },
   {
    "id": "jmTB3j3M0Dc",
@@ -9303,7 +9327,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 130
+   "order": 132
   },
   {
    "id": "Qp4UcLtPWC0",
@@ -9318,7 +9342,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 131
+   "order": 133
   },
   {
    "id": "CRyhkHDoPyE",
@@ -9333,7 +9357,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 132
+   "order": 134
   },
   {
    "id": "aTXFvcs1XnU",
@@ -9349,7 +9373,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 133
+   "order": 135
   },
   {
    "id": "bxOHr2v2vlI",
@@ -9366,7 +9390,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 134
+   "order": 136
   },
   {
    "id": "ibgESFmAAAk",
@@ -9380,7 +9404,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 135
+   "order": 137
   },
   {
    "id": "QwWHFXwIyYs",
@@ -9395,7 +9419,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 136
+   "order": 138
   },
   {
    "id": "SRYi1QAzPb0",
@@ -9410,7 +9434,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 137
+   "order": 139
   },
   {
    "id": "tL1oUSzivYM",
@@ -9426,7 +9450,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 138
+   "order": 140
   },
   {
    "id": "KmDufV6C3oA",
@@ -9438,7 +9462,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 139
+   "order": 141
   },
   {
    "id": "yTowhKdniso",
@@ -9456,7 +9480,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 140
+   "order": 142
   },
   {
    "id": "S3xYG2UBGM8",
@@ -9475,7 +9499,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 141
+   "order": 143
   },
   {
    "id": "gtP3DUawegc",
@@ -9487,7 +9511,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 142
+   "order": 144
   },
   {
    "id": "TKavv9l3UhQ",
@@ -9503,7 +9527,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 143
+   "order": 145
   },
   {
    "id": "iokFDWidn6E",
@@ -9520,7 +9544,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 144
+   "order": 146
   },
   {
    "id": "gtlXE20Jzm8",
@@ -9535,7 +9559,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 145
+   "order": 147
   },
   {
    "id": "2Rsqvvz7K1o",
@@ -9549,7 +9573,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 146
+   "order": 148
   },
   {
    "id": "Vdlsid1qbO4",
@@ -9563,7 +9587,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 147
+   "order": 149
   },
   {
    "id": "HYQEsdoD074",
@@ -9580,7 +9604,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 148
+   "order": 150
   },
   {
    "id": "zS_yO26Uoqc",
@@ -9597,7 +9621,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 149
+   "order": 151
   },
   {
    "id": "Hm-YytFklQk",
@@ -9611,7 +9635,7 @@
    ],
    "chapters": [],
    "topic": "Suburbs & neighborhoods",
-   "order": 150
+   "order": 152
   },
   {
    "id": "C8aZBzXvrhE",
@@ -9627,7 +9651,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 151
+   "order": 153
   },
   {
    "id": "SJgD4_uvPgk",
@@ -9641,7 +9665,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 152
+   "order": 154
   },
   {
    "id": "zUrL79BEMds",
@@ -9656,7 +9680,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 153
+   "order": 155
   },
   {
    "id": "cBzTWp6UZew",
@@ -9670,7 +9694,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 154
+   "order": 156
   },
   {
    "id": "jXURb43MhhY",
@@ -9686,7 +9710,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 155
+   "order": 157
   },
   {
    "id": "jEbo6nb_Sk0",
@@ -9703,7 +9727,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 156
+   "order": 158
   },
   {
    "id": "MVabagvgyVY",
@@ -9719,7 +9743,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 157
+   "order": 159
   },
   {
    "id": "MeBfegzxQ64",
@@ -9734,7 +9758,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 158
+   "order": 160
   },
   {
    "id": "yeTm9gINX8I",
@@ -9751,7 +9775,7 @@
    ],
    "chapters": [],
    "topic": "Market updates",
-   "order": 159
+   "order": 161
   },
   {
    "id": "Iq2Xf5fhgWg",
@@ -9765,7 +9789,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 160
+   "order": 162
   },
   {
    "id": "u2MoH_8Rcno",
@@ -9779,7 +9803,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 161
+   "order": 163
   },
   {
    "id": "Y06c_S4ayhM",
@@ -9793,7 +9817,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 162
+   "order": 164
   },
   {
    "id": "vQ3IvV_1oOI",
@@ -9805,7 +9829,7 @@
    "summary": [],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 163
+   "order": 165
   },
   {
    "id": "2gefu97luLE",
@@ -9823,7 +9847,7 @@
    ],
    "chapters": [],
    "topic": "Market updates",
-   "order": 164
+   "order": 166
   },
   {
    "id": "sex9NMgw8Pw",
@@ -9837,7 +9861,7 @@
    ],
    "chapters": [],
    "topic": "Living in Minnesota",
-   "order": 165
+   "order": 167
   }
  ]
 }
