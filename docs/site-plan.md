@@ -2,6 +2,8 @@
 
 _Status: Step 3 — home page approved 2026-09-26; Buy, Sell, Invest, Ramsey ELP, Contact, 30 community pages and Lake Homes built 2026-09-27, awaiting review._
 
+**Publishing (Jason, Dec 8, 2026):** "Publish as long as you check everything for accuracy and are good with fair housing, and I want everything published." Finished work no longer waits for his "publish": verify every fact and figure against its source, run the fair housing review (docs/fair-housing-review.md) and the CLAUDE.md push steps (preflight, after-deploy), then publish and tell him what went live. Still ask first for anything that removes, hides or redirects existing pages, or changes his own wording, reviews, team details or the consent wording.
+
 ## Decisions so far
 
 | Topic | Decision |
