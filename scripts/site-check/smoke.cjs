@@ -496,6 +496,13 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     if (/huerkamphomes\.com/.test(BASE)) { const x = await fetch(BASE + '/review', { redirect: 'manual' }).catch(() => null); to = x?.headers.get('location') ?? `no redirect (${x?.status})`; }
     ok('Review card', r?.status() === 200 && qr === 4 && (/not checked/.test(to) || /writereview\?placeid=/.test(to)), `status ${r?.status()}, ${qr} QR codes; /review → ${to}`);
   });
+  await step('Minnesota MLS listings page', async () => {
+    // /minnesota-mls-listings (Dec 8, 2026): counts by type and city, this week's new listings, the not-an-MLS notice.
+    const r = await p.goto(BASE + '/minnesota-mls-listings', { waitUntil: 'domcontentloaded' });
+    const rows = await p.locator('table.data tbody tr').count();
+    const notice = /is not a Multiple Listing Service/.test((await p.textContent('main')) ?? '');
+    ok('Minnesota MLS listings page', r?.status() === 200 && rows >= 3 && notice, `status ${r?.status()}, ${rows} table rows, not-an-MLS notice ${notice ? 'shown' : 'MISSING'}`);
+  });
   await step('Old listing link', async () => {
     // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
     const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });

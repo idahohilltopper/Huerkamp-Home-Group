@@ -1,0 +1,52 @@
+---
+// Minnesota MLS listings (/minnesota-mls-listings). Open SEO, Dec 8, 2026: "mls listings minnesota" 6,600 searches a
+// month (KD 40), "mls online minneapolis" 1,300 (KD 16), "minnesota mls search" 170. Page 1 is themlsonline.com (a
+// brokerage), mls.com, Zillow, Realtor.com, NorthstarMLS itself and small local brokers (fishmls.com,
+// minnesotafirsttimehomebuyer.com); The Minnesota Real Estate Team ranks for the same searches. We had no page.
+// NorthstarMLS rules (src/data/mls.ts): we are not an MLS and don't offer MLS access, and we show only listings in our
+// communities, so the page says both plainly. Counts and medians only from the live feed; listing cards sit inside the
+// I AGREE block with the disclosures (FeedTopicPage). Fair housing: listing facts only.
+import FeedTopicPage from '../components/FeedTopicPage.astro';
+import { listingsData, homesHref, median, money, TYPE_LABEL } from '../data/listings';
+import { communities } from '../data/areas';
+import { mls, BROKER } from '../data/mls';
+import { site } from '../data/site';
+import { SEARCH_PATH } from '../data/search';
+
+const data = await listingsData;
+const homes = data.mode === 'off' ? [] : data.listings.filter((l) => l.price > 1000);
+const day = data.at ? new Date(data.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const name = (slug: string) => communities.find((c) => c.slug === slug)?.name ?? slug;
+const page = (p: string) => (data.collections.some((k) => k.path === p && k.index) ? homesHref(p) : null);
+const row = (label: string, list: typeof homes, href?: string | null) => ({ label, n: list.length, med: median(list.map((l) => l.price)), href });
+const types = [...new Set(homes.map((l) => l.type))];
+const byType = types.map((t) => row((TYPE_LABEL[t] ?? t).replace(/^./, (c) => c.toUpperCase()), homes.filter((l) => l.type === t))).sort((a, b) => b.n - a.n);
+const cities = [...new Set(homes.map((l) => l.community))].map((s) => row(name(s), homes.filter((l) => l.community === s), page(s))).sort((a, b) => b.n - a.n);
+const ms = data.at ? Date.parse(data.at) : Date.now();
+const new7 = homes.filter((l) => l.listed && ms - Date.parse(l.listed) <= 7 * 864e5);
+const cuts = homes.filter((l) => (l.priceCut ?? 0) > 0).length;
+const covered = new Set(homes.map((l) => l.community)).size;
+const answer = homes.length
+  ? `${homes.length.toLocaleString('en-US')} homes, lots and land are for sale in our ${covered} Minnesota communities as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings: ${new7.length.toLocaleString('en-US')} came on the market in the last 7 days and ${cuts.toLocaleString('en-US')} have had a price reduction. The median list price is ${money(median(homes.map((l) => l.price)))}. Search every one on our map, updated through the day.`
+  : '';
+const shown = [...new7].sort((a, b) => String(b.listed).localeCompare(String(a.listed))).slice(0, 24);
+const faq = [
+  ...(answer ? [{ q: 'How many MLS listings are for sale in Minnesota right now?', a: `${answer} Our count covers the Twin Cities metro and the nearby communities this site serves, not all of Minnesota.` }] : []),
+  { q: 'What is NorthstarMLS?', a: 'NorthstarMLS (the Regional Multiple Listing Service of Minnesota, Inc.) is the multiple listing service where member real estate brokerages in Minnesota and western Wisconsin share their listings. Its own site describes it as the premier MLS in the Upper Midwest.' },
+  { q: 'Can I search the MLS myself?', a: `NorthstarMLS's own system is for its licensed members. The public sees the same listings on brokerage websites like this one, through NorthstarMLS's Broker Reciprocity program, which lets a member brokerage display other brokers' listings. ${BROKER} is not an MLS and doesn't offer MLS access; this site shows the listings in the communities it covers.` },
+  { q: 'How often are the listings updated?', a: `The search map and each listing page update through the day from NorthstarMLS; this page's counts were taken on ${day}. ${mls.freshness}` },
+  { q: 'Why does Zillow or Realtor.com show a different number?', a: 'Each site covers a different area (all of Minnesota, or only certain cities) and counts listing statuses differently, such as whether homes already under contract are included. Our count covers active listings in the communities on this site.' },
+  { q: 'How do I see a listing before it shows up everywhere?', a: `Set up an alert below and we'll email you new matches the moment they hit NorthstarMLS, plus homes our agents hear about before they're listed. Or call or text ${site.phone}.` },
+];
+---
+<FeedTopicPage path="/minnesota-mls-listings" crumb="Minnesota MLS listings" at={data.at} noindex={!!data.preview || !homes.length}
+  title={`Minnesota MLS Listings: Search NorthstarMLS Homes for Sale (${homes.length.toLocaleString('en-US')}) | ${site.name}`}
+  description={answer}
+  eyebrow="NorthstarMLS listings" h1="Minnesota MLS listings" answer={answer}
+  lede={`Every active NorthstarMLS listing in the Twin Cities communities we cover, counted by kind of home and by city, with this week's new listings below. <a href="${SEARCH_PATH}">Search them all on the map</a>, or browse <a href="/homes-for-sale">homes for sale by city</a>. ${BROKER} is not a Multiple Listing Service and doesn't offer MLS access; these listings come to this site through NorthstarMLS's Broker Reciprocity program.`}
+  tables={[{ h: 'By home type', col: 'Type', rows: byType }, { h: 'By city (top 25)', col: 'City', rows: cities.slice(0, 25) }]}
+  note={`Huerkamp Home Group's count of active NorthstarMLS listings in the communities this site covers, ${day}. ${mls.partial}`}
+  shown={shown} shownH="New MLS listings this week"
+  ask={{ eyebrow: 'New listings first', h2: 'Get new MLS listings <em>the day they list.</em>', p: 'Tell us the area, price and kind of home and we’ll email new NorthstarMLS matches as soon as they’re listed, plus the ones we hear about before they hit the websites.', interest: 'New MLS listings', msg: 'Area, price range, bedrooms (optional)' }}
+  faq={faq} faqH="Minnesota MLS listings"
+  links={[['Search every listing on the map', SEARCH_PATH], ['Homes for sale by city', '/homes-for-sale'], ['Open houses this weekend', '/open-houses'], ['Twin Cities housing market', '/market'], ['Listing statuses explained', '/buying/listing-status-meanings']]} />

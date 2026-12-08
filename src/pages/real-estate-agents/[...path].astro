@@ -80,7 +80,7 @@ const T = closings.total;
 const hubRows = Object.entries(C).filter(([, v]) => v.n >= MIN).map(([s, v]) => ({ x: communities.find((k) => k.slug === s)!, v })).filter((r) => r.x).sort((a, b) => b.v.n - a.v.n);
 const hubAnswer = `Huerkamp Home Group closed ${T.n.toLocaleString('en-US')} home sales in the last 3 years (since ${sinceText}): ${T.buyer} for buyers and ${T.seller} for sellers, at a median price of ${money(T.median)}, according to the team's closing records. ${rank}. Here's where, city by city.`;
 
-const title = c && d ? `${c.name}, MN Real Estate Agents: Huerkamp Home Group (${d.n} Homes Sold)` : 'Our Home Sales by City | Huerkamp Home Group';
+const title = c && d ? `${c.name}, MN Real Estate Agents: Huerkamp Home Group (${d.n} Homes Sold)` : `Minnesota Realtors: Huerkamp Home Group's ${closings.total.n.toLocaleString('en-US')} Home Sales by City | ${site.name}`;
 const crumbs = [{ name: 'Our sales by city', href: base }, ...(c ? [{ name: c.name, href: href(c.slug) }] : [])];
 ---
 <Base breadcrumbs={crumbs} title={c ? `${title} | ${site.name}` : title} description={(c ? answer : hubAnswer).slice(0, 300)}>
@@ -89,7 +89,7 @@ const crumbs = [{ name: 'Our sales by city', href: base }, ...(c ? [{ name: c.na
   <section class="nhead">
     <div class="wrap">
       <p class="eyebrow">{c ? `${c.name} · Huerkamp Home Group` : 'Huerkamp Home Group'}</p>
-      <h1>{c ? `${c.name}, MN real estate agents` : 'Our home sales, city by city'}</h1>
+      <h1>{c ? `${c.name}, MN real estate agents` : 'Minnesota Realtors: our home sales, city by city'}</h1>
       <p class="answer">{c ? answer : hubAnswer}</p>
       <p class="hero-btns"><a class="btn" href="#talk">Talk to an agent</a> <a class="btn btn--ghost" href={site.phoneHref}>Call or text {site.phone}</a></p>
     </div>
