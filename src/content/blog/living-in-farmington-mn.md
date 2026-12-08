@@ -12,7 +12,7 @@ youtube: "dWWXqi6dldA"
 ---
 **Is Farmington a popular place to live, even though it's on the edge of the Twin Cities? Here's what you need to know about this south metro city, from the parks to the commute to home prices. (I filmed the video above in our first October snow; that's Minnesota.)**
 
-Figures are from when I made the video in October 2022. See our [Farmington community guide](/communities/farmington) for current numbers.
+Figures are from when I made the video in October 2022. See our [Farmington community guide](/communities/farmington) for current numbers and [Farmington, MN homes for sale](/homes-for-sale/farmington) for what is on the market now.
 
 ## Where Farmington is
 

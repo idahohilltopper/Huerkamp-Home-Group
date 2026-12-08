@@ -525,6 +525,112 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-07",
+   "engine": "Web search (Claude's search tool, US results)",
+   "note": "Site still not in results and no mention of our team on other sites. The YouTube search again returned only written moving guides; a Feedspot list of Minnesota real estate YouTubers appeared lower down, but we couldn't confirm our channel is on it.",
+   "results": [
+    {
+     "query": "best real estate agent Burnsville MN",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "homelight.com",
+      "biggerpockets.com",
+      "agentpronto.com"
+     ]
+    },
+    {
+     "query": "Lakeville MN realtor",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "homes.com",
+      "trulia.com",
+      "homelight.com"
+     ]
+    },
+    {
+     "query": "Twin Cities real estate team",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "realtrends.com",
+      "thumbtack.com",
+      "compass.com"
+     ]
+    },
+    {
+     "query": "Dave Ramsey endorsed local provider real estate agent Minneapolis",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "ramseysolutions.com",
+      "daveramsey.com"
+     ]
+    },
+    {
+     "query": "sell my house Burnsville MN",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "homelight.com",
+      "homes.com",
+      "byowner.com"
+     ]
+    },
+    {
+     "query": "Lake Minnetonka lakefront homes for sale realtor",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "homes.com",
+      "lakeplace.com",
+      "lakehomes.com"
+     ]
+    },
+    {
+     "query": "best Minneapolis suburbs to live in",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "newhomesource.com",
+      "iheart.com",
+      "stacker.com"
+     ]
+    },
+    {
+     "query": "Apple Valley MN real estate agent",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "bbb.org",
+      "homeguide.com",
+      "biggerpockets.com"
+     ]
+    },
+    {
+     "query": "Eagan MN realtor reviews",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "ratemyagent.com",
+      "biggerpockets.com",
+      "experience.com"
+     ]
+    },
+    {
+     "query": "moving to Minneapolis real estate YouTube",
+     "ourSite": false,
+     "mentioned": null,
+     "topResults": [
+      "lofty.com",
+      "edinarealty.com",
+      "movebuddha.com"
+     ]
+    }
+   ]
   }
  ],
  "social": [
@@ -634,6 +740,15 @@
    "followers": 3170,
    "views": 772447,
    "posts": 325,
+   "source": "YouTube channel page (rounded)"
+  },
+  {
+   "date": "2026-12-07",
+   "platform": "YouTube",
+   "account": "@livinginminneapolis",
+   "followers": 3260,
+   "views": 827620,
+   "posts": 335,
    "source": "YouTube channel page (rounded)"
   }
  ],
@@ -1627,6 +1742,211 @@
       "redfin": null
      },
      "first": "homeguide.com"
+    },
+    {
+     "query": "Lakeville vs Apple Valley MN",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": null,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "si.com"
+    },
+    {
+     "query": "Eagan vs Burnsville MN",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": null,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "maxpreps.com"
+    },
+    {
+     "query": "Edina vs Minnetonka",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": null,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "patch.com"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "engine": "Web search (Claude's search tool, US results, first 10)",
+   "note": "Our site is still not in the first 10 anywhere. Homes.com is first on 9 of the 10 'homes for sale' searches again (Prior Lake lakefront moved back from Redfin's first place to Homes.com 1st, Redfin 2nd). Zillow is on the same 4 searches as last week and now ranks 2nd (was 3rd) on Burnsville homes for sale and 1st on Burnsville real estate (was 3rd); Zillow is also first on Burnsville housing market. Redfin is on 5 fewer searches in the top 10 than last week (Burnsville, Lakeville, Apple Valley, Eagan and Prior Lake 'homes for sale' no longer show it). Realtor.com is absent everywhere. The three 'city vs. city' searches still return only high school sports. The search tool's result mix changes from week to week, so some movement is noise.",
+   "results": [
+    {
+     "query": "Burnsville MN homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": 2,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Lakeville MN homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Apple Valley MN homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Eagan MN homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Prior Lake MN homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Savage MN homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": 4,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Lake Minnetonka homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Prior Lake lakefront homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": 2
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Linden Hills Minneapolis homes for sale",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": 5
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Minneapolis homes for sale under 400k",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 1,
+      "realtor": null,
+      "redfin": 2
+     },
+     "first": "homes.com"
+    },
+    {
+     "query": "Burnsville MN housing market",
+     "ranks": {
+      "ours": null,
+      "zillow": 1,
+      "homes": 6,
+      "realtor": null,
+      "redfin": 3
+     },
+     "first": "zillow.com"
+    },
+    {
+     "query": "Lakeville MN housing market 2026",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": null,
+      "realtor": null,
+      "redfin": 7
+     },
+     "first": "weichert.com"
+    },
+    {
+     "query": "Twin Cities housing market",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": null,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "huduser.gov"
+    },
+    {
+     "query": "Burnsville MN real estate",
+     "ranks": {
+      "ours": null,
+      "zillow": 1,
+      "homes": 4,
+      "realtor": null,
+      "redfin": 8
+     },
+     "first": "zillow.com"
+    },
+    {
+     "query": "Lakeville MN real estate agent",
+     "ranks": {
+      "ours": null,
+      "zillow": null,
+      "homes": 8,
+      "realtor": null,
+      "redfin": null
+     },
+     "first": "homelight.com"
     },
     {
      "query": "Lakeville vs Apple Valley MN",
