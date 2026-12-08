@@ -126,7 +126,7 @@ const ld = JSON.stringify([
 ---
 <Base
   breadcrumbs={[{ name: 'Market reports', href: '/market' }, { name: c.name, href: `/market/${c.slug}` }]}
-  title={`${c.name}, MN Housing Market: ${month} | ${site.name}`}
+  title={`${c.name}, MN Housing Market & Median Home Price: ${month} | ${site.name}`}
   description={summary[0] ?? `${c.name}, MN home prices and sales for ${month}.`}>
   <script slot="head" type="application/ld+json" set:html={ld} />
 
