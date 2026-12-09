@@ -1,0 +1,59 @@
+---
+// Penthouses and luxury condos for sale in Minneapolis and St. Paul (/minneapolis-penthouses-for-sale). Jason, Dec 9, 2026:
+// "I wanna be the number one luxury site in all of the Twin Cities." Open SEO, Dec 9, 2026: "penthouse minneapolis" 480
+// searches a month, "minneapolis penthouses for sale" 40, "luxury condos minneapolis" 70, all keyword difficulty 0-5; we had
+// no page for them. Active NorthstarMLS condo listings only: a penthouse is a listing whose description calls it one;
+// a luxury condo is one listed at $750,000 or more. Buildings from src/data/condo-buildings.ts. Fair housing: homes only.
+import FeedTopicPage from '../components/FeedTopicPage.astro';
+import { listingsData, median, money, type Listing } from '../data/listings';
+import { buildingsData } from '../data/condo-buildings';
+import { site } from '../data/site';
+import { luxuryHref } from '../data/luxury';
+
+const LUX = 750_000;
+const CITIES: Record<string, string> = { minneapolis: 'Minneapolis', 'saint-paul': 'St. Paul' };
+const data = await listingsData;
+const { list: buildings } = await buildingsData;
+const condos = (data.mode === 'off' ? [] : data.listings).filter((l) => l.type === 'condo' && CITIES[l.community] && l.price > 1000);
+const isPH = (l: Listing) => /\bpenthouse\b/i.test(l.description ?? '') || /#\s*PH\b/i.test(l.street ?? '');
+const ph = condos.filter(isPH).sort((a, b) => b.price - a.price);
+const lux = condos.filter((l) => l.price >= LUX && !isPH(l)).sort((a, b) => b.price - a.price);
+const all = [...ph, ...lux];
+const day = data.at ? new Date(data.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const month = data.at ? new Date(data.at).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const bOf = new Map<string, { name: string; slug: string }>();
+for (const b of buildings) for (const u of b.units) bOf.set(u.mls, { name: b.name, slug: b.slug });
+const groups = new Map<string, { label: string; href: string | null; p: number[] }>();
+for (const l of all) {
+  const b = bOf.get(l.mls), k = b?.slug ?? `~${CITIES[l.community]}`;
+  const g = groups.get(k) ?? groups.set(k, { label: b ? b.name : `Other buildings, ${CITIES[l.community]}`, href: b ? `/condo-buildings/${b.slug}` : null, p: [] }).get(k)!;
+  g.p.push(l.price);
+}
+const buildingRows = [...groups.values()].map((g) => ({ label: g.label, n: g.p.length, med: median(g.p), href: g.href })).sort((a, b) => (a.href ? 0 : 1) - (b.href ? 0 : 1) || b.n - a.n || (b.med ?? 0) - (a.med ?? 0));
+const cityRows = Object.entries(CITIES).map(([slug, name]) => { const p = all.filter((l) => l.community === slug).map((l) => l.price); return { label: name, n: p.length, med: median(p), href: null }; }).filter((r) => r.n);
+const top = all.length ? [...all].sort((a, b) => b.price - a.price)[0] : null;
+const fees = all.map((l) => l.hoa).filter((h): h is number => !!h && h > 0 && h < 20000);
+const answer = all.length
+  ? `${ph.length ? `${ph.length} ${ph.length === 1 ? 'penthouse is' : 'penthouses are'} for sale in Minneapolis and St. Paul as of ${day}, from ${money(Math.min(...ph.map((l) => l.price)))}${ph.length > 1 ? ` to ${money(Math.max(...ph.map((l) => l.price)))}` : ''}, plus ${lux.length} other ${lux.length === 1 ? 'condo' : 'condos'}` : `No listing calls itself a penthouse in Minneapolis or St. Paul as of ${day}, but ${lux.length} ${lux.length === 1 ? 'condo is' : 'condos are'}`} listed at $750,000 or more, by Huerkamp Home Group's count of NorthstarMLS listings.`
+  : '';
+const faq = [
+  ...(answer ? [{ q: 'How many penthouses are for sale in Minneapolis?', a: answer }] : []),
+  ...(top ? [{ q: 'What is the most expensive condo for sale in Minneapolis and St. Paul?', a: `The highest-priced condo listed now is ${bOf.get(top.mls) ? `at ${bOf.get(top.mls)!.name}` : `in ${CITIES[top.community]}`}, at ${money(top.price)}${top.sqft ? ` for ${top.sqft.toLocaleString('en-US')} finished square feet` : ''} (NorthstarMLS, ${day}).` }] : []),
+  ...(fees.length >= 3 ? [{ q: 'What are association fees on luxury condos in Minneapolis?', a: `The penthouses and $750,000-plus condos listed now show a median association fee of ${money(median(fees)!)} a month (NorthstarMLS, ${day}). What it covers (heat, water, parking, a concierge, amenities, reserves) differs by building, so compare the association's budget, reserves and any special assessments before you buy.` }] : []),
+  { q: 'What counts as a penthouse here?', a: 'A condo whose MLS listing calls it a penthouse (in its description or unit number), usually a top-floor unit. Buildings use the word differently, so we also show every other condo listed at $750,000 or more.' },
+  { q: 'Do I need a jumbo loan for a luxury condo?', a: 'Often. A loan above $832,750 in 2026, or $855,400 in 2027, is a jumbo loan in every Minnesota county (Federal Housing Finance Agency conforming loan limits), and some lenders also review the building (owner-occupancy, reserves, litigation) before they lend. See our jumbo loan guide.' },
+  { q: 'Can I see a penthouse before it hits the MLS?', a: `Sometimes. Tell us the buildings and price you want and we'll watch for them, including homes listed as coming soon. Call or text ${site.phone}.` },
+];
+---
+<FeedTopicPage path="/minneapolis-penthouses-for-sale" crumb="Minneapolis penthouses for sale" at={data.at} noindex={!!data.preview || all.length < 3}
+  title={`Minneapolis Penthouses & Luxury Condos for Sale (${month || 'Now'}) | ${site.name}`}
+  description={answer || 'Penthouses and luxury condos for sale in Minneapolis and St. Paul, from NorthstarMLS, by building.'}
+  eyebrow="Luxury condos" h1="Penthouses and luxury condos for sale in Minneapolis" answer={answer}
+  lede={`Every penthouse and every condo listed at $750,000 or more in Minneapolis and St. Paul, by building, from active NorthstarMLS listings, updated ${day}. See also <a href="/condo-buildings">every condo building with units for sale</a> and <a href="/luxury">Twin Cities luxury homes</a>.`}
+  tables={[{ h: 'By building', col: 'Building', rows: buildingRows }, { h: 'By city', col: 'City', rows: cityRows }]}
+  note={`Active NorthstarMLS condo listings in Minneapolis and St. Paul, ${day}: penthouses (the listing calls the unit a penthouse) and other condos at $750,000 or more. Buildings are matched by address. Huerkamp Home Group's count.`}
+  shown={all.slice(0, 36)} shownH="Penthouses and luxury condos for sale now"
+  ask={{ eyebrow: 'Private showings', h2: 'Find the right <em>building and the right unit.</em>', p: 'Tell us the buildings, views and price you want. We’ll set up showings and tell you when a unit you’d like is about to list.', interest: 'Luxury condo / penthouse', msg: 'Penthouse or luxury condo in Minneapolis or St. Paul' }}
+  faq={faq} faqH="Minneapolis penthouses and luxury condos"
+  guides={['buying-a-luxury-home']}
+  links={[['Condo buildings with units for sale', '/condo-buildings'], ['Luxury homes in Minneapolis', luxuryHref('minneapolis')], ['Luxury homes in St. Paul', luxuryHref('saint-paul')], ['Summit Avenue, St. Paul', '/summit-avenue-st-paul'], ['Most expensive homes for sale in Minnesota', '/most-expensive-homes-for-sale-minnesota'], ['Jumbo loans', '/jumbo-loans-minnesota']]} />

@@ -12,6 +12,7 @@ import AreaMap from '../../components/AreaMap.astro';
 import YlopoListings from '../../components/YlopoListings.astro';
 import MlsListings from '../../components/MlsListings.astro';
 import HomesStrip from '../../components/HomesStrip.astro';
+import IdxDisclosure from '../../components/IdxDisclosure.astro';
 import GuidePromo from '../../components/GuidePromo.astro';
 import { listingsData } from '../../data/listings';
 import {
@@ -70,11 +71,24 @@ const salesAnswer = snap
     : `No homes marked lakefront in the MLS sold on ${l.name} from ${sales.from} through ${sales.through}.`)
     + (snap.before.sold ? ` In the 12 months before, ${snap.before.sold} sold${snap.before.median ? ` at a median of ${money(snap.before.median)}` : ''}${change != null ? ` (the median is ${change === 0 ? 'unchanged' : `${change > 0 ? 'up' : 'down'} ${Math.abs(change)}%`})` : ''}.` : '')
   : '';
+// Homes for sale on the lake by town (the MLS address city), for lakes with homes in several towns: Lake Minnetonka has
+// 14 (Open SEO, Dec 9, 2026: "lake minnetonka homes for sale" 1,900 searches a month; Google's "What's the cheapest house
+// on Lake Minnetonka?"). Asking prices of active listings only, shown inside the IDX block.
+const byTown = (() => {
+  if (!onLake || onLake.length < 8) return [];
+  const g = new Map<string, number[]>();
+  for (const x of onLake) (g.get(x.city) ?? g.set(x.city, []).get(x.city)!).push(x.price);
+  if (g.size < 2) return [];
+  return [...g].map(([city, p]) => { const s = [...p].sort((a, b) => a - b); return { city, n: s.length, lo: s[0], med: s.length % 2 ? s[s.length >> 1] : Math.round((s[s.length / 2 - 1] + s[s.length / 2]) / 2), hi: s.at(-1)! }; })
+    .sort((a, b) => b.n - a.n || b.med - a.med);
+})();
+const medAsk = priced.length >= 3 ? (priced.length % 2 ? priced[priced.length >> 1] : Math.round((priced[priced.length / 2 - 1] + priced[priced.length / 2]) / 2)) : null;
 const faq = [
   ...(salesAnswer ? [{ q: `What do homes on ${l.name} sell for?`, a: salesAnswer }] : []),
   ...(onLake ? [{ q: `How many homes are for sale on ${l.name}?`, a: priced.length
     ? `${priced.length} ${priced.length === 1 ? 'home marked lakefront in the MLS is' : 'homes marked lakefront in the MLS are'} for sale on ${l.name} as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings${priced.length > 1 ? `, from ${money(priced[0])} to ${money(priced.at(-1)!)}` : ` at ${money(priced[0])}`}.`
     : `No homes marked lakefront in the MLS are for sale on ${l.name} as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings. New listings show up on this page as soon as they're listed.` }] : []),
+  ...(byTown.length ? [{ q: `Where on ${l.name} are homes for sale?`, a: `By mailing address, the lakefront homes for sale on ${l.name} as of ${day}: ${byTown.map((r) => `${r.city} ${r.n}`).join(', ')}. The lowest asking prices are in ${[...byTown].sort((a, b) => a.lo - b.lo).slice(0, 2).map((r) => `${r.city} (from ${money(r.lo)})`).join(' and ')} (NorthstarMLS listings, Huerkamp Home Group's count).` }] : []),
   { q: `How big is ${l.name}?`, a: `${fmt(l.acres)} acres with ${l.shoreMiles} miles of shoreline, according to the Minnesota DNR${l.name === 'Lake Minnetonka' ? ' (all its bays together)' : ''}, making it number ${rank} of the ${lakes.length} lakes of 10 acres or more in our communities. The DNR's LakeFinder has its depth and water quality (DNR lake number ${l.dnrId}${l.officialName ? `, listed as ${l.officialName}` : ''}).` },
   { q: `What cities are on ${l.name}?`, a: `${l.name} touches ${list(townNames)}, in ${list(l.counties)} County.` },
   { q: `How do I find lakefront homes on ${l.name}?`, a: `Use the "Lakefront homes on ${l.name}" search on this page. It shows homes marked lakefront in the MLS on a map around the lake. A few homes on nearby smaller lakes inside the same map area can show up too, and we can confirm which lake any home is on.` },
@@ -91,7 +105,7 @@ const ld = JSON.stringify([
 <Base
   breadcrumbs={[{ name: 'Lake homes', href: '/lake-homes' }, { name: l.name, href: lakeHref(l) }]}
   title={`${titleBase}${`${titleBase} | Lakefront Homes`.length > 60 ? '' : ' | Lakefront Homes'} | ${site.name}`}
-  description={`Lakefront homes for sale on ${l.name} (${fmt(l.acres)} acres) in ${list(townNames.slice(0, 3))}, MN. See every listing on the lake, the communities around it and nearby lakes.`}
+  description={`${priced.length > 1 ? `${priced.length} lakefront homes for sale on ${l.name}${medAsk ? `, median asking price ${money(medAsk)}` : ''}, as of ${day}. ` : `Lakefront homes for sale on ${l.name} (${fmt(l.acres)} acres) in ${list(townNames.slice(0, 3))}, MN. `}Every listing on the lake${snap?.now.sold ? `, recent sales` : ''}, the towns around it and nearby lakes.`}
   noindex={l.acres < INDEX_MIN_ACRES}>
   <script slot="head" type="application/ld+json" set:html={ld} />
 
@@ -157,6 +171,22 @@ const ld = JSON.stringify([
           <p>{onLake.length === 1 ? 'One lakefront home is' : `${onLake.length} lakefront homes are`} for sale on {l.name}: homes the MLS marks as lakefront, inside 200 meters of the DNR shoreline.</p>
         </div>
         <HomesStrip listings={onLake} show={12} allHref={lakeSearchUrl(l)} allLabel="See them on the map and save a search" at={homesData.at} />
+      </div>
+    </section>
+  )}
+
+  {byTown.length > 0 && (
+    <section class="section section--paper" aria-labelledby="bytown-title">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">By town · {day}</p><h2 id="bytown-title">{l.name} homes for sale by town</h2><p>Lakefront homes for sale on {l.name}, grouped by mailing address, with their asking prices.</p></div>
+        <div data-idx class="table-scroll" style="max-width:48rem">
+          <table class="data" data-lake-towns>
+            <thead><tr><th scope="col">Town</th><th scope="col" class="num">For sale</th><th scope="col" class="num">Lowest asking</th><th scope="col" class="num">Median asking</th><th scope="col" class="num">Highest asking</th></tr></thead>
+            <tbody>{byTown.map((r) => <tr><th scope="row">{r.city}</th><td class="num">{r.n}</td><td class="num">{money(r.lo)}</td><td class="num">{money(r.med)}</td><td class="num">{money(r.hi)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="snap__note">Active NorthstarMLS listings marked lakefront, inside 200 meters of the DNR shoreline of {l.name}, as of {day}; Huerkamp Home Group's count.</p>
+        <IdxDisclosure at={homesData.at} />
       </div>
     </section>
   )}
