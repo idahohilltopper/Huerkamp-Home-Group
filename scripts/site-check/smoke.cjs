@@ -512,6 +512,15 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const cities = await p.locator('#pt-city option').count();
     ok('Property tax estimator', /^\$[\d,]{3,}$/.test(before ?? '') && after !== before && cities >= 3, `$400,000: ${before}/yr; $600,000: ${after}/yr; ${cities} choices`);
   });
+  await step('Luxury: most expensive and Summit Avenue pages', async () => {
+    // /most-expensive-homes-for-sale-minnesota and /summit-avenue-st-paul (Dec 9, 2026).
+    const r1 = await p.goto(BASE + '/most-expensive-homes-for-sale-minnesota', { waitUntil: 'domcontentloaded' });
+    const t1 = (await p.textContent('main')) ?? '';
+    const r2 = await p.goto(BASE + '/summit-avenue-st-paul', { waitUntil: 'domcontentloaded' });
+    const t2 = (await p.textContent('main')) ?? '';
+    ok('Luxury: most expensive and Summit Avenue pages', r1?.status() === 200 && /most expensive home for sale/i.test(t1) && r2?.status() === 200 && /James J\. Hill House/.test(t2) && /1006 Summit/.test(t2),
+      `most expensive: ${r1?.status()}, Summit Avenue: ${r2?.status()}`);
+  });
   await step('Old listing link', async () => {
     // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
     const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });

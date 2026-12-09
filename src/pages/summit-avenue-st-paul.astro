@@ -1,0 +1,60 @@
+---
+// Summit Avenue, St. Paul (/summit-avenue-st-paul). Open SEO, Dec 9, 2026: "summit avenue st paul" 18,100 searches a
+// month (KD 12), "summit avenue homes for sale" 260, "summit avenue mansions" 70; we had no page. Homes for sale on the
+// avenue from the live feed (street name, Saint Paul), plus its history from primary sources only (checked Dec 9, 2026):
+// Visit Saint Paul (length, Victorian homes), the Minnesota Historical Society (James J. Hill House), the State of
+// Minnesota (Governor's Residence), and the National Park Service's National Register nominations (historic districts,
+// Fitzgerald House). Fair housing: homes, architecture and history only, never who lives there now.
+import FeedTopicPage from '../components/FeedTopicPage.astro';
+import { listingsData, homesHref, median, money } from '../data/listings';
+import { site } from '../data/site';
+
+const data = await listingsData;
+const onSummit = (data.mode === 'off' ? [] : data.listings).filter((l) => l.community === 'saint-paul' && /^\s*\d+\S*\s+summit\s+(ave|avenue)\b/i.test(l.street)).sort((a, b) => b.price - a.price);
+const day = data.at ? new Date(data.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const page = (p: string) => (data.collections.some((k) => k.path === p) ? homesHref(p) : null);
+const types = [...new Set(onSummit.map((l) => l.type))].map((t) => { const l = onSummit.filter((x) => x.type === t); return { label: t.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), n: l.length, med: median(l.map((x) => x.price)) }; });
+const answer = `Summit Avenue runs four and a half miles through St. Paul from near downtown to the Mississippi River and has 373 of its 440 original Victorian-era homes, according to Visit Saint Paul. ${onSummit.length ? `${onSummit.length} ${onSummit.length === 1 ? 'home is' : 'homes are'} for sale on Summit Avenue as of ${day}, ${onSummit.length > 1 ? `from ${money(onSummit.at(-1)!.price)} to ${money(onSummit[0].price)}` : `listed at ${money(onSummit[0].price)}`}, by Huerkamp Home Group's count of NorthstarMLS listings.` : `No homes are listed for sale on Summit Avenue right now (NorthstarMLS, ${day}); we can email you when one is listed.`}`;
+const SRC = {
+  visit: 'https://www.visitsaintpaul.com/things-to-do/neighborhoods/grand-summit-avenue/',
+  hill: 'https://www.mnhs.org/hillhouse/learn/house',
+  gov: 'https://mn.gov/admin/governors-residence/',
+  hillDistrict: 'https://npgallery.nps.gov/NRHP/GetAsset/NRHP/76001067_text',
+  westSummit: 'https://npgallery.nps.gov/NRHP/GetAsset/NRHP/93000332_text',
+  fitz: 'https://npgallery.nps.gov/NRHP/GetAsset/NHLS/71000440_text',
+};
+const faq = [
+  { q: 'How long is Summit Avenue in St. Paul?', a: 'About four and a half miles, from near downtown St. Paul west to the Mississippi River, according to Visit Saint Paul.' },
+  { q: 'How many Victorian homes are on Summit Avenue?', a: 'Visit Saint Paul says the avenue has 373 of the 440 original Victorian-era homes built from the late 1800s into the early 1900s, and calls it the longest stretch of Victorian-era homes in the country.' },
+  { q: 'Are there homes for sale on Summit Avenue?', a: answer.split('according to Visit Saint Paul. ')[1] ?? answer },
+  { q: 'Is Summit Avenue a historic district?', a: 'Yes. It is part of two districts on the National Register of Historic Places: the Historic Hill District (listed in 1976) and the West Summit Avenue Historic District (listed in 1993), per the National Park Service. Before planning exterior changes to a home there, ask the City of Saint Paul whether it is also in a locally designated heritage preservation district, where changes need design review.' },
+  { q: 'What is the biggest house on Summit Avenue?', a: 'The James J. Hill House at 240 Summit Avenue. When it was completed in 1891 it was the largest and most expensive home in Minnesota, according to the Minnesota Historical Society, which owns it and runs it as a museum.' },
+  { q: 'Where is the Minnesota Governor\'s Residence?', a: 'At 1006 Summit Avenue, St. Paul. The State of Minnesota designates it the State Ceremonial Building and the official home of the governor.' },
+];
+---
+<FeedTopicPage path="/summit-avenue-st-paul" crumb="Summit Avenue, St. Paul" at={data.at} noindex={!!data.preview}
+  title={`Summit Avenue, St. Paul: History, Homes & Homes for Sale | ${site.name}`}
+  description={answer}
+  eyebrow="St. Paul" h1="Summit Avenue, St. Paul" answer={answer}
+  lede={`St. Paul's most famous street: the James J. Hill House, the Governor's Residence, F. Scott Fitzgerald's former home and blocks of 19th-century mansions in two National Register historic districts. Homes for sale on the avenue are below, updated from NorthstarMLS; see also <a href="${page('saint-paul/summit-hill') ?? homesHref('saint-paul')}">Summit Hill homes for sale</a> and <a href="${page('saint-paul/summit-university') ?? homesHref('saint-paul')}">Summit-University homes for sale</a>.`}
+  tables={[{ h: 'For sale on Summit Avenue', col: 'Kind of home', rows: types }]}
+  note={`Active NorthstarMLS listings with a Summit Avenue, Saint Paul address, ${day}, Huerkamp Home Group's count.`}
+  shown={onSummit} shownH="Homes for sale on Summit Avenue"
+  ask={{ eyebrow: 'Watching Summit Avenue?', h2: 'Be first to hear about <em>Summit Avenue homes.</em>', p: 'Tell us what you’re looking for on Summit Avenue and we’ll email you the moment one is listed.', interest: 'Summit Avenue, St. Paul', msg: 'Price range, size, timing (optional)' }}
+  faq={faq} faqH="Summit Avenue questions"
+  links={[['Saint Paul homes for sale', homesHref('saint-paul')], ['Most expensive homes for sale in Minnesota', '/most-expensive-homes-for-sale-minnesota'], ['Historic homes for sale', '/historic-homes-for-sale'], ['Saint Paul luxury homes', '/luxury/saint-paul'], ['Saint Paul housing market', '/market/saint-paul']]}>
+  <section class="section">
+    <div class="wrap prose">
+      <p class="eyebrow">The avenue</p>
+      <h2>What makes Summit Avenue different</h2>
+      <ul>
+        <li><strong>The length and the houses.</strong> Summit runs about four and a half miles, and 373 of its 440 original Victorian-era homes still stand, according to <a href={SRC.visit} rel="noopener">Visit Saint Paul</a>.</li>
+        <li><strong>The James J. Hill House, 240 Summit.</strong> Railroad tycoon James J. Hill's Richardsonian Romanesque mansion was completed in 1891 and was then the largest and most expensive home in Minnesota. It became a National Historic Landmark in 1961, and the Minnesota Historical Society has owned it since 1978 and runs it as a historic site (<a href={SRC.hill} rel="noopener">Minnesota Historical Society</a>).</li>
+        <li><strong>The Governor's Residence, 1006 Summit.</strong> Built as a private home and now the State Ceremonial Building and the governor's official home (<a href={SRC.gov} rel="noopener">State of Minnesota</a>).</li>
+        <li><strong>F. Scott Fitzgerald's former home, 599 Summit.</strong> Fitzgerald lived here in 1919 while working on his first novel, <em>This Side of Paradise</em>; it is a National Historic Landmark (<a href={SRC.fitz} rel="noopener">National Park Service nomination</a>; <a href={SRC.visit} rel="noopener">Visit Saint Paul</a>).</li>
+        <li><strong>Two National Register historic districts.</strong> The Historic Hill District, listed in 1976 (<a href={SRC.hillDistrict} rel="noopener">nomination</a>), and the West Summit Avenue Historic District, listed in 1993, running toward the Mississippi River (<a href={SRC.westSummit} rel="noopener">nomination</a>).</li>
+      </ul>
+      <p>Buying a historic home here? Plan for older systems, a thorough inspection and, for exterior changes, a check with the City of Saint Paul on any heritage preservation review. Read <a href="/buying/home-inspection-checklist">our home inspection checklist</a> and <a href="/selling/lead-paint-disclosure">lead paint disclosure for pre-1978 homes</a>.</p>
+    </div>
+  </section>
+</FeedTopicPage>

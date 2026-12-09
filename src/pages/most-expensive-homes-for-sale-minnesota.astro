@@ -1,0 +1,61 @@
+---
+// The most expensive and the largest homes for sale in Minnesota right now (/most-expensive-homes-for-sale-minnesota).
+// Open SEO, Dec 9, 2026: "most expensive homes in minnesota" 1,300 searches a month (KD 0), "most expensive house in
+// minnesota" 590, "biggest house in minnesota" / "largest homes in minnesota" 390 each; our pages ranked #35-#49.
+// Active NorthstarMLS listings only (the Twin Cities communities on this site plus the Greater Minnesota towns we track,
+// src/lib/mn-cities.mjs): price and finished square feet as listed. No sold prices (NorthstarMLS sold-display rules).
+// Fair housing: homes and prices only.
+import FeedTopicPage from '../components/FeedTopicPage.astro';
+import ListingCard from '../components/ListingCard.astro';
+import IdxDisclosure from '../components/IdxDisclosure.astro';
+import { listingsData, homesHref, median, money } from '../data/listings';
+import { loadMnCities } from '../lib/mn-cities.mjs';
+import { communities } from '../data/areas';
+import { site } from '../data/site';
+import { luxuryHref } from '../data/luxury';
+
+const data = await listingsData;
+const towns = await loadMnCities();
+const name = (slug: string) => communities.find((c) => c.slug === slug)?.name ?? slug;
+const seen = new Set<string>();
+const all: any[] = [];
+for (const l of data.mode === 'off' ? [] : data.listings) if (l.type !== 'land' && !seen.has(l.mls)) { seen.add(l.mls); all.push({ ...l, where: name(l.community) }); }
+for (const list of Object.values((towns as any).towns ?? {}) as any[][]) for (const l of list) if (l.type !== 'land' && !seen.has(l.mls)) { seen.add(l.mls); all.push({ ...l, where: l.city }); }
+const byPrice = [...all].sort((a, b) => b.price - a.price);
+const bySize = all.filter((l) => l.sqft && l.sqft > 0 && l.sqft < 60000).sort((a, b) => b.sqft - a.sqft);
+const day = data.at ? new Date(data.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const top = byPrice[0], big = bySize[0];
+const over5 = all.filter((l) => l.price >= 5e6).length, over2 = all.filter((l) => l.price >= 2e6).length, over1 = all.filter((l) => l.price >= 1e6).length;
+const answer = top
+  ? `The most expensive home for sale in Minnesota that we track is in ${top.where}, listed at ${money(top.price)}${top.sqft ? ` with ${top.sqft.toLocaleString('en-US')} finished square feet` : ''}, as of ${day}, by Huerkamp Home Group's count of NorthstarMLS listings. ${over5} homes are listed at $5 million or more, ${over2} at $2 million or more and ${over1.toLocaleString('en-US')} at $1 million or more.`
+  : '';
+const cityRows = [...new Set(all.filter((l) => l.price >= 1e6).map((l) => l.where))].map((w) => { const l = all.filter((x) => x.where === w && x.price >= 1e6); return { label: w, n: l.length, med: median(l.map((x) => x.price)), href: l[0].mnTown ? null : homesHref(`${l[0].community}/luxury-homes`) }; }).sort((a, b) => b.n - a.n).slice(0, 20);
+const faq = [
+  ...(answer ? [{ q: 'What is the most expensive house for sale in Minnesota?', a: answer }] : []),
+  ...(big ? [{ q: 'What is the biggest house for sale in Minnesota?', a: `The largest home for sale that we track has ${big.sqft.toLocaleString('en-US')} finished square feet, in ${big.where}, listed at ${money(big.price)} (NorthstarMLS, ${day}; square footage as listed).` }] : []),
+  { q: 'What was the most expensive home ever built in Minnesota?', a: 'When it was completed in 1891, the James J. Hill House at 240 Summit Avenue in St. Paul was the largest and most expensive home in Minnesota, according to the Minnesota Historical Society, which runs it as a museum today.' },
+  { q: 'Where are the most expensive homes in the Twin Cities?', a: `By count of homes listed at $1 million or more right now: ${cityRows.slice(0, 5).map((r) => `${r.label} (${r.n})`).join(', ')} (NorthstarMLS, ${day}). See our luxury market report for where $1 million-plus homes have actually sold.` },
+  { q: 'Can I tour these homes?', a: `Yes, with an agent. Most high-end sellers ask for proof of funds or a lender's approval before a showing. Call or text ${site.phone} and we'll set it up.` },
+];
+---
+<FeedTopicPage path="/most-expensive-homes-for-sale-minnesota" crumb="Most expensive homes for sale in Minnesota" at={data.at} noindex={!!data.preview || !top}
+  title={`Most Expensive Homes for Sale in Minnesota (${day ? new Date(data.at!).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/Chicago' }) : 'Now'}) | ${site.name}`}
+  description={answer || 'The most expensive and largest homes for sale in Minnesota right now, from NorthstarMLS.'}
+  eyebrow="Luxury homes" h1="The most expensive homes for sale in Minnesota" answer={answer}
+  lede={`Ranked by list price, plus the largest homes by finished square feet, from active NorthstarMLS listings in the Twin Cities communities on this site and the Greater Minnesota towns we track, updated ${day}. Every $1 million-plus home: <a href="/luxury-homes-for-sale-mn">luxury homes for sale</a>. Where they actually sell: <a href="${luxuryHref('market-report')}">luxury market report</a>.`}
+  tables={[{ h: 'Where $1 million-plus homes are listed', col: 'City', rows: cityRows }]}
+  note={`Active NorthstarMLS listings at $1 million or more, ${day}, homes only (no land), Huerkamp Home Group's count. Square footage is finished square feet as entered in the listing. Greater Minnesota homes outside our area: we connect you with a trusted local agent.`}
+  shown={byPrice.slice(0, 24)} shownH="The 24 most expensive homes for sale now"
+  ask={{ eyebrow: 'Private showings', h2: 'See the homes <em>others can’t get into.</em>', p: 'Tell us your price range and what you want, and we’ll line up showings and let you know about luxury homes before they’re on the market.', interest: 'Luxury homes, most expensive', msg: 'Price range, areas, timing (optional)' }}
+  faq={faq} faqH="Minnesota's most expensive homes"
+  links={[['Luxury homes for sale in Minnesota', '/luxury-homes-for-sale-mn'], ['Luxury market report', luxuryHref('market-report')], ['Lakefront luxury homes', luxuryHref('lakefront')], ['Summit Avenue, St. Paul', '/summit-avenue-st-paul'], ['What $1 million buys in the suburbs', '/blog/what-1-million-buys-twin-cities-suburbs']]}>
+  {bySize.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">By size</p><h2>The largest homes for sale</h2><p>Ranked by finished square feet as listed.</p></div>
+        <div data-idx><ul class="lcards">{bySize.slice(0, 12).map((l) => <ListingCard l={l} href={l.mnTown ? `/homes/listing?mls=${encodeURIComponent(l.mls)}` : undefined} />)}</ul></div>
+        <IdxDisclosure at={data.at} />
+      </div>
+    </section>
+  )}
+</FeedTopicPage>
