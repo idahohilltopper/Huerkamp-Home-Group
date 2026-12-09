@@ -7,6 +7,7 @@ import PageHero from '../../components/PageHero.astro';
 import HomesStrip from '../../components/HomesStrip.astro';
 import LuxuryReportSignup from '../../components/LuxuryReportSignup.astro';
 import GuidePromo from '../../components/GuidePromo.astro';
+import MonthlyUpdate from '../../components/MonthlyUpdate.astro';
 import { cityPhotos, duskPhoto } from '../../data/hero-photos';
 import { site } from '../../data/site';
 import { luxury, area, AREA_SLUGS, luxuryHref, change, money, TEAM_LUXURY } from '../../data/luxury';
@@ -23,7 +24,10 @@ const S = L.sales;
 const s = a.s;
 const n = a.c.name;
 const others = AREA_SLUGS.filter((x) => x !== slug).map((x) => area(x, L)).filter((o) => o.c);
-const indexable = !L.preview && ((s?.now?.sold ?? 0) >= 10 || a.homes.length >= 3);
+const indexable = !L.preview && ((s?.now?.sold ?? 0) >= 8 || a.homes.length >= 3);
+// The monthly update (MonthlyUpdate): this town's $1M+ sales month by month.
+const byMonth = Object.fromEntries((s?.monthly ?? []).map((x: any) => [x.month, x]));
+const months: string[] = (s?.monthly ?? S?.monthly ?? []).map((x: any) => x.month);
 const topBand = s ? BANDS.map(([label], i) => ({ label, n: s.bands[i] })).sort((x, y) => y.n - x.n)[0] : null;
 const share = s?.now?.sold && S?.now?.sold ? Math.round((1000 * s.now.sold) / S.now.sold) / 10 : null;
 
@@ -45,8 +49,14 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
   {faq.length > 0 && <script slot="head" type="application/ld+json" set:html={ld} />}
   <PageHero photo={cityPhotos[slug] ?? duskPhoto} eyebrow={`${n} luxury real estate`} title={`Luxury homes in ${n}, MN`} lede={lede} />
 
+  {s?.monthly && (
+    <MonthlyUpdate id="lxa-month" name={`${n} luxury market`} what="$1M+ homes" where={`in ${n}`} byMonth={byMonth} months={months}
+      forSale={L.at ? a.homes : null} at={L.at}
+      source={`Source: NorthstarMLS sales of $1,000,000 or more with a mailing address in ${n} (homes whose sellers asked not to be advertised and land left out), and NorthstarMLS listings of $1,000,000 or more, by Huerkamp Home Group's count.`} />
+  )}
+
   {s?.now?.sold > 0 && (
-    <section class="section" aria-labelledby="lxa-sales">
+    <section class="section section--paper" aria-labelledby="lxa-sales">
       <div class="wrap">
         <div class="head">
           <p class="eyebrow">$1M+ sales</p>
@@ -70,7 +80,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
   )}
 
   {a.homes.length > 0 && (
-    <section class="section section--paper" aria-labelledby="lxa-homes">
+    <section class="section" aria-labelledby="lxa-homes">
       <div class="wrap">
         <div class="head">
           <p class="eyebrow">For sale now</p>
@@ -81,7 +91,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
     </section>
   )}
 
-  <section class="section" aria-labelledby="lxa-place">
+  <section class="section section--paper" aria-labelledby="lxa-place">
     <div class="wrap lx-narrow prose">
       <h2 id="lxa-place">Lakes, land and the drive</h2>
       {a.lakes.length > 0 && <p>The larger lakes touching {n}: {a.lakes.map((l, i) => <>{i ? ', ' : ''}<a href={a.lakeHref(l)}>{l.name}</a> ({Math.round(l.acres).toLocaleString('en-US')} acres)</>)}. Each lake's page lists its lakefront homes for sale and recent lakefront sales.</p>}

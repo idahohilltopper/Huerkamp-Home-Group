@@ -1,0 +1,100 @@
+---
+// The monthly update on the luxury area guides (/luxury/<town>) and the big-lake pages (Lake Minnetonka, White Bear
+// Lake, Prior Lake). Jason, Dec 9, 2026: "have a monthly update on each city ... and each of those [lakes]".
+// Everything is computed at build time (the site rebuilds 4 times a day), so the update moves to the next month on its
+// own: sales by month from NorthstarMLS (src/lib/luxury-sales.mjs, src/lib/lake-sales.mjs; a month is counted from the
+// 15th of the month after, once its closings have reached the MLS), homes for sale now from the listings feed.
+// Counts and medians only: no single sold home's price or address (NorthstarMLS sold-data rules).
+import type { Listing } from '../data/listings';
+
+interface Props {
+  id: string;
+  /** "Edina", "Lake Minnetonka" */
+  name: string;
+  /** What is counted, plural: "$1M+ homes", "lakefront homes" */
+  what: string;
+  /** "in Edina", "on Lake Minnetonka" */
+  where: string;
+  /** 'YYYY-MM' -> { sold, median } for each month (missing month = no sales). */
+  byMonth: Record<string, { sold: number; median: number | null }>;
+  /** The last 24 complete months, oldest first ('YYYY-MM'). */
+  months: string[];
+  /** Homes for sale now that the update counts (null when the feed is off). */
+  forSale: Listing[] | null;
+  at: string | null;
+  source: string;
+  paper?: boolean;
+}
+const { id, name, what, where, byMonth, months, forSale, at, source, paper } = Astro.props;
+const label = (mo: string, opts: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric' }) =>
+  new Date(`${mo}-01T12:00:00Z`).toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
+const get = (mo: string | undefined) => (mo ? byMonth[mo] ?? { sold: 0, median: null } : { sold: 0, median: null });
+const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const ok = months.length >= 24;
+const last = months.at(-1);
+const m = get(last), yearAgo = get(months.at(-13));
+const sum = (a: string[]) => a.reduce((t, mo) => t + get(mo).sold, 0);
+const q = sum(months.slice(-3)), qBefore = sum(months.slice(-15, -12));
+const qFrom = ok ? label(months.at(-3)!, { month: 'long' }) : '';
+const pct = (a: number, b: number) => (b ? Math.round((100 * (a - b)) / b) : null);
+// Percentages only from a base of 10 or more: "up 200% from 1" says more than the numbers do.
+const vs = (a: number, b: number) => {
+  if (b === 0) return a ? 'none a year earlier' : 'none a year earlier either';
+  if (a === b) return `the same as a year earlier (${b})`;
+  if (b < 10) return `compared with ${b} a year earlier`;
+  const p = pct(a, b)!;
+  return p === 0 ? `about the same as a year earlier (${b})` : `${p > 0 ? 'up' : 'down'} ${Math.abs(p)}% from ${b} a year earlier`;
+};
+const now = at ? Date.parse(at) : 0;
+const fresh = (forSale ?? []).filter((l) => l.listed && now - Date.parse(l.listed) <= 30 * 864e5).length;
+const cuts = (forSale ?? []).filter((l) => (l.priceCut ?? 0) > 0).length;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const one = what.replace(/homes$/, 'home');
+const asOf = at ? new Date(at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const rows = months.slice(-12).reverse().map((mo, i, arr) => ({ mo, cur: get(mo), prev: get(months[months.length - 1 - i - 12]) }));
+const answer = [
+  `${plural(m.sold, one, what)} sold ${where} in ${label(last!)}${m.median ? ` (median ${money(m.median)})` : ''}, ${vs(m.sold, yearAgo.sold)}.`,
+  `${qFrom} through ${label(last!, { month: 'long' })}: ${q} sold, ${vs(q, qBefore)}.`,
+  forSale ? `${plural(forSale.length, `${one} is`, `${what} are`)} for sale now${forSale.length ? `: ${fresh} new in the last 30 days, ${cuts} with a lower asking price than when ${cuts === 1 ? 'it' : 'they'} listed` : ''}.` : '',
+].filter(Boolean).join(' ');
+---
+{ok && last && (
+  <section class:list={['section', { 'section--paper': paper }]} aria-labelledby={id} data-monthly-update={last}>
+    <div class="wrap mu">
+      <div class="head">
+        <p class="eyebrow">Monthly update · {label(last)}</p>
+        <h2 id={id}>{name}: {label(last)} update</h2>
+      </div>
+      <p class="mu__answer">{answer}</p>
+      <ul class="mu__kpis">
+        <li><strong>{m.sold}</strong><span>sold in {label(last, { month: 'long' })}</span></li>
+        <li><strong>{q}</strong><span>sold, {qFrom} to {label(last, { month: 'long' })}</span></li>
+        {forSale && <li><strong>{forSale.length}</strong><span>for sale now</span></li>}
+        {forSale && <li><strong>{fresh}</strong><span>new listings, last 30 days</span></li>}
+      </ul>
+      <div class="table-scroll mu__table">
+        <table class="data">
+          <caption>{what[0].toUpperCase() + what.slice(1)} sold {where}, by month</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col" class="num">Sold</th><th scope="col" class="num">Median price</th><th scope="col" class="num">Same month, year before</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row">{label(r.mo, { month: 'short', year: 'numeric' })}</th><td class="num">{r.cur.sold}</td><td class="num">{r.cur.median ? money(r.cur.median) : r.cur.sold ? 'Too few' : '–'}</td><td class="num">{r.prev.sold}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mu__note">{source} Months are calendar months by closing date. A month is added after the 15th of the next month, once its closings have reached the MLS; a median needs at least 3 sales. Homes for sale as of {asOf}. Updated automatically every month.</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .mu__answer { max-width: 52rem; margin-bottom: 1.25rem; font-size: 1.1rem; }
+  .mu__kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; }
+  .mu__kpis li { padding: 1.1rem 1.1rem 1rem; background: #fff; border-top: 3px solid var(--crimson); }
+  .mu__kpis strong { display: block; font: 400 clamp(1.7rem, 3vw, 2.2rem)/1.05 var(--serif-display); color: var(--ink); }
+  .mu__kpis span { display: block; margin-top: .35rem; font-size: .9rem; color: var(--text-soft); }
+  .mu__table { margin-top: 1.75rem; max-width: 44rem; }
+  .mu__table caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+  .mu__note { max-width: 52rem; margin-top: 1rem; font-size: .85rem; color: var(--text-soft); }
+</style>

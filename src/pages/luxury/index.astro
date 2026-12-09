@@ -20,7 +20,7 @@ import '../../styles/luxury.css';
 const L = await luxury;
 const S = L.sales;
 const has = !!S?.now?.sold;
-const areas = AREA_SLUGS.map((slug) => area(slug, L)).filter((a) => a.c);
+const areas = AREA_SLUGS.map((slug) => area(slug, L)).filter((a) => a.c).sort((x, y) => (y.s?.now?.sold ?? 0) - (x.s?.now?.sold ?? 0));
 const agents = LUXURY_AGENT_SLUGS.map((s) => members.find((m) => m.profileUrl.endsWith(`/${s}`))).filter(Boolean) as typeof members;
 const VIDEOS = ['GViw2yDwyfQ', 'aPuiaslqZBs', 'hGHkxegZErw', 'vSg7TyYObBw', 'j7pRPRYl288', 'GQbZJjTV5i0'];
 const videos = VIDEOS.map((id) => longVideos.find((v) => v.id === id)).filter(Boolean) as typeof longVideos;
@@ -130,7 +130,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
       <div class="head">
         <p class="eyebrow">Buying a $1M+ home</p>
         <h2 id="lx-buy">The Twin Cities' $1 million homes, <em>town by town.</em></h2>
-        <p>Guides to the towns with the most $1 million-plus sales: what sold, what's for sale now, the lakes and the drive.</p>
+        <p>A guide to every Twin Cities town with real $1 million-plus activity, each with a monthly update: what sold last month, what's for sale now, the lakes and the drive. Monthly lake updates too: <a href="/lake-homes/lake-minnetonka">Lake Minnetonka</a>, <a href="/lake-homes/white-bear-lake">White Bear Lake</a>, <a href="/lake-homes/lower-prior-lake">Lower Prior Lake</a> and <a href="/lake-homes/upper-prior-lake">Upper Prior Lake</a>.</p>
       </div>
       <ul class="lx-areas">
         {areas.map((a) => (

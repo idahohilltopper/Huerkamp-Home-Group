@@ -521,6 +521,21 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     ok('Luxury: most expensive and Summit Avenue pages', r1?.status() === 200 && /most expensive home for sale/i.test(t1) && r2?.status() === 200 && /James J\. Hill House/.test(t2) && /1006 Summit/.test(t2),
       `most expensive: ${r1?.status()}, Summit Avenue: ${r2?.status()}`);
   });
+  await step('Monthly updates: luxury towns and big lakes', async () => {
+    // MonthlyUpdate on /luxury/<town> (50 towns, Dec 9, 2026) and the Lake Minnetonka, White Bear Lake and Prior Lake pages.
+    // Where a page has its sales snapshot, the monthly update must be there too (a build without sales data has neither).
+    const out = [];
+    let bad = false;
+    for (const [path, snapSel] of [['/luxury/edina', '#lxa-sales'], ['/luxury/victoria', '#lxa-sales'], ['/lake-homes/lake-minnetonka', '#sales-title'], ['/lake-homes/white-bear-lake', '#sales-title'], ['/lake-homes/lower-prior-lake', '#sales-title']]) {
+      const r = await p.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+      const snap = await p.locator(snapSel).count();
+      const mu = await p.locator('[data-monthly-update]').count();
+      const rows = mu ? await p.locator('[data-monthly-update] tbody tr').count() : 0;
+      if (r?.status() !== 200 || (snap && (!mu || rows !== 12))) bad = true;
+      out.push(`${path}: ${r?.status()}, ${mu ? `update ${await p.getAttribute('[data-monthly-update]', 'data-monthly-update')} (${rows} months)` : snap ? 'update MISSING' : 'no sales data'}`);
+    }
+    ok('Monthly updates: luxury towns and big lakes', !bad, out.join('; '));
+  });
   await step('Old listing link', async () => {
     // A /homes/<address>-<MLS #> page that no longer exists (src/pages/404.astro → /listings/property?gone=).
     const r = await p.goto(BASE + '/homes/1-test-street-burnsville-mn-55337-0000001', { waitUntil: 'domcontentloaded' });

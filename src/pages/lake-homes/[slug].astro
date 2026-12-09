@@ -3,6 +3,7 @@
 // communities), size and shoreline from the Minnesota DNR, the communities around it and the lakes nearby.
 import lakeShapes from '../../data/geo/lake-list.geojson?raw';
 import { loadLakeSales } from '../../lib/lake-sales.mjs';
+import MonthlyUpdate from '../../components/MonthlyUpdate.astro';
 import { SOLD_DISCLAIMER } from '../../lib/sold.mjs';
 import SoldHomes from '../../components/SoldHomes.astro';
 import { OWN } from '../../data/search';
@@ -58,6 +59,9 @@ const day = homesData.at ? new Date(homesData.at).toLocaleDateString('en-US', { 
 // Sales snapshot (src/lib/lake-sales.mjs): lakefront homes sold on this lake, last 12 complete months vs the 12 before.
 const sales = await loadLakeSales();
 const snap = sales.mode === 'off' || (sales.failed ?? []).includes(l.slug) ? null : (sales.lakes[l.slug] ?? { now: { sold: 0, median: null }, before: { sold: 0, median: null } });
+// Monthly update on the big lakes Jason named (Dec 9, 2026: Lake Minnetonka, White Bear Lake and Prior Lake).
+const MONTHLY_LAKES = ['lake-minnetonka', 'white-bear-lake', 'lower-prior-lake', 'upper-prior-lake'];
+const monthly = snap && MONTHLY_LAKES.includes(l.slug) && (sales as any).months?.length && (snap as any).months ? { months: (sales as any).months as string[], byMonth: (snap as any).months } : null;
 const homesWord = (n: number) => (n === 1 ? 'lakefront home' : 'lakefront homes');
 const change = snap?.now.median && snap.before.median ? Math.round(((snap.now.median - snap.before.median) / snap.before.median) * 100) : null;
 const salesAnswer = snap
@@ -120,6 +124,12 @@ const ld = JSON.stringify([
       <AreaMap geojson={mapShapes} info={lakeInfo} mode="focus" focus={l.slug} label="Hover a lake" height="440px" />
     </div>
   </section>
+
+  {monthly && (
+    <MonthlyUpdate id="month-title" name={l.name} what="lakefront homes" where={`on ${l.name}`} byMonth={monthly.byMonth} months={monthly.months}
+      forSale={onLake} at={homesData.at} paper
+      source={`Source: NorthstarMLS: homes the MLS marks as lakefront, inside 200 meters of the DNR shoreline of ${l.name} (land and lots, and homes whose sellers asked not to be advertised, left out), by Huerkamp Home Group's count.`} />
+  )}
 
   {snap && (
     <section class="section section--paper" aria-labelledby="sales-title">

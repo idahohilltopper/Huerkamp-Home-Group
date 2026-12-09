@@ -64,11 +64,14 @@ export function summarize(sales, w = windows()) {
   for (const s of [...now, ...before]) {
     const slug = citySlug(s.city);
     if (!slug) continue;
-    const c = (byCity[slug] ??= { now: [], before: [], bands: BANDS.map(() => 0) });
+    const c = (byCity[slug] ??= { now: [], before: [], bands: BANDS.map(() => 0), byMonth: {} });
     c[span(s)].push(s.price);
+    (c.byMonth[s.date.slice(0, 7)] ??= []).push(s.price);
     if (span(s) === 'now') c.bands[BANDS.findIndex(([, lo, hi]) => s.price >= lo && s.price < hi)]++;
   }
-  const cities = Object.fromEntries(Object.entries(byCity).map(([slug, c]) => [slug, { now: stat(c.now), before: stat(c.before), bands: c.bands }]));
+  const cities = Object.fromEntries(Object.entries(byCity).map(([slug, c]) => [slug, { now: stat(c.now), before: stat(c.before), bands: c.bands,
+    // Month by month (the 24 months, oldest first) for the guides' monthly update (Jason, Dec 9, 2026).
+    monthly: w.months.map((mo) => ({ month: mo, ...stat(c.byMonth[mo] ?? []) })) }]));
   const bands = BANDS.map(([label, lo, hi]) => ({ label, now: now.filter((s) => s.price >= lo && s.price < hi).length, before: before.filter((s) => s.price >= lo && s.price < hi).length }));
   return { through: w.through, from: w.from, beforeFrom: w.beforeFrom, beforeThrough: w.beforeThrough, now: stat(now.map((s) => s.price)), before: stat(before.map((s) => s.price)), monthly, bands, cities };
 }
@@ -86,7 +89,7 @@ export function loadLuxurySales() {
     if (existsSync(CACHE)) {
       try {
         const old = JSON.parse(readFileSync(CACHE, 'utf8'));
-        if (old.through === w.through && old.version === 1 && Date.now() - Date.parse(old.at) < WEEK) return old;
+        if (old.through === w.through && old.version === 2 && Date.now() - Date.parse(old.at) < WEEK) return old;
       } catch { /* download again */ }
     }
     try {
@@ -111,14 +114,14 @@ export function loadLuxurySales() {
       const status = { records: raw.size, kept: sales.length, pages, seconds: Math.round((Date.now() - started) / 1000) };
       if (pages > 80) status.truncated = true;
       console.log(`Luxury sales: ${raw.size} $1M+ sold records, ${sales.length} kept (${status.seconds} s)`);
-      const out = { version: 1, at: new Date().toISOString(), mode, ...summarize(sales, w), status };
+      const out = { version: 2, at: new Date().toISOString(), mode, ...summarize(sales, w), status };
       mkdirSync(new URL('.cache-keep/', root), { recursive: true });
       writeFileSync(CACHE, JSON.stringify(out));
       return out;
     } catch (err) {
       try {
         const old = JSON.parse(readFileSync(CACHE, 'utf8'));
-        if (old.version === 1) { console.error(`Luxury sales: download failed (${err.message}); keeping the snapshot from ${old.at}`); return { ...old, status: { ...old.status, keptOlder: true, error: err.message } }; }
+        if (old.version >= 1) { console.error(`Luxury sales: download failed (${err.message}); keeping the snapshot from ${old.at}`); return { ...old, status: { ...old.status, keptOlder: true, error: err.message } }; }
       } catch { /* none */ }
       console.error(`Luxury sales: download failed, building without the snapshot: ${err.message}`);
       return { ...empty, status: { error: err.message } };

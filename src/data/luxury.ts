@@ -12,11 +12,20 @@ export const TEAM_LUXURY = 'sold 40+ homes over $1 million since 2020';
 /** Luxury leads go to Colin and Brooke (Jason, Nov 30, 2026); see LUXURY_AGENTS in src/lib/lead.mjs. */
 export const LUXURY_AGENT_SLUGS = ['colin-manson', 'brooke-huerkamp'];
 
-/** Area guides: the towns with the most $1M+ sales in the Twin Cities (NorthstarMLS, 12 months to Oct 2026), by the
- *  MLS address city. A guide is kept out of Google when its town has too little to say (see indexable). */
+/** Area guides: every Twin Cities town with real $1M+ activity, by the MLS address city (NorthstarMLS, the 12 months to
+ *  Oct 2026 and the 12 before). The first 20 (Nov 30, 2026) had the most $1M+ sales; Jason, Dec 9, 2026 ("every high-end
+ *  city in the entire Twin Cities") added every town with 8+ $1M+ sales in the latest 12 months, 10+ in the year before,
+ *  or 5+ at a median $1M+ sale price of $1.5M or more. A guide stays out of Google while its town has too little to say
+ *  (indexable in the page). Towns whose homes carry a neighboring town's mailing address (Deephaven, Woodland,
+ *  Minnetonka Beach, Tonka Bay, Dellwood) are counted under that town, the way the MLS records them. */
 export const AREA_SLUGS = ['edina', 'minneapolis', 'wayzata', 'plymouth', 'excelsior', 'eden-prairie', 'prior-lake', 'saint-paul',
   'minnetonka', 'medina', 'chanhassen', 'orono', 'stillwater', 'mound', 'maple-grove', 'north-oaks', 'lakeville', 'lake-elmo',
-  'minnetrista', 'woodbury'];
+  'minnetrista', 'woodbury',
+  // Added Dec 9, 2026 (in order of $1M+ sales, 12 months to Oct 2026)
+  'victoria', 'chaska', 'shoreview', 'ham-lake', 'shorewood', 'golden-valley', 'forest-lake', 'st-louis-park',
+  'inver-grove-heights', 'corcoran', 'hopkins', 'white-bear-lake', 'eagan', 'andover', 'bloomington', 'mendota-heights',
+  'afton', 'shakopee', 'sunfish-lake', 'long-lake', 'roseville', 'greenwood', 'blaine', 'mahtomedi', 'spring-park', 'waconia',
+  'hastings', 'independence', 'grant', 'arden-hills'];
 
 export const luxuryHref = (slug = '') => `/luxury${slug ? `/${slug}` : ''}`;
 export const community = (slug: string) => communities.find((c) => c.slug === slug) as Community;

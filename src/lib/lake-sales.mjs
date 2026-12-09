@@ -72,6 +72,7 @@ export function windows(at = new Date()) {
   // (same rule as src/lib/luxury-sales.mjs, Dec 1, 2026).
   const y = at.getUTCFullYear(), m = at.getUTCMonth() - (at.getUTCDate() < 15 ? 1 : 0);
   return { now: [d(y - 1, m), d(y, m)], before: [d(y - 2, m), d(y - 1, m)],
+    months: Array.from({ length: 24 }, (_, i) => d(y, m - 24 + i).slice(0, 7)),
     label: new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     fromLabel: new Date(Date.UTC(y - 1, m, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) };
 }
@@ -90,7 +91,7 @@ export function loadLakeSales() {
     if (existsSync(CACHE)) {
       try {
         const old = JSON.parse(readFileSync(CACHE, 'utf8'));
-        if (old.through === w.label && old.version === 2 && Date.now() - Date.parse(old.at) < WEEK) return old;
+        if (old.through === w.label && old.version === 3 && Date.now() - Date.parse(old.at) < WEEK) return old;
       } catch { /* download again */ }
     }
     try {
@@ -133,13 +134,19 @@ export function loadLakeSales() {
         const x = Number(l.map?.longitude), y = Number(l.map?.latitude);
         if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
         const span = date >= w.now[0] ? 'now' : 'before';
-        for (const s of lakesAt(x, y)) ((prices[s] ??= { now: [], before: [] })[span]).push(price);
+        for (const s of lakesAt(x, y)) {
+          const p = (prices[s] ??= { now: [], before: [], byMonth: {} });
+          p[span].push(price);
+          (p.byMonth[date.slice(0, 7)] ??= []).push(price);
+        }
         kept++;
       }
-      const lakes = Object.fromEntries(Object.entries(prices).filter(([s]) => !failed.has(s)).map(([s, p]) => [s, { now: stat(p.now), before: stat(p.before) }]));
+      const lakes = Object.fromEntries(Object.entries(prices).filter(([s]) => !failed.has(s)).map(([s, p]) => [s, { now: stat(p.now), before: stat(p.before),
+        // Sales by month ('YYYY-MM' -> {sold, median}), only months with a sale, for the monthly update on the lake pages.
+        months: Object.fromEntries(Object.entries(p.byMonth).sort().map(([mo, a]) => [mo, stat(a)])) }]));
       console.log(`Lake sales: ${raw.size} sold records in the shoreline zones, ${kept} lakefront homes kept, ${Object.keys(lakes).length} lakes with sales, ${failed.size} lakes failed${firstError ? ` (${firstError})` : ''} (${Math.round((Date.now() - started) / 1000)} s)`);
       const status = { records: raw.size, kept, lakesWithSales: Object.keys(lakes).length, requests: jobs.length, failedLakes: failed.size, firstError, seconds: Math.round((Date.now() - started) / 1000) };
-      const out = { version: 2, at: new Date().toISOString(), mode, through: w.label, from: w.fromLabel, lakes, failed: [...failed], status };
+      const out = { version: 3, at: new Date().toISOString(), mode, through: w.label, from: w.fromLabel, months: w.months, lakes, failed: [...failed], status };
       mkdirSync(new URL('.cache-keep/', root), { recursive: true });
       writeFileSync(CACHE, JSON.stringify(out));
       return out;
@@ -147,7 +154,7 @@ export function loadLakeSales() {
       // Keep an older snapshot for the same months if there is one (it's at most a few weeks old), otherwise none.
       try {
         const old = JSON.parse(readFileSync(CACHE, 'utf8'));
-        if (old.through === w.label && old.version === 2) { console.error(`Lake sales: download failed (${err.message}); keeping the snapshot from ${old.at}`); return { ...old, status: { ...old.status, keptOlder: true, error: err.message } }; }
+        if (old.through === w.label && old.version >= 2) { console.error(`Lake sales: download failed (${err.message}); keeping the snapshot from ${old.at}`); return { ...old, status: { ...old.status, keptOlder: true, error: err.message } }; }
       } catch { /* no older snapshot */ }
       console.error(`Lake sales: download failed, building without the snapshot: ${err.message}`);
       return { ...empty, status: { error: err.message } };
