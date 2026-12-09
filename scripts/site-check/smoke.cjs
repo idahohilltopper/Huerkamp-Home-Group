@@ -534,7 +534,8 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const out = [];
     let bad = false;
     for (const [path, snapSel] of [['/luxury/edina', '#lxa-sales'], ['/luxury/victoria', '#lxa-sales'], ['/lake-homes/lake-minnetonka', '#sales-title'], ['/lake-homes/white-bear-lake', '#sales-title'], ['/lake-homes/lower-prior-lake', '#sales-title']]) {
-      const r = await p.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+      // 'load', not 'domcontentloaded': Firefox aborts the next goto (NS_BINDING_ABORTED) while a lake page's map is still loading.
+      const r = await p.goto(BASE + path, { waitUntil: 'load' });
       const snap = await p.locator(snapSel).count();
       const mu = await p.locator('[data-monthly-update]').count();
       const rows = mu ? await p.locator('[data-monthly-update] tbody tr').count() : 0;
