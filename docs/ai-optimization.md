@@ -130,3 +130,9 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Checked:** /communities/farmington uses the shared "Living in Farmington, MN" title and sourced FAQ templates (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update; Census ACS property tax). Farmington isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
 - **Changed:** the 2022 post /blog/living-in-farmington-mn now also links "Farmington, MN homes for sale" (/homes-for-sale/farmington) next to its guide link, so "homes for sale" wording points to the page that owns that search.
 - **Why it helps:** one job per page; no new facts.
+
+## 2026-12-08: city priority: Edina (link added); next city: bloomington
+- **Checked:** /communities/edina uses the shared "Living in Edina, MN" title and sourced FAQ templates (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update; Census ACS property tax). Edina isn't in src/data/sale-rules.ts, so the "we haven't confirmed a city inspection requirement" wording stays.
+- **Changed:** /blog/edina-mn-driving-tour now also links "Edina, MN homes for sale" (/homes-for-sale/edina) next to its guide link, so "homes for sale" wording points to the page that owns that search.
+- **Why it helps:** one job per page; no new facts.
+- **Checked:** preflight passed.

@@ -14,7 +14,7 @@ youtube: "vSg7TyYObBw"
 
 ## Why people choose Edina
 
-It comes down to location: about **eight miles from downtown Minneapolis**, with about **53,000 residents**, walkability, and a ton of shopping and dining. People often stay for generations, and when people don't move out, demand stays high. See our [Edina community guide](/communities/edina) for current prices.
+It comes down to location: about **eight miles from downtown Minneapolis**, with about **53,000 residents**, walkability, and a ton of shopping and dining. People often stay for generations, and when people don't move out, demand stays high. See our [Edina community guide](/communities/edina) for current prices, or browse [Edina, MN homes for sale](/homes-for-sale/edina).
 
 ## 50th & France
 
