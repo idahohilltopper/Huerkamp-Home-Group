@@ -136,3 +136,8 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Changed:** /blog/edina-mn-driving-tour now also links "Edina, MN homes for sale" (/homes-for-sale/edina) next to its guide link, so "homes for sale" wording points to the page that owns that search.
 - **Why it helps:** one job per page; no new facts.
 - **Checked:** preflight passed.
+
+## 2026-12-09: city priority: Bloomington (link added); next city: minneapolis
+- **Checked:** /communities/bloomington uses the shared "Living in Bloomington, MN" title and sourced FAQ templates. Bloomington is in src/data/sale-rules.ts (time-of-sale housing inspection, city source), so that answer is sourced.
+- **Changed:** /blog/living-in-bloomington-mn now also links "Bloomington, MN homes for sale" (/homes-for-sale/bloomington) next to its guide link, so "homes for sale" wording points to the page that owns that search.
+- **Why it helps:** one job per page; no new facts.
