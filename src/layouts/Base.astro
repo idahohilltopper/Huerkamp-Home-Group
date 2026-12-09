@@ -138,7 +138,12 @@ const pageTitle = title.length > 60 && title.endsWith(brandEnd) ? title.slice(0,
     function report(kind,msg,src,line){try{if(n++>=5||!msg)return;if(src&&src.indexOf(own)!==0&&src.indexOf('/')!==0)return;if(/ResizeObserver loop|^Script error\.?$|MetaMask|ethereum|web3|__firefox__|DarkReader|due to access control checks|Load failed|AbortError|chrome-extension:|moz-extension:|safari-extension:/i.test(msg))return;
       var b=JSON.stringify({kind:kind,msg:String(msg).slice(0,300),src:src||'',line:line||0,page:location.pathname,width:innerWidth});
       if(navigator.sendBeacon)navigator.sendBeacon('/api/client-error',new Blob([b],{type:'application/json'}));else fetch('/api/client-error',{method:'POST',body:b,keepalive:true});}catch(e){}}
-    function reloadOnce(msg){try{var k='hhg-reloaded',t=+sessionStorage.getItem(k)||0;if(Date.now()-t>600000){sessionStorage.setItem(k,String(Date.now()));report('stale',msg,'',0);location.reload();return true}}catch(e){}return false}
+    // Dec 9, 2026: in Firefox, leaving a page while its map was still loading cancels the download, which looked like a
+    // failed file and reloaded the page being left (the visitor's click was lost; the Firefox site check saw
+    // NS_BINDING_ABORTED). Once the visitor is leaving, a cancelled file is not a reason to reload (a tel: or mailto:
+    // link also fires beforeunload without leaving, so this lapses after 5 seconds).
+    var leaving=false;function bye(){leaving=true;setTimeout(function(){leaving=false},5000)}addEventListener('beforeunload',bye);addEventListener('pagehide',bye);addEventListener('pageshow',function(){leaving=false});
+    function reloadOnce(msg){if(leaving)return true;try{var k='hhg-reloaded',t=+sessionStorage.getItem(k)||0;if(Date.now()-t>600000){sessionStorage.setItem(k,String(Date.now()));report('stale',msg,'',0);location.reload();return true}}catch(e){}return false}
     window.hhgReport=report;window.hhgReloadOnce=reloadOnce;
     // A lead form sent before the page's scripts are ready (a slow phone, a listing with many photos) would fall back
     // to the browser's own form handling: the page reloads, the request is lost and the details land in the address.
