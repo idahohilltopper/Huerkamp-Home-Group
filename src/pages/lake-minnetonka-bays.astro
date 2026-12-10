@@ -8,7 +8,9 @@
 // shoreline (the lake page's rule), each assigned to the nearest basin. Fair housing: water, land and homes only.
 import FeedTopicPage from '../components/FeedTopicPage.astro';
 import AreaMap from '../components/AreaMap.astro';
-import { listingsData, median, money, type Listing } from '../data/listings';
+import { listingsData, median, type Listing } from '../data/listings';
+// Exact dollars everywhere on this page (the listings helper shortens round numbers to "$2.3 million").
+const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 import { site } from '../data/site';
 import { luxuryHref } from '../data/luxury';
 import bayData from '../data/geo/minnetonka-bays.geojson?raw';
@@ -50,7 +52,7 @@ const cheapest = listed.length ? [...listed].sort((a, b) => (a.lo ?? 0) - (b.lo 
 const info = Object.fromEntries(rows.map((r) => [r.slug, { name: r.name, detail: `${fmt(r.acres)} acres${r.contour ? ` · depth contours to ${r.contour} ft` : ''}${onLake.length ? ` · ${r.n} ${r.n === 1 ? 'home' : 'homes'} for sale` : ''}`, href: `#bay-${r.slug}` }]));
 const geo = { type: 'FeatureCollection' as const, features: bays.features.map((f) => ({ type: 'Feature' as const, properties: { slug: f.properties.slug }, geometry: f.geometry })) };
 
-const answer = `Lake Minnetonka covers ${fmt(DNR.acres)} acres with ${DNR.shoreMiles} miles of shoreline, a maximum depth of ${DNR.maxDepth} feet and an average depth of ${DNR.meanDepth} feet, according to the Minnesota DNR, which divides it into ${rows.length} named basins: the two big open-water basins, Lower Lake and Upper Lake, and ${rows.length - 2} bays and smaller lakes.${onLake.length ? ` ${onLake.length} lakefront homes are for sale on the lake as of ${day}, most on ${listed.slice(0, 3).map((r) => r.name).join(', ')}.` : ''}`;
+const answer = `Lake Minnetonka covers ${fmt(DNR.acres)} acres with ${DNR.shoreMiles} miles of shoreline, a maximum depth of ${DNR.maxDepth} feet and an average depth of ${DNR.meanDepth} feet, according to the Minnesota DNR, which divides it into ${rows.length} named basins: the two big open-water basins, Lower Lake and Upper Lake, and ${rows.length - 2} bays and smaller lakes.${onLake.length ? ` ${onLake.length} lakefront homes are for sale on the lake as of ${day}, the most on ${listed.slice(0, 3).map((r) => `${r.name} (${r.n})`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''}`;
 const faq = [
   { q: 'How many bays does Lake Minnetonka have?', a: `The Minnesota DNR divides Lake Minnetonka into ${rows.length} named basins: ${rows.map((r) => r.name).join(', ')}.` },
   { q: 'How deep is Lake Minnetonka?', a: `The DNR lists a maximum depth of ${DNR.maxDepth} feet and an average depth of ${DNR.meanDepth} feet. About ${fmt(DNR.littoral)} of its ${fmt(DNR.acres)} acres are littoral area, the shallow water 15 feet deep or less.${deepest ? ` On the DNR's depth map the deepest contour line, ${deepest.contour} feet, is in ${deepest.name}.` : ''}` },
