@@ -12,7 +12,7 @@ youtube: "JXbxSOZnccM"
 ---
 **Most people think Bloomington is just a suburb with a big mall. That's not the whole story. It's one of the largest cities in Minnesota, a favorite for buyers who want to be close to Minneapolis without living in it, and east and west Bloomington feel completely different. Here's what it's really like.**
 
-Prices are as of my video above (April 2026). See our [Bloomington community guide](/communities/bloomington) for current numbers.
+Prices are as of my video above (April 2026). See our [Bloomington community guide](/communities/bloomington) for current numbers, or browse [Bloomington, MN homes for sale](/homes-for-sale/bloomington).
 
 ## What Bloomington is
 
