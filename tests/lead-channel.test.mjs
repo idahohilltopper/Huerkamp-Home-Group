@@ -25,7 +25,15 @@ test('Google Ads lead: tag, note, campaign fields, source unchanged', () => {
   assert.ok(e.person.tags.includes('Google Ads'));
   assert.match(e.message, /Lead channel: Google Ads/);
   assert.deepEqual(e.campaign, { source: 'google', medium: 'cpc', campaign: 'Sellers', term: 'sell my house' });
-  assert.equal(e.source, CHANNEL_SOURCES ? `${SOURCE} - Google Ads` : SOURCE);
+  assert.equal(e.source, `${SOURCE} - Google Ads`);
+});
+
+test('sources: only Google Ads and Facebook Ads change it', () => {
+  assert.deepEqual(CHANNEL_SOURCES, ['Google Ads', 'Facebook Ads']);
+  assert.equal(lead({ last: { utm_source: 'facebook', utm_medium: 'paid' } }).source, `${SOURCE} - Facebook Ads`);
+  for (const t of [{ fbclid: 'x' }, { ref: 'www.google.com' }, { ref: 'www.zillow.com' }, { utm_source: 'newsletter' }, {}]) assert.equal(lead({ last: t }).source, SOURCE);
+  assert.equal(lead(null).source, SOURCE);
+  assert.equal(buildEvent({ form: 'youtube', fields: { firstName: 'Pat', lastName: 'Jones', email: 'pat@example.com' }, elapsed: 9000, src: { last: { gclid: 'x' } } }).event.source, 'YouTube - Living in Minneapolis');
 });
 
 test('no source data: Direct; hot signals carry none', () => {

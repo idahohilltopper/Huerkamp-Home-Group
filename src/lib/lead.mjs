@@ -17,9 +17,12 @@ export const PAST_SOURCES = ['huerkamphomegroup.com'];
 // Base.astro, "hhg-src": the first in the last 90 days and the latest) and sends them with the form. The latest arrival
 // decides the channel; both go in the note, and the latest also in Follow Up Boss's campaign fields (utm source,
 // medium, campaign, term, content). The channel is added as a tag (e.g. "Google Ads"), and also as the lead source
-// ("huerkamphomes.com - Google Ads") once CHANNEL_SOURCES is on: Follow Up Boss routes leads by source (Admin > Lead
-// Flow), and a source it doesn't know can end up ignored (Nov 7, 2026), so turn it on only after Jason adds them there.
-export const CHANNEL_SOURCES = false;
+// ("huerkamphomes.com - Google Ads") for the channels in CHANNEL_SOURCES: Follow Up Boss routes leads by source (Admin >
+// Lead Flow), and a source it doesn't know can end up ignored (Nov 7, 2026).
+// Jason added these two sources in Follow Up Boss Lead Flow and asked to switch them on (Dec 10, 2026). Only these
+// channels change the source; every other lead (SEO, Facebook posts, direct, referrals...) stays "huerkamphomes.com"
+// with its channel as a tag. Add a channel here only after its source exists in Lead Flow.
+export const CHANNEL_SOURCES = ['Google Ads', 'Facebook Ads'];
 const SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'ref', 'landing', 'at'];
 const touch = (t) => (t && typeof t === 'object' ? Object.fromEntries(SRC_KEYS.filter((k) => t[k]).map((k) => [k, String(t[k]).replace(/\s+/g, ' ').trim().slice(0, 200)])) : null);
 /** The marketing channel of one arrival: Google Ads, Facebook Ads, SEO (organic search), ... (exported for tests). */
@@ -249,7 +252,7 @@ export function buildEvent(input, meta = {}) {
   const message = [`${cfg.label}${title ? ` on "${clean(title, 200)}"` : ''}`, ...details].join('\n');
 
   const event = {
-    source: cfg.source ?? (CHANNEL_SOURCES && channel && channel !== 'Direct' ? `${SOURCE} - ${channel.replace(/^(Referral|Campaign): .*/, '$1')}` : SOURCE),
+    source: cfg.source ?? (CHANNEL_SOURCES.includes(channel) ? `${SOURCE} - ${channel}` : SOURCE),
     system: 'HuerkampHomeGroupWebsite',
     type,
     message,
