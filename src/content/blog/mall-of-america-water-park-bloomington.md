@@ -1,8 +1,9 @@
 ---
 title: "The Mall of America Water Park: What It Means for Bloomington Homes"
-description: "Mystery Cove, a 143,000-square-foot indoor water park with a retractable roof, opens at the Mall of America in 2029. Why it took 40 years, how it's paid for, and what to watch in Bloomington, Richfield, Eagan and south Minneapolis."
+description: "December 2026 update: Mystery Cove, the 143,000-square-foot Mall of America water park, still needs final approval; 2029 is the target. Why it took 40 years, how it's paid for, and what to watch in Bloomington, Richfield, Eagan and south Minneapolis."
 path: "mall-of-america-water-park-bloomington"
 date: 2026-03-07
+updated: 2026-12-10
 author: "Jason Huerkamp"
 categories: ["Neighborhoods", "Buyer"]
 tags: ["Mall of America", "Bloomington", "development", "investing"]
@@ -10,6 +11,8 @@ communities: ["bloomington", "richfield", "eagan", "minneapolis"]
 cover: { src: "/blog/mall-of-america-water-park-bloomington/cover.webp", width: 1280, height: 720, alt: "Why the Mall of America water park will change Minneapolis", thumb: "/blog/mall-of-america-water-park-bloomington/cover-640.webp" }
 youtube: "KrbsHuJv2Dw"
 ---
+> **December 2026 update:** As of November 2026, the Mystery Cove water park "is not yet fully approved," according to Bloomington's official tourism site. The City Council and Port Authority approved the tax increment financing (TIF) plan in late 2025, but "this vote did not commit the city to the project": a final redevelopment agreement still has to be approved before it can go ahead. If it is approved, "construction could begin as early as 2026, with a targeted opening in 2029." The plan is unchanged: about 143,000 square feet with a wave pool, a lazy river, roughly 30 slides and rides and a retractable roof ([Bloomington Convention & Visitors Bureau, Mall of America Waterpark Project](https://www.bloomingtonmn.org/mall-of-america-water-park/), updated Nov. 12, 2026). The rest of this post is as written in March 2026.
+
 **Picture walking from Nordstrom straight into a wave pool: no coat, no car, no Minnesota winter. That's Mystery Cove, the indoor water park coming to the Mall of America in 2029. It's been delayed for years, but now it's officially happening, and it could change the south metro's real estate market.**
 
 Figures below are as I shared them in the video above (early 2026).

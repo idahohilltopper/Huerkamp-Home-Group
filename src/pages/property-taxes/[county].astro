@@ -40,12 +40,15 @@ const faq = [
   { q: 'What happens to property taxes when I buy or sell a home?', a: `They're usually split at closing: the seller pays for the part of the year they owned the home and the buyer pays the rest, settled on the closing statement. A new owner who lives in the home should apply for homestead with the county assessor, which can lower the tax.` },
 ];
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', url: `${origin}${countyHref(k)}`, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-const title = [`${name}, MN Property Taxes: Due Dates, How to Pay & Rates`, `${name} Property Taxes: Due Dates, Pay & Rates`].find((t) => t.length <= 60)!;
+// Dec 10, 2026 (Open SEO): the non-government results for "<county> county property tax" are calculators (SmartAsset #6-11)
+// and "rates by town" tables; ours ranked #10-23 with a title about due dates. Lead with what the page has that the
+// county sites don't: the estimator and the city-by-city table. "MN" matters for Washington, Dakota and Scott County.
+const title = [`${name}, MN Property Tax: Calculator, Rates by City & Due Dates`, `${name}, MN Property Tax: Calculator & Rates by City`, `${name} Property Tax: Calculator & Rates by City`].find((t) => t.length <= 62)!;
 ---
 <Base breadcrumbs={[{ name: 'Property taxes', href: '/property-taxes' }, { name, href: countyHref(k) }]}
   title={`${title} | ${site.name}`} description={answer}>
   <script slot="head" type="application/ld+json" set:html={ld} />
-  <PageHero eyebrow="Property taxes" title={`${name} property taxes`} lede={answer} />
+  <PageHero eyebrow="Property taxes" title={`${name}, MN property tax: calculator and rates by city`} lede={answer} />
   <section class="section">
     <div class="wrap narrowish">
       <div class="pt-box">
