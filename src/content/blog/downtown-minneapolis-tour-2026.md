@@ -66,4 +66,4 @@ A few more details:
 
 ## Is downtown Minneapolis right for you?
 
-Between the neighborhoods, the prices and the new development, downtown Minneapolis is still one of the most interesting markets in the Midwest. If you're thinking about moving downtown, or anywhere in [Minneapolis](/communities/minneapolis), [reach out to our team](/contact) and we'll help you find the right spot.
+Between the neighborhoods, the prices and the new development, downtown Minneapolis is still one of the most interesting markets in the Midwest. If you're thinking about moving downtown, or anywhere in [Minneapolis](/communities/minneapolis) (see [Minneapolis, MN homes for sale](/homes-for-sale/minneapolis) for what is on the market now), [reach out to our team](/contact) and we'll help you find the right spot.

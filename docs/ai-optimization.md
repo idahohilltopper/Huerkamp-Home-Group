@@ -141,3 +141,8 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Checked:** /communities/bloomington uses the shared "Living in Bloomington, MN" title and sourced FAQ templates. Bloomington is in src/data/sale-rules.ts (time-of-sale housing inspection, city source), so that answer is sourced.
 - **Changed:** /blog/living-in-bloomington-mn now also links "Bloomington, MN homes for sale" (/homes-for-sale/bloomington) next to its guide link, so "homes for sale" wording points to the page that owns that search.
 - **Why it helps:** one job per page; no new facts.
+
+## 2026-12-10: city priority: Minneapolis (link added); next city: saint-paul
+- **Checked:** /communities/minneapolis uses the shared "Living in Minneapolis, MN" title and sourced FAQ templates (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update; Census ACS property tax).
+- **Changed:** /blog/downtown-minneapolis-tour-2026 now also links "Minneapolis, MN homes for sale" (/homes-for-sale/minneapolis) next to its guide link, so "homes for sale" wording points to the page that owns that search.
+- **Why it helps:** one job per page; no new facts.
