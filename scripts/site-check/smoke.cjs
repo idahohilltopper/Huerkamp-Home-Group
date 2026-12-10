@@ -524,9 +524,13 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const r4 = await p.goto(BASE + '/lake-homes/lake-minnetonka', { waitUntil: 'domcontentloaded' });
     const onLake = await p.locator('#on-the-lake .lcards > li').count();
     const towns = await p.locator('table[data-lake-towns] tbody tr').count();
+    // /lake-minnetonka-bays (Dec 10, 2026): the 15 DNR basins in the table and the map.
+    const r5 = await p.goto(BASE + '/lake-minnetonka-bays', { waitUntil: 'domcontentloaded' });
+    const bayRows = await p.locator('table[data-bays] tbody tr').count();
+    const bayMap = await p.locator('[data-map]').count();
     ok('Luxury: most expensive and Summit Avenue pages', r1?.status() === 200 && /most expensive home for sale/i.test(t1) && r2?.status() === 200 && /James J\. Hill House/.test(t2) && /1006 Summit/.test(t2)
-      && r3?.status() === 200 && /penthouses/i.test(h3) && r4?.status() === 200 && (onLake < 8 || towns >= 1),
-      `most expensive: ${r1?.status()}, Summit Avenue: ${r2?.status()}, penthouses: ${r3?.status()}, Lake Minnetonka: ${onLake} homes shown, ${towns} towns in the table`);
+      && r3?.status() === 200 && /penthouses/i.test(h3) && r4?.status() === 200 && (onLake < 8 || towns >= 1) && r5?.status() === 200 && bayRows === 15 && bayMap === 1,
+      `most expensive: ${r1?.status()}, Summit Avenue: ${r2?.status()}, penthouses: ${r3?.status()}, Lake Minnetonka: ${onLake} homes shown, ${towns} towns in the table; bays: ${r5?.status()}, ${bayRows} basins, map ${bayMap ? 'shown' : 'MISSING'}`);
   });
   await step('Monthly updates: luxury towns and big lakes', async () => {
     // MonthlyUpdate on /luxury/<town> (50 towns, Dec 9, 2026) and the Lake Minnetonka, White Bear Lake and Prior Lake pages.

@@ -65,8 +65,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
           <h2 id="lxa-sales">What sold in {n}.</h2>
         </div>
         <ul class="lx-kpis">
-          <li><strong>{s.now.sold}</strong><span>$1M+ homes sold, {S.from} to {S.through}{s.before.sold ? ` (${change(s.now.sold, s.before.sold) || 'unchanged'})` : ''}</span></li>
-          {s.now.median && <li><strong>{money(s.now.median)}</strong><span>median $1M+ sale price{s.before.median ? ` (${change(s.now.median, s.before.median) || 'unchanged'})` : ''}</span></li>}
+          <li><strong>{s.now.sold}</strong><span>$1M+ homes sold, {S.from} to {S.through}{s.before.sold >= 10 ? ` (${change(s.now.sold, s.before.sold) || 'unchanged'})` : s.before.sold ? ` (${s.before.sold} the year before)` : ''}</span></li>
+          {s.now.median && <li><strong>{money(s.now.median)}</strong><span>median $1M+ sale price{s.before.median && s.before.sold >= 10 && s.now.sold >= 10 ? ` (${change(s.now.median, s.before.median) || 'unchanged'})` : ''}</span></li>}
           {share && <li><strong>{share}%</strong><span>of all Twin Cities $1M+ sales</span></li>}
           <li><strong>{a.homes.length}</strong><span>$1M+ homes for sale now</span></li>
         </ul>

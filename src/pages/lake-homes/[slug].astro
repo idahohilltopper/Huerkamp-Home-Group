@@ -186,6 +186,7 @@ const ld = JSON.stringify([
           </table>
         </div>
         <p class="snap__note">Active NorthstarMLS listings marked lakefront, inside 200 meters of the DNR shoreline of {l.name}, as of {day}; Huerkamp Home Group's count.</p>
+        {l.slug === 'lake-minnetonka' && <p><a class="link-arrow" href="/lake-minnetonka-bays">Lake Minnetonka homes for sale by bay, with a map of every bay</a></p>}
         <IdxDisclosure at={homesData.at} />
       </div>
     </section>
