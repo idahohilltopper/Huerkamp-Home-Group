@@ -345,6 +345,8 @@ export function initSearch(root: HTMLElement) {
     try {
       if (!hasWebGL()) throw new Error(`map: no WebGL, using the flat map (browser says: ${glWhy || 'no reason given'})`);
       mapApi = await import('./search-map');
+      // Dec 10, 2026: Firefox reported 'can't access property "createMap", E is undefined' when the visitor left mid-load.
+      if (!mapApi?.createMap) throw new Error('map: the map script did not load');
       map = await mapApi.createMap(el, ...args);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
@@ -355,6 +357,7 @@ export function initSearch(root: HTMLElement) {
       (window as any).hhgReport?.('map-flat', msg, '', 0);
       map?.remove?.(); map = null;
       mapApi = await import('./search-map-flat');
+      if (!mapApi?.createMap) return; // the visitor is leaving the page
       map = await mapApi.createMap(el, ...args);
     }
     showPlace();
