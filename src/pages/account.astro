@@ -67,7 +67,7 @@ import { consentText, submitNotice } from '../lib/consent.mjs';
     if (a.created) {
       (window as any).fbq?.('track', 'CompleteRegistration', { content_name: 'Buyer Account Registration' }); // Meta Pixel (Base.astro)
       // A new account is a lead: tell Follow Up Boss, like the sign-up wall does.
-      fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ form: 'register', hp, elapsed: Math.max(Date.now() - loadedAt, Math.round(performance.now())), page: location.pathname, title: document.title,
+      fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ form: 'register', src: (window as any).hhgSrc?.() ?? null, hp, elapsed: Math.max(Date.now() - loadedAt, Math.round(performance.now())), page: location.pathname, title: document.title,
         fields: { firstName: f.firstName, lastName: f.lastName ?? '', email: f.email, phone: f.phone ?? '', privacyAgree: 'yes', ...(f.smsConsent === 'yes' ? { smsConsent: 'yes' } : {}) } }) }).catch(() => {});
     }
     if (a.ok && a.sent) { form.innerHTML = `<p class="acct__sent"><strong>Check your email.</strong> We sent a sign-in link to ${f.email.replace(/[<>&"]/g, '')}. It can take a minute or two. Not there? Check your spam folder.</p>`; return; }

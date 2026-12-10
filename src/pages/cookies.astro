@@ -75,7 +75,8 @@ const rows: [string, string, string, string][] = [
   const clear = () => document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_ga|_fbp|_fbc)/.test(n)).forEach((n) => {
     for (const d of ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')]) document.cookie = `${n}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`;
   });
-  document.querySelector('[data-off]')!.addEventListener('click', () => { try { localStorage.setItem(KEY, 'denied'); } catch {} clear(); show(); });
+  // Also forget where the visitor came from (ad or link details kept for lead forms, "hhg-src": src/layouts/Base.astro).
+  document.querySelector('[data-off]')!.addEventListener('click', () => { try { localStorage.setItem(KEY, 'denied'); localStorage.removeItem('hhg-src'); } catch {} clear(); show(); });
   document.querySelector('[data-on]')!.addEventListener('click', () => { try { localStorage.setItem(KEY, 'granted'); } catch {} show(); });
   show();
 

@@ -12,6 +12,42 @@ import { CONSENT_VERSION, consentText } from './consent.mjs';
 export const SOURCE = 'huerkamphomes.com';
 export const PAST_SOURCES = ['huerkamphomegroup.com'];
 
+// Where a lead came from (Jason, Dec 10, 2026: "make sure that the leads are identified in FUB as huerkamphomes.com
+// PPC or FB or SEO"). The browser keeps the ad parameters or referring site of the visitor's arrivals (src/layouts/
+// Base.astro, "hhg-src": the first in the last 90 days and the latest) and sends them with the form. The latest arrival
+// decides the channel; both go in the note, and the latest also in Follow Up Boss's campaign fields (utm source,
+// medium, campaign, term, content). The channel is added as a tag (e.g. "Google Ads"), and also as the lead source
+// ("huerkamphomes.com - Google Ads") once CHANNEL_SOURCES is on: Follow Up Boss routes leads by source (Admin > Lead
+// Flow), and a source it doesn't know can end up ignored (Nov 7, 2026), so turn it on only after Jason adds them there.
+export const CHANNEL_SOURCES = false;
+const SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'ref', 'landing', 'at'];
+const touch = (t) => (t && typeof t === 'object' ? Object.fromEntries(SRC_KEYS.filter((k) => t[k]).map((k) => [k, String(t[k]).replace(/\s+/g, ' ').trim().slice(0, 200)])) : null);
+/** The marketing channel of one arrival: Google Ads, Facebook Ads, SEO (organic search), ... (exported for tests). */
+export function channelOf(t) {
+  if (!t || !Object.keys(t).length) return null;
+  const s = (t.utm_source ?? '').toLowerCase(), m = (t.utm_medium ?? '').toLowerCase(), ref = (t.ref ?? '').toLowerCase();
+  const paid = /(^|[^a-z])(cpc|ppc|paid|ads?|cpm|display|retargeting|sponsored|paid[_ -]?social)([^a-z]|$)/.test(m) || /paid/.test(m);
+  if (t.gclid || t.gbraid || t.wbraid || (/google|adwords/.test(s) && paid)) return 'Google Ads';
+  if (t.msclkid || (/bing|microsoft/.test(s) && paid)) return 'Microsoft Ads';
+  if ((/facebook|^fb$|instagram|^ig$|^meta/.test(s) && paid) || (t.fbclid && paid)) return 'Facebook Ads';
+  if (paid) return `Paid: ${t.utm_source || 'other'}`;
+  if (t.fbclid) return /instagram/.test(ref) ? 'Instagram' : 'Facebook'; // an ad or a post: Facebook adds fbclid to both
+  if (s === 'share') return 'Shared link';
+  if (s) return `Campaign: ${t.utm_source}`;
+  if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu)\.|search\.brave\.com|startpage\.com/.test(ref)) return 'SEO (organic search)';
+  if (/chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google|copilot\.microsoft/.test(ref)) return 'AI search';
+  if (/facebook\.com|instagram\.com|^fb\.|^t\.co$|twitter\.com|^x\.com|linkedin\.com|pinterest\.|tiktok\.com|youtube\.com|nextdoor\.com|reddit\.com/.test(ref)) return 'Social (not paid)';
+  if (ref) return `Referral: ${t.ref}`;
+  return null;
+}
+const describe = (t) => [
+  channelOf(t) ?? 'Direct',
+  t.utm_campaign && `campaign "${t.utm_campaign}"`, t.utm_term && `keyword "${t.utm_term}"`, t.utm_content && `ad "${t.utm_content}"`,
+  t.utm_source && `utm_source=${t.utm_source}`, t.utm_medium && `utm_medium=${t.utm_medium}`,
+  t.gclid && `gclid ${t.gclid}`, t.gbraid && `gbraid ${t.gbraid}`, t.wbraid && `wbraid ${t.wbraid}`, t.fbclid && `fbclid ${t.fbclid.slice(0, 40)}`, t.msclkid && `msclkid ${t.msclkid}`,
+  t.ref && `from ${t.ref}`, t.landing && `landed on ${t.landing}`, t.at && `on ${t.at.slice(0, 10)}`,
+].filter(Boolean).join(', ');
+
 // Agents who can be assigned leads from their agent site (licensed agents only, matched by page slug).
 export const AGENTS = Object.fromEntries(team.members.filter((m) => /realtor|broker/i.test(m.title ?? ''))
   .map((m) => [m.profileUrl.split('/').pop(), { name: m.name, fubName: sites.agents[m.profileUrl.split('/').pop()]?.fubName ?? m.name }]));
@@ -191,6 +227,10 @@ export function buildEvent(input, meta = {}) {
     else tags.add('Buyer lead');
     if (/^(yes|maybe)/i.test(f.alsoSelling ?? '')) tags.add('Seller lead');
   }
+  // Marketing channel (see channelOf above); hot-buyer signals and browsing activity aren't new leads, so they carry none.
+  const first = cfg.hot ? null : touch(input?.src?.first), last = cfg.hot ? null : touch(input?.src?.last) ?? first;
+  const channel = last ? channelOf(last) ?? 'Direct' : cfg.hot ? null : 'Direct';
+  if (channel) tags.add(channel.startsWith('Referral: ') ? 'Referral' : channel.startsWith('Campaign: ') ? 'Campaign link' : channel);
   // Test submissions are labeled so the team can find and delete them.
   if (/^test\b/i.test(f.firstName ?? '') || /@example\.(com|org)$/i.test(f.email)) tags.add('TEST – website');
 
@@ -202,12 +242,14 @@ export function buildEvent(input, meta = {}) {
     .concat(!consented && f.phone ? ['No call/text consent: did not check the box. Personal replies only; no automated calls or texts.'] : [])
     .concat(agentSite ? [`Came through ${agentSite.name}'s agent site: assigned to ${agentSite.fubName}, team lead`] : [])
     .concat(host && cfg.openHouse ? [`Open house hosted by ${host.name}${agentSite ? '' : `: assigned to ${host.fubName}`}`] : [])
-    .concat(host && luxury && !agentSite ? [`Luxury lead: assigned to ${host.fubName} (luxury leads go to Colin Manson and Brooke Huerkamp)`] : []);
+    .concat(host && luxury && !agentSite ? [`Luxury lead: assigned to ${host.fubName} (luxury leads go to Colin Manson and Brooke Huerkamp)`] : [])
+    .concat(channel ? [`Lead channel: ${channel}${last ? ` (latest visit: ${describe(last)})` : ' (no ad or referring site seen)'}`] : [])
+    .concat(first && last && JSON.stringify(first) !== JSON.stringify(last) ? [`First visit: ${describe(first)}`] : []);
   const pageUrl = page ? `https://www.huerkamphomes.com${clean(page, 300)}` : undefined;
   const message = [`${cfg.label}${title ? ` on "${clean(title, 200)}"` : ''}`, ...details].join('\n');
 
   const event = {
-    source: cfg.source ?? SOURCE,
+    source: cfg.source ?? (CHANNEL_SOURCES && channel && channel !== 'Direct' ? `${SOURCE} - ${channel.replace(/^(Referral|Campaign): .*/, '$1')}` : SOURCE),
     system: 'HuerkampHomeGroupWebsite',
     type,
     message,
@@ -221,6 +263,12 @@ export function buildEvent(input, meta = {}) {
       ...((agentSite || host) && { assignedTo: (agentSite ?? host).fubName }),
     },
     ...(property(f, pageUrl) && { property: property(f, pageUrl) }),
+    // Follow Up Boss's own campaign fields, from the latest arrival's ad parameters.
+    ...(last && (last.utm_source || last.gclid || last.fbclid || last.msclkid) && { campaign: Object.fromEntries(Object.entries({
+      source: last.utm_source ?? (last.gclid || last.gbraid || last.wbraid ? 'google' : last.fbclid ? 'facebook' : last.msclkid ? 'bing' : undefined),
+      medium: last.utm_medium ?? (last.gclid || last.gbraid || last.wbraid || last.msclkid ? 'cpc' : undefined),
+      campaign: last.utm_campaign, term: last.utm_term, content: last.utm_content,
+    }).filter(([, v]) => v)) }),
   };
   const consent = consented ? {
     at, version: CONSENT_VERSION, text: consentText(), phone: f.phone, email: f.email, name: `${f.firstName} ${f.lastName}`,

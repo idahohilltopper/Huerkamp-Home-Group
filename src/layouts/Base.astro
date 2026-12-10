@@ -183,6 +183,24 @@ const pageTitle = title.length > 60 && title.endsWith(brandEnd) ? title.slice(0,
   <link rel="preload" href={cormorantMedium} as="font" type="font/woff2" crossorigin />
   <script type="application/ld+json" set:html={siteLd} />
   {crumbLd && <script type="application/ld+json" set:html={crumbLd} />}
+  <!-- Where this visitor came from (Jason, Dec 10, 2026: tell PPC, Facebook and SEO leads apart in Follow Up Boss).
+       On each arrival from outside the site (an ad click, a search result, a link, a campaign URL) the ad parameters
+       (utm_*, gclid/gbraid/wbraid from Google Ads, fbclid from Facebook/Instagram, msclkid from Microsoft Ads) or the
+       referring site are kept in this browser only (localStorage "hhg-src": first visit in the last 90 days and the
+       latest one). They leave the browser only inside a form the visitor sends (/api/lead; src/lib/lead.mjs). Not kept
+       when the visitor turned analytics off on /cookies or the browser sends Global Privacy Control. -->
+  <script is:inline>(function(){try{
+    if(navigator.globalPrivacyControl===true||localStorage.getItem('hhg-analytics')==='denied')return;
+    var K='hhg-src',q=new URLSearchParams(location.search),t={},n=0;
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid'].forEach(function(k){var v=q.get(k);if(v){t[k]=v.slice(0,200);n++}});
+    var r=document.referrer,ext=r&&r.indexOf(location.origin)!==0;
+    if(ext){try{var h=new URL(r).hostname;if(!/(^|\.)huerkamphome(s|group)\.com$/.test(h)){t.ref=h.slice(0,100);n++}}catch(e){}}
+    if(n){t.landing=location.pathname.slice(0,200);t.at=new Date().toISOString();
+      var s=JSON.parse(localStorage.getItem(K)||'null')||{};
+      if(!s.first||Date.now()-Date.parse(s.first.at)>90*864e5)s.first=t;
+      s.last=t;localStorage.setItem(K,JSON.stringify(s));}
+  }catch(e){}
+  window.hhgSrc=function(){try{return JSON.parse(localStorage.getItem('hhg-src')||'null')}catch(e){return null}};})();</script>
   <script is:inline>try{if(/(?:^|; )idx_eula=1(?:;|$)/.test(document.cookie)||sessionStorage.getItem('idx-eula')==='1')document.documentElement.classList.add('idx-ok')}catch(e){}</script>
   {kiosk && <script is:inline>window.hhgKiosk = true; document.documentElement.classList.add('is-embed', 'is-kiosk');</script>}
   {site.ga4 && <script is:inline define:vars={{ id: site.ga4, kiosk }}>
@@ -467,7 +485,7 @@ const pageTitle = title.length > 60 && title.endsWith(brandEnd) ? title.slice(0,
           const res = await fetch('/api/lead', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ form: form.dataset.lead, fields, hp, elapsed: Math.max(Date.now() - loadedAt, Math.round(performance.now())), page: location.pathname, title: document.title, eid, ads: !(window as any).hhgAdsOff }),
+            body: JSON.stringify({ form: form.dataset.lead, fields, hp, elapsed: Math.max(Date.now() - loadedAt, Math.round(performance.now())), page: location.pathname, title: document.title, eid, ads: !(window as any).hhgAdsOff, src: (window as any).hhgSrc?.() ?? null }),
           });
           if (!res.ok) throw new Error(String(res.status));
           form.reset();

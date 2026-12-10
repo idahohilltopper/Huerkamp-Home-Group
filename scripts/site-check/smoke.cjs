@@ -225,6 +225,33 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
         `selling page sent ${pages.length}× for 2 visits; sold search ${sold ? 'sent' : 'not sent'}`);
     } finally { await ec.close(); }
   });
+  // Lead channel (Dec 10, 2026): a visitor who arrives from a Google ad, browses, then sends the /sell form sends the ad
+  // details with it (src/layouts/Base.astro "hhg-src"; Follow Up Boss tag and campaign fields: src/lib/lead.mjs).
+  await step('Lead form: ad source carried to the lead', async () => {
+    const ec = await b.newContext();
+    await ec.addInitScript(() => { try { sessionStorage.setItem('idx-eula', '1'); } catch {} });
+    const sent = [];
+    await ec.route('**/api/lead', (r) => { sent.push(r.request().postDataJSON()); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+    await ec.route('**/api/client-error', (r) => r.fulfill({ status: 202, body: '{}' }));
+    const m = await ec.newPage();
+    try {
+      await m.goto(BASE + '/buy?utm_source=google&utm_medium=cpc&utm_campaign=smoke-test&gclid=SMOKE123', { waitUntil: 'domcontentloaded' });
+      await m.goto(BASE + '/sell', { waitUntil: 'domcontentloaded' });
+      const f = m.locator('form[data-lead]').first();
+      await f.waitFor({ timeout: 15000 });
+      for (const [n, v] of [['address', '1 Test St'], ['firstName', 'Test'], ['lastName', 'Source'], ['email', 'smoke-source@example.com'], ['phone', '6125550100'], ['message', 'test']]) {
+        const el = f.locator(`[name=${n}]`); if (await el.count() && await el.isVisible()) await el.fill(v);
+      }
+      for (const sel of await f.locator('select[required]').all()) await sel.selectOption({ index: 1 }).catch(() => {});
+      await m.keyboard.press('Escape').catch(() => {}); // close the address suggestions
+      await m.waitForTimeout(2600);
+      await f.locator('button[type=submit]').click();
+      for (let i = 0; i < 20 && !sent.some((l) => l.form === 'home-value'); i++) await m.waitForTimeout(500);
+      const s = sent.find((l) => l.form === 'home-value')?.src?.last ?? {};
+      ok('Lead form: ad source carried to the lead', s.gclid === 'SMOKE123' && s.utm_campaign === 'smoke-test' && s.landing === '/buy',
+        sent.length ? `sent with ${JSON.stringify(s).slice(0, 160)}` : 'form not sent');
+    } finally { await ec.close(); }
+  });
   // A lead form sent before the page's scripts have loaded (slow phone, listing with many photos) must still be sent,
   // without the page reloading or the details landing in the address (found Nov 9, 2026). Scripts are held back 4 s.
   await step('Form sent while the page is still loading', async () => {
