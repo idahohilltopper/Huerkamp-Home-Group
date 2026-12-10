@@ -17,7 +17,8 @@ export const LUXURY_AGENT_SLUGS = ['colin-manson', 'brooke-huerkamp'];
  *  city in the entire Twin Cities") added every town with 8+ $1M+ sales in the latest 12 months, 10+ in the year before,
  *  or 5+ at a median $1M+ sale price of $1.5M or more. A guide stays out of Google while its town has too little to say
  *  (indexable in the page). Towns whose homes carry a neighboring town's mailing address (Deephaven, Woodland,
- *  Minnetonka Beach, Tonka Bay, Dellwood) are counted under that town, the way the MLS records them. */
+ *  Minnetonka Beach, Tonka Bay) are counted by their town boundary on their own guides (Dec 10, 2026); the mailing-
+ *  address towns (Wayzata, Excelsior) still count those homes too, the way the MLS records them. */
 export const AREA_SLUGS = ['edina', 'minneapolis', 'wayzata', 'plymouth', 'excelsior', 'eden-prairie', 'prior-lake', 'saint-paul',
   'minnetonka', 'medina', 'chanhassen', 'orono', 'stillwater', 'mound', 'maple-grove', 'north-oaks', 'lakeville', 'lake-elmo',
   'minnetrista', 'woodbury',
@@ -25,7 +26,11 @@ export const AREA_SLUGS = ['edina', 'minneapolis', 'wayzata', 'plymouth', 'excel
   'victoria', 'chaska', 'shoreview', 'ham-lake', 'shorewood', 'golden-valley', 'forest-lake', 'st-louis-park',
   'inver-grove-heights', 'corcoran', 'hopkins', 'white-bear-lake', 'eagan', 'andover', 'bloomington', 'mendota-heights',
   'afton', 'shakopee', 'sunfish-lake', 'long-lake', 'roseville', 'greenwood', 'blaine', 'mahtomedi', 'spring-park', 'waconia',
-  'hastings', 'independence', 'grant', 'arden-hills'];
+  'hastings', 'independence', 'grant', 'arden-hills',
+  // Added Dec 10, 2026: Lake Minnetonka towns whose homes carry a Wayzata or Excelsior mailing address, counted by the
+  // town boundary instead (MAP_TOWNS in src/lib/luxury-sales.mjs), and Dellwood ("dellwood mn homes for sale" 320
+  // searches a month, Open SEO).
+  'deephaven', 'woodland', 'tonka-bay', 'minnetonka-beach', 'dellwood'];
 
 export const luxuryHref = (slug = '') => `/luxury${slug ? `/${slug}` : ''}`;
 export const community = (slug: string) => communities.find((c) => c.slug === slug) as Community;
@@ -45,13 +50,15 @@ export const change = (a: number | null, b: number | null) => {
 /** Everything an area guide shows for one town. */
 export function area(slug: string, L: Awaited<typeof luxury>) {
   const c = community(slug);
-  const s = L.sales?.cities?.[slug] ?? null;
+  // Sales by mailing city, or by town boundary for the towns without a mailing city of their own (byMap).
+  const byMap = !L.sales?.cities?.[slug] && !!L.sales?.towns?.[slug];
+  const s = L.sales?.cities?.[slug] ?? L.sales?.towns?.[slug] ?? null;
   const homes: Listing[] = L.forSale.filter((l) => l.community === slug).sort((a, b) => b.price - a.price);
   const lux = L.collections.find((k) => k.path === `${slug}/luxury-homes`);
   const lakes = lakesTouching(slug).filter((l) => l.acres >= 50).sort((a, b) => b.acres - a.acres).slice(0, 6);
   const lakefront = homes.filter((l) => l.lakefront).length;
   return {
-    c, s, homes, lakes, lakefront,
+    c, s, byMap, homes, lakes, lakefront,
     listMedian: median(homes.map((l) => l.price)),
     homesHref: lux ? homesHref(lux.path) : homesHref(slug),
     lakeHref,

@@ -23,6 +23,8 @@ const a = area(slug, L);
 const S = L.sales;
 const s = a.s;
 const n = a.c.name;
+// Where a sale is counted: the home's mailing address, or (for towns without their own) the town boundary.
+const inTown = a.byMap ? `inside the ${n} city limits` : `with a mailing address in ${n}`;
 const others = AREA_SLUGS.filter((x) => x !== slug).map((x) => area(x, L)).filter((o) => o.c);
 const indexable = !L.preview && ((s?.now?.sold ?? 0) >= 8 || a.homes.length >= 3);
 // The monthly update (MonthlyUpdate): this town's $1M+ sales month by month.
@@ -36,7 +38,7 @@ const lede = [
   a.homes.length ? `${a.homes.length} ${a.homes.length === 1 ? 'home' : 'homes'} of $1 million or more ${a.homes.length === 1 ? 'is' : 'are'} for sale now${a.listMedian ? `, at a median asking price of ${money(a.listMedian)}` : ''}${a.lakefront ? `, ${a.lakefront} on the water` : ''}.` : '',
 ].filter(Boolean).join(' ');
 const faq = [
-  ...(s?.now?.sold ? [{ q: `How many million-dollar homes sell in ${n}?`, a: `${s.now.sold} homes sold for $1 million or more in ${n} (by mailing address) in the 12 months through ${S.through}, NorthstarMLS${share ? `: ${share}% of all $1M+ sales in the Twin Cities area` : ''}. The year before: ${s.before.sold}.` }] : []),
+  ...(s?.now?.sold ? [{ q: `How many million-dollar homes sell in ${n}?`, a: `${s.now.sold} homes sold for $1 million or more in ${n} (${a.byMap ? 'inside the city limits' : 'by mailing address'}) in the 12 months through ${S.through}, NorthstarMLS${share ? `: ${share}% of all $1M+ sales in the Twin Cities area` : ''}. The year before: ${s.before.sold}.` }] : []),
   ...(s?.now?.median ? [{ q: `What does a luxury home cost in ${n}?`, a: `The median sale price of $1M+ homes in ${n} was ${money(s.now.median)} in the 12 months through ${S.through}${s.before.median ? `, ${change(s.now.median, s.before.median)} from ${money(s.before.median)} the year before` : ''}. Most sold for ${topBand?.label ?? 'between $1 million and $1.5 million'}.` }] : []),
   ...(a.lakes.length ? [{ q: `What lakes are in ${n}?`, a: `The larger lakes touching ${n} include ${a.lakes.map((l) => `${l.name} (${Math.round(l.acres).toLocaleString('en-US')} acres)`).join(', ')}, by Minnesota DNR acreage.` }] : []),
   ...(a.drive.mpls != null ? [{ q: `How far is ${n} from downtown Minneapolis?`, a: `About ${a.drive.mpls} minutes by car in light traffic${a.drive.msp != null ? `, and about ${a.drive.msp} minutes to MSP Airport` : ''}.` }] : []),
@@ -52,7 +54,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
   {s?.monthly && (
     <MonthlyUpdate id="lxa-month" name={`${n} luxury market`} what="$1M+ homes" where={`in ${n}`} byMonth={byMonth} months={months}
       forSale={L.at ? a.homes : null} at={L.at}
-      source={`Source: NorthstarMLS sales of $1,000,000 or more with a mailing address in ${n} (homes whose sellers asked not to be advertised and land left out), and NorthstarMLS listings of $1,000,000 or more, by Huerkamp Home Group's count.`} />
+      source={`Source: NorthstarMLS sales of $1,000,000 or more ${inTown} (homes whose sellers asked not to be advertised and land left out), and NorthstarMLS listings of $1,000,000 or more, by Huerkamp Home Group's count.`} />
   )}
 
   {s?.now?.sold > 0 && (
@@ -74,7 +76,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
             <tbody>{BANDS.map(([label], i) => <tr><th scope="row">{label}</th><td class="num">{s.bands[i]}</td></tr>)}</tbody>
           </table>
         </div>
-        <p class="lx-note">Source: NorthstarMLS sales of $1,000,000 or more with a mailing address in {n}, as of {S.through}, by Huerkamp Home Group's count; homes whose sellers asked not to be advertised are left out. <a href={luxuryHref('market-report')}>Twin Cities luxury market report</a>.</p>
+        <p class="lx-note">Source: NorthstarMLS sales of $1,000,000 or more {inTown}, as of {S.through}, by Huerkamp Home Group's count; homes whose sellers asked not to be advertised are left out. <a href={luxuryHref('market-report')}>Twin Cities luxury market report</a>.</p>
       </div>
     </section>
   )}

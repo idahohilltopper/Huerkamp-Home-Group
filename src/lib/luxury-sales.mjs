@@ -10,7 +10,7 @@
 // month starts. Local previews: LUXURY_SALES_FIXTURE is a saved copy of the result.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { mlsMode, homeType } from './mls-feed.mjs';
+import { mlsMode, homeType, areaIndex, findArea } from './mls-feed.mjs';
 import { repliers } from './repliers.mjs';
 import { soldChoices, TWIN_CITIES_BOX } from './sold.mjs';
 import cities from '../data/ylopo-cities.json' with { type: 'json' };
@@ -27,6 +27,16 @@ const norm = (s) => String(s ?? '').toLowerCase().replace(/\bst\.?\s/g, 'saint '
 const SLUG = {};
 for (const [slug, w] of Object.entries(cities.communities)) if (w.city && !SLUG[norm(w.city)]) SLUG[norm(w.city)] = slug;
 export const citySlug = (name) => SLUG[norm(name)] ?? null;
+/** Towns with no mailing city of their own (Deephaven, Woodland, Tonka Bay, Minnetonka Beach: their homes carry a
+ *  Wayzata or Excelsior address). Their sales are counted by the town boundary the home sits in (src/data/geo/
+ *  communities.geojson) instead (Jason, Dec 10, 2026: "more luxury"). */
+export const MAP_TOWNS = Object.entries(cities.communities).filter(([, w]) => !w.city).map(([slug]) => slug);
+let townIdx;
+const townAt = (x, y) => {
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  townIdx ??= areaIndex(JSON.parse(readFileSync(new URL('src/data/geo/communities.geojson', root), 'utf8')).features.filter((f) => MAP_TOWNS.includes(f.properties.slug)));
+  return findArea(townIdx, x, y)[0] ?? null;
+};
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
 export const stat = (prices) => ({ sold: prices.length, median: prices.length >= MIN_FOR_MEDIAN ? median(prices) : null });
@@ -60,20 +70,22 @@ export function summarize(sales, w = windows()) {
   const span = (s) => (s.date >= w.now[0] && s.date < w.now[1] ? 'now' : s.date >= w.before[0] && s.date < w.before[1] ? 'before' : null);
   const now = sales.filter((s) => span(s) === 'now'), before = sales.filter((s) => span(s) === 'before');
   const monthly = w.months.map((mo) => { const p = sales.filter((s) => s.date.startsWith(mo)).map((s) => s.price); return { month: mo, ...stat(p) }; });
-  const byCity = {};
-  for (const s of [...now, ...before]) {
-    const slug = citySlug(s.city);
+  const byCity = {}, byTown = {};
+  for (const s of [...now, ...before]) for (const [group, slug] of [[byCity, citySlug(s.city)], [byTown, townAt(s.x, s.y)]]) {
     if (!slug) continue;
-    const c = (byCity[slug] ??= { now: [], before: [], bands: BANDS.map(() => 0), byMonth: {} });
+    const c = (group[slug] ??= { now: [], before: [], bands: BANDS.map(() => 0), byMonth: {} });
     c[span(s)].push(s.price);
     (c.byMonth[s.date.slice(0, 7)] ??= []).push(s.price);
     if (span(s) === 'now') c.bands[BANDS.findIndex(([, lo, hi]) => s.price >= lo && s.price < hi)]++;
   }
+  const grouped = (g) => Object.fromEntries(Object.entries(g).map(([slug, c]) => [slug, { now: stat(c.now), before: stat(c.before), bands: c.bands,
+    monthly: w.months.map((mo) => ({ month: mo, ...stat(c.byMonth[mo] ?? []) })) }]));
+  const towns = grouped(byTown);
   const cities = Object.fromEntries(Object.entries(byCity).map(([slug, c]) => [slug, { now: stat(c.now), before: stat(c.before), bands: c.bands,
     // Month by month (the 24 months, oldest first) for the guides' monthly update (Jason, Dec 9, 2026).
     monthly: w.months.map((mo) => ({ month: mo, ...stat(c.byMonth[mo] ?? []) })) }]));
   const bands = BANDS.map(([label, lo, hi]) => ({ label, now: now.filter((s) => s.price >= lo && s.price < hi).length, before: before.filter((s) => s.price >= lo && s.price < hi).length }));
-  return { through: w.through, from: w.from, beforeFrom: w.beforeFrom, beforeThrough: w.beforeThrough, now: stat(now.map((s) => s.price)), before: stat(before.map((s) => s.price)), monthly, bands, cities };
+  return { through: w.through, from: w.from, beforeFrom: w.beforeFrom, beforeThrough: w.beforeThrough, now: stat(now.map((s) => s.price)), before: stat(before.map((s) => s.price)), monthly, bands, cities, towns };
 }
 
 let loading;
@@ -89,7 +101,7 @@ export function loadLuxurySales() {
     if (existsSync(CACHE)) {
       try {
         const old = JSON.parse(readFileSync(CACHE, 'utf8'));
-        if (old.through === w.through && old.version === 2 && Date.now() - Date.parse(old.at) < WEEK) return old;
+        if (old.through === w.through && old.version === 3 && Date.now() - Date.parse(old.at) < WEEK) return old;
       } catch { /* download again */ }
     }
     try {
@@ -100,7 +112,7 @@ export function loadLuxurySales() {
       let pages = 1;
       for (let page = 1; page <= 80 && page <= pages; page++) {
         const r = await ask(key, { status: 'U', lastStatus: 'Sld', type: 'Sale', minSoldDate: w.before[0], minSoldPrice: LUXURY_MIN, sortBy: 'soldDateDesc',
-          resultsPerPage: 100, pageNum: page, fields: 'mlsNumber,soldPrice,soldDate,status,lastStatus,class,type,address,details,permissions' }, body);
+          resultsPerPage: 100, pageNum: page, fields: 'mlsNumber,soldPrice,soldDate,status,lastStatus,class,type,address,details,permissions,map' }, body);
         for (const l of r.data.listings ?? []) raw.set(l.mlsNumber, l);
         pages = r.data.numPages ?? 1;
       }
@@ -109,12 +121,12 @@ export function loadLuxurySales() {
         const date = String(l.soldDate ?? '').slice(0, 10), price = Number(l.soldPrice);
         if (!(price >= LUXURY_MIN) || !date || date < w.before[0] || date >= w.now[1]) continue;
         if (homeType(l) === 'land' || soldChoices(l).hide) continue;
-        sales.push({ price, date, city: l.address?.city ?? '' });
+        sales.push({ price, date, city: l.address?.city ?? '', x: Number(l.map?.longitude), y: Number(l.map?.latitude) });
       }
       const status = { records: raw.size, kept: sales.length, pages, seconds: Math.round((Date.now() - started) / 1000) };
       if (pages > 80) status.truncated = true;
       console.log(`Luxury sales: ${raw.size} $1M+ sold records, ${sales.length} kept (${status.seconds} s)`);
-      const out = { version: 2, at: new Date().toISOString(), mode, ...summarize(sales, w), status };
+      const out = { version: 3, at: new Date().toISOString(), mode, ...summarize(sales, w), status };
       mkdirSync(new URL('.cache-keep/', root), { recursive: true });
       writeFileSync(CACHE, JSON.stringify(out));
       return out;

@@ -34,14 +34,14 @@ function inRing(x, y, ring) {
 }
 /** Inside a polygon (outer ring, not in a hole) of any part. */
 export const inPolys = (x, y, polys) => polys.some(([outer, ...holes]) => inRing(x, y, outer) && !holes.some((h) => inRing(x, y, h)));
-function areaIndex(features, key = (f) => f.properties.slug) {
+export function areaIndex(features, key = (f) => f.properties.slug) {
   return features.map((f) => {
     const polys = rings(f.geometry);
     const pts = polys.flat(2);
     return { slug: key(f), polys, box: [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))] };
   });
 }
-const findArea = (idx, x, y) => idx.filter((a) => x >= a.box[0] && x <= a.box[2] && y >= a.box[1] && y <= a.box[3] && inPolys(x, y, a.polys)).map((a) => a.slug);
+export const findArea = (idx, x, y) => idx.filter((a) => x >= a.box[0] && x <= a.box[2] && y >= a.box[1] && y <= a.box[3] && inPolys(x, y, a.polys)).map((a) => a.slug);
 
 // ---------- one listing, trimmed to what the pages use ----------
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
