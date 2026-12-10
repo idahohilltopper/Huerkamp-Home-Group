@@ -537,7 +537,8 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     await p.fill('#pt-value', '600000'); await p.waitForTimeout(200);
     const after = (await p.textContent('[data-pt-year]'))?.trim();
     const cities = await p.locator('#pt-city option').count();
-    ok('Property tax estimator', /^\$[\d,]{3,}$/.test(before ?? '') && after !== before && cities >= 3, `$400,000: ${before}/yr; $600,000: ${after}/yr; ${cities} choices`);
+    const levy2027 = await p.locator('[data-levy-2027]').count(); // the 2027 county levy section (Dec 10, 2026)
+    ok('Property tax estimator', /^\$[\d,]{3,}$/.test(before ?? '') && after !== before && cities >= 3 && levy2027 === 1, `$400,000: ${before}/yr; $600,000: ${after}/yr; ${cities} choices; 2027 levy section ${levy2027 ? 'shown' : 'MISSING'}`);
   });
   await step('Luxury: most expensive and Summit Avenue pages', async () => {
     // /most-expensive-homes-for-sale-minnesota and /summit-avenue-st-paul (Dec 9, 2026).

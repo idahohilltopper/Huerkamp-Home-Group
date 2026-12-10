@@ -10,6 +10,7 @@ import HomeValueBox from '../../components/HomeValueBox.astro';
 import { communities } from '../../data/areas';
 import detailData from '../../data/community-details.json';
 import taxData from '../../data/property-tax.json';
+import levyData from '../../data/county-levy-2027.json';
 import { COUNTIES, countyHref, type County } from '../../data/counties';
 import { origin } from '../../data/schema';
 import { site } from '../../data/site';
@@ -30,7 +31,11 @@ const cities = communities.filter((c) => D[c.slug]?.primaryCounty?.fips === k.fi
 const name = `${k.name} County`;
 const answer = `${name} property taxes are due in two halves, by May 15 and October 15 (November 15 for the second half on farmland). The median ${name} homeowner paid ${fmt(cnty.medianTax)} a year, about ${cnty.rate}% of the median home value of ${fmt(cnty.medianValue)}, against ${fmt(T.stateMedianTax)} statewide.`;
 const hi = cities[0], lo = cities.at(-1);
+// The county's 2027 levy (src/data/county-levy-2027.json, checked on the county's own site; Dec 10, 2026).
+const levy = (levyData.counties as Record<string, { status: string; pct: number; levy: string; vote: string; detail: string; src: string; srcName: string }>)[k.name];
+const levyQ = levy ? [{ q: `Are ${name} property taxes going up in 2027?`, a: `${levy.status === 'adopted' ? `Yes. ${name} adopted` : `${name} has proposed`} a 2027 county levy of ${levy.levy}, ${levy.pct}% more than 2026${levy.status === 'adopted' ? ` (approved ${levy.vote})` : `; the board votes ${levy.vote} and can lower it but not raise it`}. That's the county's share only: your bill also includes your city, school district and other taxing districts, and depends on how your home's value changed. Your proposed 2027 tax notice, mailed in November, shows your own estimate. Source: ${levy.srcName}.` }] : [];
 const faq = [
+  ...levyQ,
   { q: `When are ${name} property taxes due?`, a: `By May 15 for the first half and October 15 for the second half. A bill of $100 or less is due in full by May 15. On agricultural property the second half is due November 15. The county mails statements by March 31, and a due date that falls on a weekend or holiday moves to the next business day. Late payments add a penalty set by state law.` },
   { q: `How do I look up or pay my ${name} property taxes?`, a: `On ${name}'s own website: ${k.payNote} You'll need the property ID number (PID) on your statement, or the address. Mortgage escrow accounts usually pay the bill for you; check your statement or lender.` },
   { q: `How much are property taxes in ${name}?`, a: `The median homeowner in ${name} paid ${fmt(cnty.medianTax)} a year in real estate taxes, about ${cnty.rate}% of the median home value of ${fmt(cnty.medianValue)} (Census Bureau, 2020–2024 American Community Survey).${hi && lo && hi !== lo ? ` Among the cities in our guides, the median ranged from ${fmt(lo.medianTax)} in ${lo.c.name} to ${fmt(hi.medianTax)} in ${hi.c.name}.` : ''} Your own bill depends on your home's assessed value, the tax rates where it sits and whether it's homesteaded.` },
@@ -57,6 +62,15 @@ const title = [`${name}, MN Property Tax: Calculator, Rates by City & Due Dates`
         <p class="pt-links">{k.links.map(([label, href]) => <a class="btn" href={href} rel="noopener" target="_blank">{label} ↗</a>)}</p>
         <p class="small">These are {name}'s own pages. We don't take payments or see your account.</p>
       </div>
+
+      {levy && (
+        <div class="pt-levy" data-levy-2027>
+          <h2>2027: {levy.status === 'adopted' ? `${name} raised its levy ${levy.pct}%` : `${name} has proposed a ${levy.pct}% levy increase`}</h2>
+          <p>{levy.detail}</p>
+          <p>That's the county's part of the bill. Cities, school districts and other taxing districts set their own 2027 levies, and your own change also depends on how your home's value moved against everyone else's. Your proposed 2027 tax notice, mailed in November, shows your estimate.</p>
+          <p class="source">Source: <a href={levy.src} rel="noopener">{levy.srcName}</a>. Checked {new Date(levyData.checked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}{levy.status === 'proposed' ? `; we'll update it after the ${levy.vote} vote` : ''}.</p>
+        </div>
+      )}
 
       <h2>Due dates</h2>
       <table class="data">
@@ -140,6 +154,8 @@ const title = [`${name}, MN Property Tax: Calculator, Rates by City & Due Dates`
   .pt-est__out { font-size: 1.2rem; margin: 1rem 0 .4rem; }
   .narrowish { max-width: 60rem; }
   h2 { margin: 2.5rem 0 1rem; font: 500 1.6rem/1.2 var(--serif); }
+  .pt-levy { margin: 2rem 0; padding: 1.25rem 1.5rem; border-left: 4px solid var(--crimson); background: var(--paper, #faf7f2); }
+  .pt-levy h2 { margin-top: 0; }
   .pt-box { padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
   .pt-box h2 { margin-top: 0; }
   .pt-links { display: flex; flex-wrap: wrap; gap: .6rem; }
