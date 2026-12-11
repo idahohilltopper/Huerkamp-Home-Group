@@ -146,3 +146,8 @@ Don't retitle community pages back to "homes for sale"; strengthen the homes-for
 - **Checked:** /communities/minneapolis uses the shared "Living in Minneapolis, MN" title and sourced FAQ templates (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update; Census ACS property tax).
 - **Changed:** /blog/downtown-minneapolis-tour-2026 now also links "Minneapolis, MN homes for sale" (/homes-for-sale/minneapolis) next to its guide link, so "homes for sale" wording points to the page that owns that search.
 - **Why it helps:** one job per page; no new facts.
+
+## 2026-12-11: city priority: Saint Paul (links added); next city: shakopee
+- **Checked:** /communities/saint-paul uses the shared "Living in Saint Paul, MN" title and sourced FAQ templates (NorthstarMLS via the Minneapolis Area REALTORS® Local Market Update; Census ACS property tax).
+- **Changed:** /blog/saint-paul-driving-tour had no link to the city pages. It now links the Saint Paul guide (/communities/saint-paul) and "Saint Paul, MN homes for sale" (/homes-for-sale/saint-paul), so "homes for sale" wording points to the page that owns that search and town facts point to the guide.
+- **Why it helps:** one job per page; no new facts.
