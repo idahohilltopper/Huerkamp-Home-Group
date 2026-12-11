@@ -563,6 +563,17 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
       && r3?.status() === 200 && /penthouses/i.test(h3) && r4?.status() === 200 && (onLake < 8 || towns >= 1) && r5?.status() === 200 && bayRows === 15 && bayMap === 1,
       `most expensive: ${r1?.status()}, Summit Avenue: ${r2?.status()}, penthouses: ${r3?.status()}, Lake Minnetonka: ${onLake} homes shown, ${towns} towns in the table; bays: ${r5?.status()}, ${bayRows} basins, map ${bayMap ? 'shown' : 'MISSING'}`);
   });
+  // Town history-and-buying guides (Dec 11, 2026) are linked from the town's luxury and homes-for-sale pages.
+  await step('Town guide links', async () => {
+    const out = [];
+    for (const path of ['/luxury/wayzata', '/homes-for-sale/wayzata']) {
+      await p.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+      const href = await p.getAttribute('[data-town-guide] a, a[data-town-guide]', 'href').catch(() => null);
+      const r = href ? await p.request.get(BASE + href) : null;
+      out.push(`${path}: ${href ? `${href} (${r.status()})` : 'MISSING'}`);
+    }
+    ok('Town guide links', out.every((x) => /\(200\)/.test(x)), out.join('; '));
+  });
   await step('Monthly updates: luxury towns and big lakes', async () => {
     // MonthlyUpdate on /luxury/<town> (50 towns, Dec 9, 2026) and the Lake Minnetonka, White Bear Lake and Prior Lake pages.
     // Where a page has its sales snapshot, the monthly update must be there too (a build without sales data has neither).

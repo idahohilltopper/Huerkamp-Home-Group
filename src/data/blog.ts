@@ -41,3 +41,8 @@ export function related(post: Post, posts: Post[], n = 3) {
 
 /** Posts about one community (frontmatter `communities`), newest first. */
 export const postsAbout = (slug: string, posts: Post[]) => posts.filter((p) => p.data.communities.includes(slug));
+
+/** A town's sourced history-and-buying guide ("…and What Buying There Means"), linked from its luxury and homes-for-sale
+ *  pages so search engines find it. Several for one town (Edina: the Country Club District) come back newest first. */
+export const townGuides = (slug: string, posts: Post[]) =>
+  posts.filter((p) => p.data.communities[0] === slug && /What Buying There Means/i.test(p.data.title));
