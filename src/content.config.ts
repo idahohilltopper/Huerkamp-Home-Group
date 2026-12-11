@@ -20,6 +20,9 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     /** Community guides this post is about (slugs, e.g. ["burnsville"]); it then shows on those pages. scripts/tag-post-communities.py fills it in. */
     communities: z.array(z.string()).default([]),
+    /** A neighborhood guide's neighborhood ("minneapolis/kenwood", as in src/data/neighborhoods.json): linked from that
+     *  neighborhood's homes-for-sale page instead of the whole city's pages. */
+    neighborhood: z.string().optional(),
     /** Banner image (public/blog/<slug>/cover.webp); thumb is the small card version from scripts/make-blog-thumbs.py. */
     cover: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: z.string().optional(), thumb: z.string().optional(),
       /** Photo credit the license asks for (Wikimedia Commons covers: scripts/commons-cover.py), shown under the photo. */

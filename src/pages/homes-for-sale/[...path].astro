@@ -27,7 +27,7 @@ import { buildingsData } from '../../data/condo-buildings';
 import { subdivisionsData } from '../../data/subdivisions';
 import teamClosings from '../../data/team-closings.json';
 import { AREA_SLUGS as LUXURY_AREAS } from '../../data/luxury';
-import { getPosts, townGuides, postUrl } from '../../data/blog';
+import { getPosts, townGuides, hoodGuides, postUrl } from '../../data/blog';
 
 export async function getStaticPaths() {
   const data = await listingsData;
@@ -45,7 +45,7 @@ const hubGroups = !c ? regions.map((reg) => ({ reg, list: communities.filter((x)
 
 // ---------- one collection ----------
 const area = c?.area;
-const guides = c?.area.kind === 'community' ? townGuides(c.area.key, await getPosts()) : [];
+const guides = c?.area.kind === 'community' ? townGuides(c.area.key, await getPosts()) : c?.area.kind === 'hood' && !c.facet ? hoodGuides(c.area.key, await getPosts()) : [];
 const place = area?.place ?? 'the Twin Cities';
 const st = c ? stats(c.listings) : stats(data.listings);
 // New-construction developments in this city (src/data/developments.ts), linked from its new-construction page.
