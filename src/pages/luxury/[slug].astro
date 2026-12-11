@@ -26,6 +26,8 @@ const n = a.c.name;
 // Where a sale is counted: the home's mailing address, or (for towns without their own) the town boundary.
 const inTown = a.byMap ? `inside the ${n} city limits` : `with a mailing address in ${n}`;
 const others = AREA_SLUGS.filter((x) => x !== slug).map((x) => area(x, L)).filter((o) => o.c);
+// Towns on Lake Minnetonka (DNR lake list) link to the bay-by-bay page (Dec 11, 2026: new pages need internal links to get indexed).
+const MINNETONKA_TOWNS = ['orono', 'minnetrista', 'shorewood', 'mound', 'deephaven', 'wayzata', 'tonka-bay', 'minnetonka-beach', 'greenwood', 'woodland', 'spring-park', 'minnetonka', 'excelsior', 'victoria'];
 const indexable = !L.preview && ((s?.now?.sold ?? 0) >= 8 || a.homes.length >= 3);
 // The monthly update (MonthlyUpdate): this town's $1M+ sales month by month.
 const byMonth = Object.fromEntries((s?.monthly ?? []).map((x: any) => [x.month, x]));
@@ -98,6 +100,10 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage'
       <h2 id="lxa-place">Lakes, land and the drive</h2>
       {a.lakes.length > 0 && <p>The larger lakes touching {n}: {a.lakes.map((l, i) => <>{i ? ', ' : ''}<a href={a.lakeHref(l)}>{l.name}</a> ({Math.round(l.acres).toLocaleString('en-US')} acres)</>)}. Each lake's page lists its lakefront homes for sale and recent lakefront sales.</p>}
       {a.drive.mpls != null && <p>Drive times in light traffic: about {a.drive.mpls} minutes to downtown Minneapolis{a.drive.stp != null && `, ${a.drive.stp} to downtown Saint Paul`}{a.drive.msp != null && ` and ${a.drive.msp} to MSP Airport`}.</p>}
+      {MINNETONKA_TOWNS.includes(slug) && <p>On Lake Minnetonka: <a href="/lake-minnetonka-bays">every bay, its size and depth, and the lakefront homes for sale on each</a>, and the <a href="/lake-homes/lake-minnetonka">monthly Lake Minnetonka update</a>.</p>}
+      {slug === 'saint-paul' && <p>St. Paul's best-known address: <a href="/summit-avenue-st-paul">Summit Avenue, its history and the homes for sale on it</a>.</p>}
+      {slug === 'minneapolis' && <p>Condo living: <a href="/minneapolis-penthouses-for-sale">Minneapolis penthouses and $750,000-plus condos, by building</a>.</p>}
+      <p>Statewide: <a href="/most-expensive-homes-for-sale-minnesota">the most expensive homes for sale in Minnesota right now</a>.</p>
       <p>More on {n}: the <a href={`/communities/${slug}`}>{n} community guide</a> (parks, property taxes, the market), <a href={a.homesHref}>{n} homes of $1M+</a> and the <a href={`/market/${slug}`}>{n} market report</a>.</p>
     </div>
   </section>
