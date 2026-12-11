@@ -131,6 +131,12 @@ const weekAgo = updated.getTime() - 7 * 864e5;
 const newWeek = c && !c.facet ? c.listings.filter((l) => l.listed && Date.parse(l.listed) >= weekAgo).length : 0;
 const cuts = c && !c.facet ? c.listings.filter((l) => (l.priceCut ?? 0) > 0).length : 0;
 const budget400 = budgets.find((b) => b.label === '$300,000 to $400,000');
+// Most affordable homes (Jason, Dec 11, 2026: "a most affordable homes section for each city"): the lowest-priced homes
+// for sale in the city (lots and land left out), cheapest first, plus the least expensive house on its own lot. City
+// pages only (no facet), with 8+ homes. Listing data stays inside the IDX block.
+const affordable = c && !c.facet && area?.kind === 'community' && homesOnly.length >= 8 ? homesOnly.filter((l) => l.price > 1000).sort((a, b) => a.price - b.price).slice(0, 8) : []; // a $1 auction placeholder isn't a price
+const cheapestHouse = affordable.length ? homesOnly.filter((l) => l.type === 'single-family' && l.price > 1000).sort((a, b) => a.price - b.price)[0] : undefined;
+const under300 = affordable.length ? data.collections.find((x) => x.path === `${area!.path}/under-300000` && x.index) : undefined;
 
 const faq = c ? [
   { q: `How many ${attachedKind ? `${attachedKind}s` : 'homes'} are for sale in ${place}${c.facet && !attachedKind ? ` (${facetLower})` : ''}?`, a: `${answer}${attachedMore} Listings update through the day from NorthstarMLS.` },
@@ -235,6 +241,25 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() },
               </table>
             </div>
             <p class="source">Homes for sale in {area!.name} on {updatedDay}, lots and land left out; "typical" is the median of the listings in each range (NorthstarMLS). The price links open homes up to the top of that range.</p>
+          </div>
+        </section>
+      )}
+
+      {affordable.length > 0 && (
+        <section class="section section--tight" aria-labelledby="afford-title" data-affordable>
+          <div class="wrap">
+            <div class="head">
+              <p class="eyebrow">Lowest prices first</p>
+              <h2 id="afford-title">The most affordable homes for sale in {area!.name}</h2>
+              <p>The {affordable.length} lowest-priced homes for sale in {area!.name} right now, from {money(affordable[0].price)}{cheapestHouse ? <>. The least expensive house is listed at {money(cheapestHouse.price)}</> : null}. Lots and land left out.</p>
+            </div>
+            <div data-idx><ul class="lcards">{affordable.map((l) => <ListingCard l={l} />)}</ul></div>
+            <p class="more">
+              {under300 ? <><a class="link-arrow" href={homesHref(under300.path)}>Every home under $300,000 in {area!.name} ({under300.listings.length})</a> &nbsp; </> : null}
+              <a class="link-arrow" href="/cheap-houses-for-sale-mn">Homes under $200,000 across Minnesota</a> &nbsp;
+              <a class="link-arrow" href="/first-time-home-buyer-minnesota">First-time home buyer guide and programs</a>
+            </p>
+            <IdxDisclosure at={data.at} />
           </div>
         </section>
       )}

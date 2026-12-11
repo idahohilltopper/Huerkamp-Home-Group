@@ -59,14 +59,25 @@ const LABELS = { address: 'Property address', zip: 'ZIP', homeType: 'Kind of hom
 /** The team's copy of a website lead. `delivered` says whether Follow Up Boss accepted it. */
 export function leadEmail(label, fields = {}, page = '', delivered = true, note = '') {
   const name = [fields.firstName, fields.lastName].filter(Boolean).join(' ') || 'Someone';
-  const subject = `${note ? 'CHECK: ' : delivered ? '' : 'ACTION NEEDED: '}New website lead: ${label} from ${name}`;
+  // Showing requests lead with the home and the ask (Jason, Dec 11, 2026), e.g. "SHOWING REQUEST: Francisco Solis –
+  // 7453 Concord Boulevard, Inver Grove Heights ($269,990)". Every other form keeps "New website lead: <form> from <name>".
+  const showing = label === 'Showing request';
+  const price = Number(String(fields.propPrice ?? '').replace(/[^0-9.]/g, ''));
+  const home = [fields.propStreet, fields.propCity].filter((s) => String(s ?? '').trim()).join(', ');
+  const homeLine = home ? `${home}${price > 1000 ? ` ($${Math.round(price).toLocaleString('en-US')})` : ''}` : '';
+  const when = [fields.showingDay, fields.showingTime, fields.tourType].filter((s) => String(s ?? '').trim()).join(', ');
+  const prefix = note ? 'CHECK: ' : delivered ? '' : 'ACTION NEEDED: ';
+  const subject = showing
+    ? `${prefix}SHOWING REQUEST: ${name}${homeLine ? ` – ${homeLine}` : ''}`
+    : `${prefix}New website lead: ${label} from ${name}`;
+  const lead = showing ? `${name} wants to see ${homeLine || 'a home'}${when ? `. Preferred: ${when}` : ''}.` : '';
   const rows = [['Name', name], ['Email', fields.email], ['Phone', fields.phone],
     ...Object.entries(fields).filter(([k, v]) => !['firstName', 'lastName', 'email', 'phone', 'smsConsent', 'website_url'].includes(k) && String(v ?? '').trim())
       .map(([k, v]) => [LABELS[k] ?? k, v]),
     ['Page', page ? `${SITE.url}${page}` : '']].filter(([, v]) => String(v ?? '').trim());
   const status = note || (delivered ? 'This lead was also sent to Follow Up Boss.' : 'Follow Up Boss did NOT accept this lead (refused it, or a Lead Flow rule told it to ignore it). Please add it by hand and follow up.');
-  const text = `${label}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${status}`;
-  const html = htmlWrap(`<p><strong>${esc(label)}</strong></p><table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:3px 12px 3px 0;color:#5e5856">${esc(k)}</td><td style="padding:3px 0">${esc(v)}</td></tr>`).join('')}</table>`
+  const text = `${lead ? `${lead}\n\n` : ''}${label}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${status}`;
+  const html = htmlWrap(`${lead ? `<p style="font-size:17px"><strong>${esc(lead)}</strong></p>` : ''}<p><strong>${esc(label)}</strong></p><table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:3px 12px 3px 0;color:#5e5856">${esc(k)}</td><td style="padding:3px 0">${esc(v)}</td></tr>`).join('')}</table>`
     + `<p style="${delivered ? '' : 'color:#d40000;font-weight:bold'}">${esc(status)}</p>`);
   return { subject, text, html };
 }

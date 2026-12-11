@@ -502,7 +502,10 @@ const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'} 
     const links = await p.locator('[data-budget] tbody a[href^="/homes-for-sale/minneapolis/"]').count();
     const count = Number(((await p.textContent('.facts dd').catch(() => '')) ?? '').replace(/\D/g, '')) || 0;
     if (count < 12) return ok('City page: budget table', r?.status() === 200, `only ${count} homes (sample data): table not expected`);
-    ok('City page: budget table', r?.status() === 200 && rows >= 3 && links >= 2, `${count} homes, ${rows} price ranges, ${links} linked`);
+    // Most affordable homes (Dec 11, 2026): the 8 lowest-priced homes, cheapest first.
+    const prices = (await p.locator('[data-affordable] .lcard__price').allTextContents()).map((s) => Number(s.replace(/\D/g, '')));
+    const sorted = prices.length === 8 && prices.every((x, i) => x > 0 && (i === 0 || x >= prices[i - 1]));
+    ok('City page: budget table', r?.status() === 200 && rows >= 3 && links >= 2 && sorted, `${count} homes, ${rows} price ranges, ${links} linked; most affordable: ${prices.length} homes${sorted ? ', cheapest first' : ' (NOT in price order)'}`);
   });
   await step('Market rankings', async () => {
     // Twin Cities rankings board (/market#rankings) and a city report's nearby-cities table and ranks (Dec 7, 2026).
