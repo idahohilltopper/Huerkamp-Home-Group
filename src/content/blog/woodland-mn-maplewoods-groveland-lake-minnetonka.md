@@ -39,7 +39,7 @@ With fewer than ten sales a year, these numbers swing widely. The city median an
 
 **Buying**
 
-- **Check the city, not the address.** Woodland homes have Wayzata addresses, but taxes, rules and city services follow the city of Woodland. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Woodland homes have Wayzata addresses, but taxes, rules and city services follow the city of Woodland. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Ask about the association.** Ask whether the home is in the Groveland Homeowners Association, and if so, ask for its rules, dues and what it owns before you write an offer.
 - **On the lake, ask about the dock.** Ask what dock comes with the home, and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Older homes need a closer look.** Many began as summer cottages and were winterized or added to. Budget for a thorough inspection and ask for permits on past work.

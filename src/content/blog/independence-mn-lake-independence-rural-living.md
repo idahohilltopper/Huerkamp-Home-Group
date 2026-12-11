@@ -37,7 +37,7 @@ Independence moves slowly: 111 days on market over the last year and nearly seve
 - **Well and septic.** In a rural city, ask whether the home has a private well and septic system, and get the well water test and the septic inspection and pumping records.
 - **Look at the land.** Ask the city what the zoning allows (outbuildings, animals, adding on), and walk the property lines with your agent.
 - **Use the room to negotiate.** With almost seven months of supply, compare recent sales of similar homes on similar land before you write an offer.
-- **Check the city, not the address.** Many Independence homes have Maple Plain, Delano or Loretto addresses. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Many Independence homes have Maple Plain, Delano or Loretto addresses. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 
 **Selling**
 

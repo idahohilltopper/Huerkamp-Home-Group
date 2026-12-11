@@ -41,7 +41,7 @@ Many homes in the city of Orono have a Wayzata, Long Lake, Mound or Maple Plain 
 
 **Buying**
 
-- **Check the city, not the address.** A home with a Wayzata or Long Lake address may be in Orono, and property taxes, rules and services follow the city. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** A home with a Wayzata or Long Lake address may be in Orono, and property taxes, rules and services follow the city. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Ask about the lake district.** If the home is on Carman Bay or Stubbs Bay, ask whether it is inside the lake improvement district and what that means for the owner.
 - **On the lake, ask about the dock and the water.** Ask what dock comes with the home, check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks, and ask about the water depth at the shore.
 - **Ask about water and sewer.** Ask whether the home is on city water and sewer or a private well and septic system, and get the records.

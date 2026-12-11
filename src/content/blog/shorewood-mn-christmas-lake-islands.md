@@ -39,7 +39,7 @@ With more than 100 sales a year, Shorewood has far more sales to compare against
 
 **Buying**
 
-- **Check the city, not the address.** A home with an Excelsior address may be in Shorewood, Excelsior, Greenwood or Tonka Bay. Taxes, rules and city services follow the city; our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** A home with an Excelsior address may be in Shorewood, Excelsior, Greenwood or Tonka Bay. Taxes, rules and city services follow the city; our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Know which lake.** A Lake Minnetonka home, a Christmas Lake home and an island home are different purchases. For an island home, ask how you reach it in every season, and who provides mail and fire service.
 - **On the water, ask about the dock.** Ask what dock comes with the home. On Lake Minnetonka, check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Ask about water and sewer.** Ask whether the home is on city water and sewer or a private well and septic system.

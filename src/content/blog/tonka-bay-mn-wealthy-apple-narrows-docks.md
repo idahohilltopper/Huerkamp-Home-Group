@@ -51,7 +51,7 @@ With about 20 sales a year, the median moves a lot with the mix of homes that se
 
 **Buying**
 
-- **Check the city, not the address.** Tonka Bay homes have Excelsior addresses, but taxes, rules and city services follow the city of Tonka Bay. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Tonka Bay homes have Excelsior addresses, but taxes, rules and city services follow the city of Tonka Bay. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Not on the water? Don't count on a city slip.** The municipal docks are all rented and there's a waiting list. A slip is a city rental, not part of the property.
 - **On the lake, ask about the dock and the bay.** Ask what dock comes with the home and which bay it faces, and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Ask about an association.** Ask whether the home is in a homeowners association, and if so, for its rules and dues.

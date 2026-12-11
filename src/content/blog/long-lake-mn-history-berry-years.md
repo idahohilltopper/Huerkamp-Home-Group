@@ -32,7 +32,7 @@ The two counts measure different places. The city of Long Lake had 23 sales at a
 
 **Buying**
 
-- **Check the city, not the address.** Many homes with a Long Lake address are in Orono or other nearby cities. Taxes, rules and services follow the city. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Many homes with a Long Lake address are in Orono or other nearby cities. Taxes, rules and services follow the city. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Be ready to move.** With about a month of supply in the city in October, a well-priced home may not last; have your financing ready.
 - **Ask about city services.** Ask whether the home is on city water and sewer, and get the records for a private well or septic system if it has one.
 

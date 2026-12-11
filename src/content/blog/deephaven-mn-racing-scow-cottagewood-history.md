@@ -44,7 +44,7 @@ Deephaven homes have Wayzata or Excelsior mailing addresses (ZIP codes 55391 and
 
 **Buying**
 
-- **Check the city, not the address.** A home with a Wayzata or Excelsior address may be in Deephaven, or the other way around. Taxes and city rules follow the city; see our [Hennepin County property tax page](/property-taxes/hennepin).
+- **Check the city, not the address.** A home with a Wayzata or Excelsior address may be in Deephaven, or the other way around. Taxes and city rules follow the city; see our [Hennepin County property tax page](/property-taxes/hennepin-county-mn).
 - **On the lake, ask about the dock.** Ask what dock or slip comes with the home, and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Older lake homes need a closer look.** Many began as summer cottages or estates and have been added to over the years. Budget for a thorough inspection and ask for permits on past work.
 - **Use the room to negotiate.** With about five months of supply and sellers getting 93% of their original price, compare recent sales before you write an offer.

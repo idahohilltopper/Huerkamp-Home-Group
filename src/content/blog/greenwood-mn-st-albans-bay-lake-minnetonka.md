@@ -34,7 +34,7 @@ With 15 sales in a year, Greenwood's numbers swing widely with the mix of homes 
 
 **Buying**
 
-- **Check the city, not the address.** Greenwood homes have Excelsior addresses, but taxes, rules and services follow the city of Greenwood. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Greenwood homes have Excelsior addresses, but taxes, rules and services follow the city of Greenwood. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **On the lake, ask about the dock and the bay.** Ask what dock comes with the home, the water depth at the shore and which bay it faces, and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Be patient.** With only a handful of homes for sale at a time, set up alerts so you see new listings right away.
 

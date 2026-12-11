@@ -37,7 +37,7 @@ With about two dozen sales a year and a mix of condos, townhomes and lake homes,
 - **For a condo or townhome, read the association documents.** Ask for the budget, reserves, any special assessments, rental rules and what the dues cover, including any boat slips.
 - **On the water, ask about the dock.** Ask what dock or slip comes with the home and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Use the supply.** With more than seven months of supply in October, compare recent sales before you write an offer.
-- **Check the city, not the address.** Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 
 **Selling**
 

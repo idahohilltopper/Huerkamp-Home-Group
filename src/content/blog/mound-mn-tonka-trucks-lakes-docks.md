@@ -36,7 +36,7 @@ The two counts tell different stories. The city's median is $415,000, because mo
 
 **Buying**
 
-- **Check the city, not the address.** A home with a Mound address may be in Mound, Minnetrista, Orono or Shorewood. Taxes, rules and services follow the city. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** A home with a Mound address may be in Mound, Minnetrista, Orono or Shorewood. Taxes, rules and services follow the city. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Know which water.** A home on Lake Minnetonka, on one of Mound's smaller lakes or with a dock on a channel are different purchases. Ask what dock comes with the home, and on Lake Minnetonka check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
 - **Ask about the shoreline.** Ask about water depth at the dock, any shoreline work done and the permits for it.
 

@@ -47,7 +47,7 @@ The second count is bigger than the first because the Excelsior mailing address 
 
 **Buying**
 
-- **Know which city the home is in.** An Excelsior address can be in one of several cities. Property taxes, city rules and services follow the city, not the address. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Know which city the home is in.** An Excelsior address can be in one of several cities. Property taxes, city rules and services follow the city, not the address. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **Older homes need a closer look.** In a town with many Victorian-era houses, budget for a thorough inspection, and ask the city what review applies before you plan an addition or exterior changes.
 - **On the lake, ask about the dock.** Ask what dock or boat slip comes with the home, and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks on the lake.
 

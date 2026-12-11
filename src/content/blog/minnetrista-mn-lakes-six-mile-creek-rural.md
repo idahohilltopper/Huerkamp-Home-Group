@@ -37,7 +37,7 @@ Minnetrista has a wide range of homes, from newer subdivisions to acreage and La
 - **Well and septic or city services?** In a largely rural city, ask whether the home has city water and sewer or a private well and septic system, and get the records.
 - **Look at the land.** On acreage, ask the city what the zoning allows (outbuildings, animals, adding on) and walk the property lines with your agent.
 - **On the water, ask about the dock.** Ask what dock comes with the home, and on Lake Minnetonka check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks.
-- **Check the city, not the address.** Some Minnetrista homes have Mound, St. Bonifacius or Waconia addresses. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the city, not the address.** Some Minnetrista homes have Mound, St. Bonifacius or Waconia addresses. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 
 **Selling**
 

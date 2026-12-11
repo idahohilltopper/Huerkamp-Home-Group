@@ -47,7 +47,7 @@ Medina's median sale price is now above $1 million for the whole city, and $1 mi
 **Buying**
 
 - **Well and septic or city services?** Ask which the home has. For a private system, get the well water test and the septic inspection and pumping records, and ask the city about any septic requirements at sale.
-- **Check the address against the city.** Some Medina homes carry a Hamel, Wayzata, Maple Plain or Loretto address, and Loretto is a separate city entirely surrounded by Medina ([Wikipedia](https://en.wikipedia.org/wiki/Medina,_Minnesota)). Taxes and rules follow the city the home is in; see our [Hennepin County property tax page](/property-taxes/hennepin).
+- **Check the address against the city.** Some Medina homes carry a Hamel, Wayzata, Maple Plain or Loretto address, and Loretto is a separate city entirely surrounded by Medina ([Wikipedia](https://en.wikipedia.org/wiki/Medina,_Minnesota)). Taxes and rules follow the city the home is in; see our [Hennepin County property tax page](/property-taxes/hennepin-county-mn).
 - **Look at the land.** On larger lots, ask the city what the zoning allows (outbuildings, animals, adding on) before you write an offer, and walk the property lines with your agent.
 
 **Selling**

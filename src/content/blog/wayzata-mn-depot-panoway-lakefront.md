@@ -53,7 +53,7 @@ With seven months of supply and 91 days on market, Wayzata moves more slowly tha
 
 **Buying**
 
-- **Check the address against the city.** Many homes with a Wayzata mailing address are in other cities, such as Orono, Minnetonka or Woodland. Property taxes, city services and rules follow the city the home is in, not the mailing address. Our [Hennepin County property tax page](/property-taxes/hennepin) has the rates by city.
+- **Check the address against the city.** Many homes with a Wayzata mailing address are in other cities, such as Orono, Minnetonka or Woodland. Property taxes, city services and rules follow the city the home is in, not the mailing address. Our [Hennepin County property tax page](/property-taxes/hennepin-county-mn) has the rates by city.
 - **On the lake, ask about the dock.** Ask what dock and boat slips come with the home, and check the [Lake Minnetonka Conservation District](https://www.lmcd.org/) rules for docks on the lake. Ask about the water depth at the shore, too.
 - **Take your time on price.** With about seven months of supply, compare a home with recent sales of similar homes before you write an offer.
 
