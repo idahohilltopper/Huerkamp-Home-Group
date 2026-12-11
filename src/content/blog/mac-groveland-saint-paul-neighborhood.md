@@ -7,6 +7,7 @@ author: "Jason Huerkamp"
 categories: ["Neighborhoods", "Buyer"]
 tags: ["Saint Paul", "Mac-Groveland", "Grand Avenue", "historic homes", "walkable"]
 communities: ["saint-paul"]
+neighborhood: "saint-paul/macalester-groveland"
 cover: { src: "/blog/mac-groveland-saint-paul-neighborhood/cover.webp", width: 1280, height: 720, alt: "Why this St. Paul neighborhood has become so irresistible", thumb: "/blog/mac-groveland-saint-paul-neighborhood/cover-640.webp" }
 youtube: "9fllW1lYQ4g"
 ---
