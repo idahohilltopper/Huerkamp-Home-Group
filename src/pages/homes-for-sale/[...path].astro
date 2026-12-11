@@ -135,7 +135,11 @@ const budget400 = budgets.find((b) => b.label === '$300,000 to $400,000');
 // for sale in the city (lots and land left out), cheapest first, plus the least expensive house on its own lot. City
 // pages only (no facet), with 8+ homes. Listing data stays inside the IDX block.
 const affordable = c && !c.facet && area?.kind === 'community' && homesOnly.length >= 8 ? homesOnly.filter((l) => l.price > 1000).sort((a, b) => a.price - b.price).slice(0, 8) : []; // a $1 auction placeholder isn't a price
-const cheapestHouse = affordable.length ? homesOnly.filter((l) => l.type === 'single-family' && l.price > 1000).sort((a, b) => a.price - b.price)[0] : undefined;
+// A home in a park on a rented lot (the MLS often types these "single-family"; Dec 11, 2026: Burnsville's cheapest
+// "house" at $40,000 had "Lot rent $905") isn't the cheapest house on its own land: named separately instead.
+const lotRent = (l: { description?: string; type: string }) => l.type === 'manufactured' || /lot rent|park rent|manufactured|mobile home/i.test(l.description ?? '');
+const parkHomes = affordable.filter(lotRent).length;
+const cheapestHouse = affordable.length ? homesOnly.filter((l) => l.type === 'single-family' && l.price > 1000 && !lotRent(l)).sort((a, b) => a.price - b.price)[0] : undefined;
 const under300 = affordable.length ? data.collections.find((x) => x.path === `${area!.path}/under-300000` && x.index) : undefined;
 
 const faq = c ? [
@@ -251,7 +255,7 @@ const crumbs = [{ name: 'Homes for sale', href: homesHref() },
             <div class="head">
               <p class="eyebrow">Lowest prices first</p>
               <h2 id="afford-title">The most affordable homes for sale in {area!.name}</h2>
-              <p>The {affordable.length} lowest-priced homes for sale in {area!.name} right now, from {money(affordable[0].price)}{cheapestHouse ? <>. The least expensive house is listed at {money(cheapestHouse.price)}</> : null}. Lots and land left out.</p>
+              <p>The {affordable.length} lowest-priced homes for sale in {area!.name} right now, from {money(affordable[0].price)}{cheapestHouse ? <>. The least expensive house on its own lot is listed at {money(cheapestHouse.price)}</> : null}. Lots and land left out.{parkHomes ? <> {parkHomes === 1 ? 'One of these listings mentions' : `${parkHomes} of these listings mention`} a manufactured or mobile home or lot rent, so the land may not be included: check what the price covers.</> : null}</p>
             </div>
             <div data-idx><ul class="lcards">{affordable.map((l) => <ListingCard l={l} />)}</ul></div>
             <p class="more">
