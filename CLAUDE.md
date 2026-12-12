@@ -14,7 +14,7 @@ broken change reaches buyers right away. Jason (the owner) is not a developer: e
    the live site. **If it fails, revert at once** (`git revert --no-edit HEAD && git push`), then fix and try again.
 4. Small text-only changes (docs, data JSON) can skip step 1, never step 3.
 5. **Every push is a Netlify production deploy and counts against the Netlify plan's monthly usage.** On Nov 9, 2026
-   the account ran out and Netlify paused the whole site (every page answered 503 "usage_exceeded"). Batch changes into
+   the account ran out and Netlify paused the whole site (every page answered 503 "usage_exceeded"). It happened again on Dec 12, 2026 after 16 pushes in a day: **at most 1–2 site-building pushes a day**; batch the rest. Jason keeps the 4 daily listing rebuilds (Dec 12). Batch changes into
    as few pushes as possible. A push that changes only `docs/`, `CLAUDE.md` the Repliers email templates (`email-templates/`) or the site checks (`scripts/site-check/`) is not built (netlify.toml `ignore`). The site also rebuilds itself 4 times a day
    (`netlify/functions/rebuild.mjs`).
 
